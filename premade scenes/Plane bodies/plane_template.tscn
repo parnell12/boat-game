@@ -1,0 +1,48 @@
+[gd_scene load_steps=9 format=3 uid="uid://ccmxlrda6di1u"]
+
+[ext_resource type="Script" uid="uid://b5vc2hgl680eh" path="res://plane_template.gd" id="1_8cvtj"]
+[ext_resource type="Texture2D" uid="uid://cditwpi0k1jbf" path="res://premade scenes/Plane bodies/PlaneAssets/swordfish.png" id="2_8d6f1"]
+[ext_resource type="PackedScene" uid="uid://bob63ogppo1d6" path="res://circle_around_behaviour.tscn" id="3_11uf3"]
+[ext_resource type="Script" uid="uid://chgm3grtxufyq" path="res://attack_ground_behaviour.gd" id="4_xpu8d"]
+[ext_resource type="Script" uid="uid://cidgw1sgwa0mp" path="res://premade scenes/Plane bodies/report_to_behaviour.gd" id="5_lj7hy"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8d6f1"]
+size = Vector2(50, 50)
+
+[sub_resource type="Gradient" id="Gradient_tey32"]
+offsets = PackedFloat32Array(0.0650406, 0.577236, 1)
+colors = PackedColorArray(0.0666667, 0.223529, 0.0666667, 0.470588, 0, 0.380392, 0, 1, 0.549192, 0.818448, 0.58675, 0.258824)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_lj7hy"]
+gradient = SubResource("Gradient_tey32")
+
+[node name="PlaneTemplate" type="Area2D" node_paths=PackedStringArray("selection_sprites")]
+z_index = 10
+script = ExtResource("1_8cvtj")
+selection_sprites = [NodePath("Sprite2D2")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_8d6f1")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+z_index = 1
+rotation = 1.5708
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("2_8d6f1")
+
+[node name="Sprite2D2" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(4.5, -1.5)
+scale = Vector2(0.277344, 69)
+texture = SubResource("GradientTexture1D_lj7hy")
+
+[node name="Missions" type="Node" parent="."]
+
+[node name="AttackGroundBehaviour" type="Node" parent="Missions" node_paths=PackedStringArray("plane_node")]
+script = ExtResource("4_xpu8d")
+plane_node = NodePath("../..")
+
+[node name="ReportToBehaviour" type="Node" parent="Missions"]
+script = ExtResource("5_lj7hy")
+
+[node name="CircleAroundBehaviour" parent="Missions" instance=ExtResource("3_11uf3")]

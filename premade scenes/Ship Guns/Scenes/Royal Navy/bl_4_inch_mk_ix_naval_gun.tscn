@@ -1,0 +1,13 @@
+[gd_scene load_steps=4 format=3 uid="uid://dv3j4romalw1k"]
+
+[ext_resource type="PackedScene" uid="uid://dhd0fp1x6yhuo" path="res://premade scenes/Ship Guns/Scenes/gun_template.tscn" id="1_evxt1"]
+[ext_resource type="PackedScene" uid="uid://l6880anjongp" path="res://premade scenes/Ship Gun Shells/shell.tscn" id="2_t7dwq"]
+[ext_resource type="Texture2D" uid="uid://c0j5va1g66sh1" path="res://premade scenes/Ship Guns/GunAssets/BL 4-inch Mk IX naval gun.png" id="3_lolu6"]
+
+[node name="BL 4-inch Mk IX naval gun" instance=ExtResource("1_evxt1")]
+muzzleVelocity = 800.0
+shellScene = ExtResource("2_t7dwq")
+
+[node name="Sprite2D" parent="." index="1"]
+scale = Vector2(0.01, 0.01)
+texture = ExtResource("3_lolu6")

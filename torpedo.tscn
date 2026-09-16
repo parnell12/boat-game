@@ -1,0 +1,32 @@
+[gd_scene load_steps=5 format=3 uid="uid://b5k0xwkt7fpgs"]
+
+[ext_resource type="Script" uid="uid://b5yvpqy3h8p01" path="res://torpedo.gd" id="1_ch1v4"]
+[ext_resource type="PackedScene" uid="uid://dkcri4rhnmcy4" path="res://ship_hit_explosion.tscn" id="2_uxf5w"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_03qno"]
+radius = 4.0
+height = 20.0
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_ch1v4"]
+
+[node name="AerialTorpedo" type="Area2D"]
+script = ExtResource("1_ch1v4")
+maxSpeed = 25.0
+max_launch_altitude = 100.0
+max_range = 800.0
+max_launch_speed = 70.0
+weapon_type = "torpedo"
+required_heading_tolerance = 0.1
+best_approach_altitude = 100.0
+damage = 50.0
+explosion = ExtResource("2_uxf5w")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CapsuleShape2D_03qno")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+position = Vector2(0, 0.5)
+scale = Vector2(8, 17)
+texture = SubResource("PlaceholderTexture2D_ch1v4")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

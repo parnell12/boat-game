@@ -1,0 +1,39 @@
+[gd_scene load_steps=6 format=3 uid="uid://61haslmdgiwx"]
+
+[ext_resource type="Script" uid="uid://ocrxtdrm2unj" path="res://shell.gd" id="1_ciewa"]
+[ext_resource type="Texture2D" uid="uid://b4iulkv8813he" path="res://shellimg.png" id="2_n3njk"]
+[ext_resource type="PackedScene" uid="uid://dkcri4rhnmcy4" path="res://ship_hit_explosion.tscn" id="2_ret6n"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_et3vo"]
+radius = 14.0357
+
+[sub_resource type="Curve" id="Curve_n3njk"]
+_data = [Vector2(0.0860465, 0.610895), 0.0, 0.0, 0, 0, Vector2(0.77907, 0.0350195), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[node name="Shell" type="Area2D" node_paths=PackedStringArray("line2d")]
+collision_mask = 17
+script = ExtResource("1_ciewa")
+explosion = ExtResource("2_ret6n")
+line2d = NodePath("Line2D")
+point_spacing = 25.0
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0.5, -0.5)
+rotation = 1.5708
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("2_n3njk")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_et3vo")
+
+[node name="Line2D" type="Line2D" parent="."]
+position = Vector2(-64, 5)
+rotation = 1.58614
+scale = Vector2(0.921284, 1)
+points = PackedVector2Array(0, 2, 0.491943, 61.5255, 1, 123, 7, 183, 1, 232, -10, 266, 0, 297, 15, 336, -11, 367)
+width = 30.0
+width_curve = SubResource("Curve_n3njk")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_shape_entered" from="." to="." method="_on_body_shape_entered"]

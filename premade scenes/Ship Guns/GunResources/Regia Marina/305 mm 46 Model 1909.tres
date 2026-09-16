@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="Gun_resource" load_steps=4 format=3 uid="uid://c46g6445ienhb"]
+
+[ext_resource type="Script" uid="uid://5nuriyjmhw3w" path="res://shipGunResource.gd" id="1_7suh6"]
+[ext_resource type="Resource" uid="uid://b3tdpoi2pis6q" path="res://premade scenes/Ship Gun Shells/ShellResources/15inch.tres" id="2_pom3e"]
+[ext_resource type="PackedScene" uid="uid://dtsqkg4l1ivkm" path="res://premade scenes/Ship Guns/Scenes/Regia Marina/305 mm 46 Model 1909.tscn" id="4_7suh6"]
+
+[resource]
+script = ExtResource("1_7suh6")
+template = ExtResource("4_7suh6")
+maxElevation = 20
+elevationSpeed = 0.2
+muzzleVeloity = 840.0
+loadTime = null
+shell = ExtResource("2_pom3e")
+powervalue = 2.0
+metadata/_custom_type_script = "uid://5nuriyjmhw3w"

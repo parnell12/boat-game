@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="Gun_resource" load_steps=6 format=3 uid="uid://cmuhsxjjnv70m"]
+
+[ext_resource type="Script" uid="uid://5nuriyjmhw3w" path="res://shipGunResource.gd" id="1_b63gx"]
+[ext_resource type="Script" uid="uid://c3qyaknnwqy4b" path="res://ShellResource.gd" id="2_yefuw"]
+[ext_resource type="PackedScene" uid="uid://de3bvhgu3fohu" path="res://premade scenes/Ship Gun Shells/6inch.tscn" id="3_yogyh"]
+[ext_resource type="PackedScene" uid="uid://mbggsosd5ems" path="res://premade scenes/Ship Guns/Scenes/Regia Marina/203 mm 50 model 1924.tscn" id="4_b63gx"]
+
+[sub_resource type="Resource" id="Resource_jlkrn"]
+script = ExtResource("2_yefuw")
+template = ExtResource("3_yogyh")
+damage = 10.0
+drag_coeff = 0.0005
+metadata/_custom_type_script = "uid://c3qyaknnwqy4b"
+
+[resource]
+script = ExtResource("1_b63gx")
+template = ExtResource("4_b63gx")
+maxElevation = 45
+elevationSpeed = 0.2
+muzzleVeloity = 870.0
+loadTime = 0.0
+shell = SubResource("Resource_jlkrn")
+powervalue = 1.0
+metadata/_custom_type_script = "uid://5nuriyjmhw3w"

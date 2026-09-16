@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://oque110oiexg"]
+
+[ext_resource type="Script" uid="uid://ctimael28yfld" path="res://airstrip.gd" id="1_jh6jn"]
+
+[node name="Airstrip" type="Node2D"]
+script = ExtResource("1_jh6jn")

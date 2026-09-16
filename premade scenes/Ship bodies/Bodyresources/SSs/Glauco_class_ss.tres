@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="submarine_body_res" load_steps=3 format=3 uid="uid://cykg87fouft5n"]
+
+[ext_resource type="Script" uid="uid://d20axbjs1jog7" path="res://submarine_body_res.gd" id="1_p372m"]
+[ext_resource type="PackedScene" uid="uid://c2427vmiav8es" path="res://Submarine.tscn" id="2_aiwon"]
+
+[resource]
+script = ExtResource("1_p372m")
+submerged_power = 8.9
+submerged_speed = 4.25
+submerged_hull_drag_forward = 2
+submerged_hull_drag_side = 20
+maxSpeed = 9
+maxPower = 22
+hull_drag_forward = 2
+hull_drag_side = 24
+rudder_effectiveness = 1.0
+align_strength = 0.0273973
+angular_damping_coeff = 0.00179775
+template = ExtResource("2_aiwon")
+length = 73
+mass = 1.2

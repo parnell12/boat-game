@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="shellResource" load_steps=3 format=3 uid="uid://b3tdpoi2pis6q"]
+
+[ext_resource type="Script" uid="uid://c3qyaknnwqy4b" path="res://ShellResource.gd" id="1_q4mdd"]
+[ext_resource type="PackedScene" uid="uid://61haslmdgiwx" path="res://premade scenes/Ship Gun Shells/15inch.tscn" id="2_q4mdd"]
+
+[resource]
+script = ExtResource("1_q4mdd")
+template = ExtResource("2_q4mdd")
+damage = 30.0
+drag_coeff = 0.0001
+metadata/_custom_type_script = "uid://c3qyaknnwqy4b"

@@ -1,0 +1,38 @@
+[gd_scene load_steps=6 format=3 uid="uid://c4u33syj455gy"]
+
+[ext_resource type="Script" uid="uid://beyksrd2llm8l" path="res://group_select_node.gd" id="1_ewtjp"]
+[ext_resource type="Shader" uid="uid://bygn38py2sstp" path="res://group_select_node.gdshader" id="2_88f67"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ewtjp"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0p3sr"]
+shader = ExtResource("2_88f67")
+shader_parameter/glow_color = Color(0.2, 1, 0.2, 1)
+shader_parameter/glow_radius_px = 24.0
+shader_parameter/samples = 24
+shader_parameter/edge_softness = 0.15
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_88f67"]
+
+[node name="GroupSelectNode" type="Area2D" node_paths=PackedStringArray("collisionPoly", "visiblePoly")]
+z_index = 1
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("1_ewtjp")
+collisionPoly = NodePath("CollisionShape2D")
+visiblePoly = NodePath("Image")
+
+[node name="CollisionShape2D" type="CollisionPolygon2D" parent="."]
+light_mask = 0
+visibility_layer = 0
+material = SubResource("ShaderMaterial_ewtjp")
+
+[node name="Image" type="Polygon2D" parent="."]
+material = SubResource("ShaderMaterial_0p3sr")
+position = Vector2(12, 9)
+texture = SubResource("PlaceholderTexture2D_88f67")
+polygon = PackedVector2Array(59, -26, -5, 72, -38, 52, -77, -20, -48, -63, 51, -69)
+
+[connection signal="input_event" from="." to="." method="_on_input_event"]
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]

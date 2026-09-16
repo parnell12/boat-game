@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="ShipCharacteristics" load_steps=12 format=3 uid="uid://xkalubno2x10"]
+
+[ext_resource type="Script" uid="uid://duvm0fl1erpyp" path="res://aa_gun_resource.gd" id="1_tenxr"]
+[ext_resource type="Script" uid="uid://deiws6vdc6wc3" path="res://gun_turret.gd" id="2_a20d4"]
+[ext_resource type="Resource" uid="uid://c1oei7175pri4" path="res://premade scenes/Ship bodies/Bodyresources/CVs/Eagle_CV.tres" id="2_jktlu"]
+[ext_resource type="Script" uid="uid://b1gxbjuk8jakc" path="res://premade scenes/ship_characteristics.gd" id="3_jktlu"]
+[ext_resource type="Script" uid="uid://4p2f24yk28td" path="res://torpedo_tube_resource.gd" id="4_hth8c"]
+[ext_resource type="Script" uid="uid://vxo3m1fb6bmj" path="res://PlaneCharacteristics.gd" id="5_hth8c"]
+[ext_resource type="Script" uid="uid://daoexbdri68tn" path="res://SquadronRes.gd" id="5_jktlu"]
+[ext_resource type="Resource" uid="uid://b7ebd1cpg21rn" path="res://premade scenes/Plane bodies/PlaneBodyResources/Swordfish-Torpedo.tres" id="7_5j875"]
+[ext_resource type="Resource" uid="uid://uuqmr4h60gh0" path="res://premade scenes/Plane bodies/PlaneBodyResources/Albacore-Bomb.tres" id="8_u85br"]
+
+[sub_resource type="Resource" id="Resource_u85br"]
+script = ExtResource("5_jktlu")
+planes = Array[ExtResource("5_hth8c")]([ExtResource("7_5j875"), ExtResource("8_u85br")])
+metadata/_custom_type_script = "uid://daoexbdri68tn"
+
+[sub_resource type="Resource" id="Resource_4xvuf"]
+script = ExtResource("5_jktlu")
+planes = Array[ExtResource("5_hth8c")]([ExtResource("7_5j875"), ExtResource("7_5j875"), ExtResource("7_5j875"), ExtResource("7_5j875"), ExtResource("7_5j875"), ExtResource("7_5j875")])
+metadata/_custom_type_script = "uid://daoexbdri68tn"
+
+[resource]
+script = ExtResource("3_jktlu")
+body = ExtResource("2_jktlu")
+gunTurrets = Array[ExtResource("2_a20d4")]([])
+aaguns = Array[ExtResource("1_tenxr")]([])
+torpedoTubes = Array[ExtResource("4_hth8c")]([])
+startingPlanes = Array[ExtResource("5_jktlu")]([SubResource("Resource_u85br"), SubResource("Resource_4xvuf")])
+name = "Eagle"
+shipType = "CV"
+team = 1
+metadata/_custom_type_script = "uid://b1gxbjuk8jakc"

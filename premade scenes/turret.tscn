@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://bfkin6f5u231u"]
+
+[ext_resource type="Script" uid="uid://du2lhsyml6ryb" path="res://gun_turret_controller.gd" id="1_ssi3y"]
+
+[node name="turret" type="Node2D"]
+script = ExtResource("1_ssi3y")

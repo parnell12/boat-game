@@ -1,0 +1,20 @@
+[gd_scene load_steps=4 format=3 uid="uid://dc1yk5uue2k8k"]
+
+[ext_resource type="PackedScene" uid="uid://bk5fmbi8mv50v" path="res://premade scenes/Ship bodies/ShipTemplate.tscn" id="1_04ji0"]
+[ext_resource type="Texture2D" uid="uid://bu13wq1upvhmm" path="res://premade scenes/Ship bodies/BodyAssets/leander.png" id="2_df5ct"]
+[ext_resource type="Texture2D" uid="uid://cv2kw0inxo5o1" path="res://premade scenes/Ship bodies/BodyAssets/leanderside.png" id="3_df5ct"]
+
+[node name="ShipTemplate" instance=ExtResource("1_04ji0")]
+mass = 75.0
+center_of_mass_mode = 1
+ShipSimpleDrawing = ExtResource("2_df5ct")
+shipClass = "CL"
+shipSideDrawing = ExtResource("3_df5ct")
+
+[node name="MainSprite" parent="." index="0"]
+rotation = 1.5708
+texture = ExtResource("2_df5ct")
+flip_v = false
+
+[node name="CollisionShape2D" parent="." index="4"]
+position = Vector2(-5, -2)

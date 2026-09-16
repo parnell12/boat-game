@@ -1,0 +1,22 @@
+[gd_scene load_steps=3 format=3 uid="uid://t2hb3jwbof30"]
+
+[ext_resource type="Script" uid="uid://b5jlcorb51pum" path="res://ship_info_node.gd" id="1_2gsrk"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_2gsrk"]
+
+[node name="ShipInfoNode" type="Node2D" node_paths=PackedStringArray("radarSprite", "SonarSprite", "lightSprite")]
+z_index = 10
+scale = Vector2(4.84716, 4.36166)
+script = ExtResource("1_2gsrk")
+radarSprite = NodePath("RadarSprite")
+SonarSprite = NodePath("LightSprite")
+lightSprite = NodePath("SonarSprite")
+
+[node name="RadarSprite" type="Sprite2D" parent="."]
+z_index = 1
+scale = Vector2(7.47969, 8.15343)
+texture = SubResource("PlaceholderTexture2D_2gsrk")
+
+[node name="LightSprite" type="Sprite2D" parent="."]
+
+[node name="SonarSprite" type="Sprite2D" parent="."]

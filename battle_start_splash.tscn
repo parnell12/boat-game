@@ -1,0 +1,186 @@
+[gd_scene load_steps=7 format=3 uid="uid://ddr158b2h7m37"]
+
+[ext_resource type="Texture2D" uid="uid://bcsb5d2h1fpl7" path="res://UI/MenuBackground.png" id="1_mtmm6"]
+[ext_resource type="Script" uid="uid://d3m1kblls2nu7" path="res://battle_start_splash.gd" id="1_nfk3w"]
+[ext_resource type="Texture2D" uid="uid://1a041xrraita" path="res://UI/Engage button.png" id="2_k28wx"]
+[ext_resource type="Texture2D" uid="uid://c4wpxwil52tf0" path="res://UI/auto button.png" id="3_xkkhw"]
+[ext_resource type="Texture2D" uid="uid://bkyd8pw0qtw7l" path="res://UI/UK flag.png" id="4_mmhsv"]
+[ext_resource type="Texture2D" uid="uid://4utj6jox0k57" path="res://UI/regia marina flag.png" id="5_nfk3w"]
+
+[node name="BattleStartSplash" type="Control" node_paths=PackedStringArray("t1Text", "t2Text", "StartBattleButton", "autoResolveButton")]
+z_index = 9
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("1_nfk3w")
+t1Text = NodePath("TextureRect/VBoxContainer/HBoxContainer2/Attacker Ships")
+t2Text = NodePath("TextureRect/VBoxContainer/HBoxContainer2/Defender Ships")
+StartBattleButton = NodePath("TextureRect/VBoxContainer/HBoxContainer3/TextureButton")
+autoResolveButton = NodePath("TextureRect/VBoxContainer/HBoxContainer3/TextureButton2")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_mtmm6")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="TextureRect"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="TextureRect/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.5
+
+[node name="HBoxContainer" type="HBoxContainer" parent="TextureRect/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.7
+alignment = 1
+
+[node name="Panel3" type="Panel" parent="TextureRect/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.2
+
+[node name="engager flag" type="TextureRect" parent="TextureRect/VBoxContainer/HBoxContainer"]
+custom_minimum_size = Vector2(160, 100)
+layout_mode = 2
+texture = ExtResource("4_mmhsv")
+expand_mode = 3
+
+[node name="Panel" type="Panel" parent="TextureRect/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="defender flag" type="TextureRect" parent="TextureRect/VBoxContainer/HBoxContainer"]
+custom_minimum_size = Vector2(160, 100)
+layout_mode = 2
+texture = ExtResource("5_nfk3w")
+expand_mode = 3
+
+[node name="Panel2" type="Panel" parent="TextureRect/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.2
+
+[node name="Panel2" type="Panel" parent="TextureRect/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.3
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="TextureRect/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Panel3" type="Panel" parent="TextureRect/VBoxContainer/HBoxContainer2"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.2
+
+[node name="Attacker Ships" type="RichTextLabel" parent="TextureRect/VBoxContainer/HBoxContainer2"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "this, in this box,
+
+Is the ship list of the royal Navy
+aafs
+asd
+asg
+x
+fbdf
+gx 
+dr g
+"
+
+[node name="Panel" type="Panel" parent="TextureRect/VBoxContainer/HBoxContainer2"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.3
+
+[node name="Defender Ships" type="RichTextLabel" parent="TextureRect/VBoxContainer/HBoxContainer2"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "this one is the defenders shuips
+sad
+ as 
+z\\
+dfvb 
+zg zs
+g se
+
+"
+horizontal_alignment = 2
+
+[node name="Panel2" type="Panel" parent="TextureRect/VBoxContainer/HBoxContainer2"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.2
+
+[node name="Panel3" type="Panel" parent="TextureRect/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.3
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="TextureRect/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 4
+size_flags_stretch_ratio = 2.0
+
+[node name="Panel5" type="Panel" parent="TextureRect/VBoxContainer/HBoxContainer3"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.2
+
+[node name="TextureButton2" type="TextureButton" parent="TextureRect/VBoxContainer/HBoxContainer3"]
+process_mode = 3
+z_index = 2
+custom_minimum_size = Vector2(200, 100)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+size_flags_stretch_ratio = 2.0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("3_xkkhw")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Panel6" type="Panel" parent="TextureRect/VBoxContainer/HBoxContainer3"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TextureButton" type="TextureButton" parent="TextureRect/VBoxContainer/HBoxContainer3"]
+z_index = 2
+custom_minimum_size = Vector2(200, 100)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+size_flags_stretch_ratio = 2.0
+texture_normal = ExtResource("2_k28wx")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Panel4" type="Panel" parent="TextureRect/VBoxContainer/HBoxContainer3"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.2
+
+[node name="Panel4" type="Panel" parent="TextureRect/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.5
+
+[connection signal="pressed" from="TextureRect/VBoxContainer/HBoxContainer3/TextureButton2" to="." method="tester"]

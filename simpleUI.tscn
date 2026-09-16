@@ -1,0 +1,304 @@
+[gd_scene load_steps=12 format=3 uid="uid://65snq36vobl2"]
+
+[ext_resource type="Texture2D" uid="uid://d1gypdm7dowj8" path="res://Naval_ensign_of_the_United_Kingdom.svg.png" id="2_uc3r2"]
+[ext_resource type="Texture2D" uid="uid://brwxlf0xb8noi" path="res://destroyer img.png" id="3_qrdgn"]
+
+[sub_resource type="FontFile" id="FontFile_kfnw2"]
+subpixel_positioning = 0
+msdf_pixel_range = 14
+msdf_size = 128
+cache/0/16/0/ascent = 0.0
+cache/0/16/0/descent = 0.0
+cache/0/16/0/underline_position = 0.0
+cache/0/16/0/underline_thickness = 0.0
+cache/0/16/0/scale = 1.0
+cache/0/1/0/ascent = 0.0
+cache/0/1/0/descent = 0.0
+cache/0/1/0/underline_position = 0.0
+cache/0/1/0/underline_thickness = 0.0
+cache/0/1/0/scale = 1.0
+cache/0/2/0/ascent = 0.0
+cache/0/2/0/descent = 0.0
+cache/0/2/0/underline_position = 0.0
+cache/0/2/0/underline_thickness = 0.0
+cache/0/2/0/scale = 1.0
+cache/0/3/0/ascent = 0.0
+cache/0/3/0/descent = 0.0
+cache/0/3/0/underline_position = 0.0
+cache/0/3/0/underline_thickness = 0.0
+cache/0/3/0/scale = 1.0
+cache/0/4/0/ascent = 0.0
+cache/0/4/0/descent = 0.0
+cache/0/4/0/underline_position = 0.0
+cache/0/4/0/underline_thickness = 0.0
+cache/0/4/0/scale = 1.0
+cache/0/5/0/ascent = 0.0
+cache/0/5/0/descent = 0.0
+cache/0/5/0/underline_position = 0.0
+cache/0/5/0/underline_thickness = 0.0
+cache/0/5/0/scale = 1.0
+cache/0/6/0/ascent = 0.0
+cache/0/6/0/descent = 0.0
+cache/0/6/0/underline_position = 0.0
+cache/0/6/0/underline_thickness = 0.0
+cache/0/6/0/scale = 1.0
+cache/0/7/0/ascent = 0.0
+cache/0/7/0/descent = 0.0
+cache/0/7/0/underline_position = 0.0
+cache/0/7/0/underline_thickness = 0.0
+cache/0/7/0/scale = 1.0
+cache/0/8/0/ascent = 0.0
+cache/0/8/0/descent = 0.0
+cache/0/8/0/underline_position = 0.0
+cache/0/8/0/underline_thickness = 0.0
+cache/0/8/0/scale = 1.0
+cache/0/9/0/ascent = 0.0
+cache/0/9/0/descent = 0.0
+cache/0/9/0/underline_position = 0.0
+cache/0/9/0/underline_thickness = 0.0
+cache/0/9/0/scale = 1.0
+cache/0/10/0/ascent = 0.0
+cache/0/10/0/descent = 0.0
+cache/0/10/0/underline_position = 0.0
+cache/0/10/0/underline_thickness = 0.0
+cache/0/10/0/scale = 1.0
+cache/0/11/0/ascent = 0.0
+cache/0/11/0/descent = 0.0
+cache/0/11/0/underline_position = 0.0
+cache/0/11/0/underline_thickness = 0.0
+cache/0/11/0/scale = 1.0
+cache/0/12/0/ascent = 0.0
+cache/0/12/0/descent = 0.0
+cache/0/12/0/underline_position = 0.0
+cache/0/12/0/underline_thickness = 0.0
+cache/0/12/0/scale = 1.0
+cache/0/13/0/ascent = 0.0
+cache/0/13/0/descent = 0.0
+cache/0/13/0/underline_position = 0.0
+cache/0/13/0/underline_thickness = 0.0
+cache/0/13/0/scale = 1.0
+cache/0/14/0/ascent = 0.0
+cache/0/14/0/descent = 0.0
+cache/0/14/0/underline_position = 0.0
+cache/0/14/0/underline_thickness = 0.0
+cache/0/14/0/scale = 1.0
+cache/0/15/0/ascent = 0.0
+cache/0/15/0/descent = 0.0
+cache/0/15/0/underline_position = 0.0
+cache/0/15/0/underline_thickness = 0.0
+cache/0/15/0/scale = 1.0
+
+[sub_resource type="Theme" id="Theme_uc3r2"]
+default_base_scale = 1.0
+default_font = SubResource("FontFile_kfnw2")
+default_font_size = 15
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_kfnw2"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_uc3r2"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_qrdgn"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_dfi11"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_p0gw6"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_db0om"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_pc8n1"]
+
+[node name="ScrollContainer" type="ScrollContainer"]
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -148.0
+grow_horizontal = 0
+grow_vertical = 2
+horizontal_scroll_mode = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+custom_minimum_size = Vector2(130, 800)
+layout_direction = 3
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Panel" type="PanelContainer" parent="VBoxContainer"]
+layout_direction = 3
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/Panel"]
+layout_mode = 2
+alignment = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/Panel/HBoxContainer"]
+custom_minimum_size = Vector2(10, 10)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/Panel/HBoxContainer/MarginContainer"]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("2_uc3r2")
+expand_mode = 3
+stretch_mode = 4
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/Panel/HBoxContainer"]
+custom_minimum_size = Vector2(20, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Ship Name" type="Label" parent="VBoxContainer/Panel/HBoxContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+size_flags_vertical = 3
+text = "dsdadasda"
+
+[node name="Captain Name" type="Label" parent="VBoxContainer/Panel/HBoxContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+size_flags_vertical = 3
+theme = SubResource("Theme_uc3r2")
+text = "sadasdzc"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="VBoxContainer"]
+custom_minimum_size = Vector2(0, 300)
+layout_mode = 2
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="VBoxContainer/HBoxContainer2"]
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/HBoxContainer2"]
+layout_direction = 2
+layout_mode = 2
+
+[node name="ShipImage" type="TextureRect" parent="VBoxContainer/HBoxContainer2/MarginContainer"]
+custom_minimum_size = Vector2(60, 0)
+layout_direction = 2
+layout_mode = 2
+texture = ExtResource("3_qrdgn")
+expand_mode = 5
+stretch_mode = 4
+
+[node name="TextureButton" type="TextureButton" parent="VBoxContainer/HBoxContainer2/MarginContainer/ShipImage"]
+layout_mode = 0
+offset_left = 17.0
+offset_top = 27.0
+offset_right = 57.0
+offset_bottom = 67.0
+scale = Vector2(1, 0.917519)
+texture_normal = SubResource("PlaceholderTexture2D_kfnw2")
+
+[node name="TextureButton2" type="TextureButton" parent="VBoxContainer/HBoxContainer2/MarginContainer/ShipImage"]
+layout_mode = 0
+offset_left = 19.0
+offset_top = 84.0
+offset_right = 59.0
+offset_bottom = 124.0
+scale = Vector2(1, 0.917519)
+texture_normal = SubResource("PlaceholderTexture2D_uc3r2")
+
+[node name="TextureButton4" type="TextureButton" parent="VBoxContainer/HBoxContainer2/MarginContainer/ShipImage"]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 186.0
+offset_right = 60.0
+offset_bottom = 226.0
+scale = Vector2(1, 0.917519)
+texture_normal = SubResource("PlaceholderTexture2D_qrdgn")
+
+[node name="TextureButton3" type="TextureButton" parent="VBoxContainer/HBoxContainer2/MarginContainer/ShipImage"]
+layout_mode = 0
+offset_left = 19.0
+offset_top = 253.0
+offset_right = 59.0
+offset_bottom = 293.0
+scale = Vector2(1, 0.917519)
+texture_normal = SubResource("PlaceholderTexture2D_dfi11")
+
+[node name="HSeparator" type="HSeparator" parent="VBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+text = "Speed"
+horizontal_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+
+[node name="SpeedControl" type="VSlider" parent="VBoxContainer/HBoxContainer"]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="VBoxContainer/HBoxContainer"]
+custom_minimum_size = Vector2(10, 10)
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/HBoxContainer/MarginContainer"]
+layout_mode = 2
+alignment = 1
+
+[node name="Label" type="Label" parent="VBoxContainer/HBoxContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "Heading"
+horizontal_alignment = 1
+
+[node name="LineEdit" type="LineEdit" parent="VBoxContainer/HBoxContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="HSeparator2" type="HSeparator" parent="VBoxContainer"]
+layout_mode = 2
+
+[node name="Label2" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+text = "Weapons"
+
+[node name="PanelContainer2" type="PanelContainer" parent="VBoxContainer"]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/PanelContainer2"]
+layout_mode = 2
+
+[node name="HSplitContainer2" type="HBoxContainer" parent="VBoxContainer/PanelContainer2/VBoxContainer"]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/PanelContainer2/VBoxContainer/HSplitContainer2"]
+custom_minimum_size = Vector2(10, 10)
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/PanelContainer2/VBoxContainer/HSplitContainer2/MarginContainer"]
+custom_minimum_size = Vector2(90, 40)
+layout_mode = 2
+texture = SubResource("PlaceholderTexture2D_p0gw6")
+expand_mode = 2
+
+[node name="TextureButton" type="TextureButton" parent="VBoxContainer/PanelContainer2/VBoxContainer/HSplitContainer2"]
+custom_minimum_size = Vector2(50, 0)
+layout_mode = 2
+texture_normal = SubResource("PlaceholderTexture2D_db0om")
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="VBoxContainer/PanelContainer2/VBoxContainer"]
+layout_mode = 2
+text = "TYPE 5 blahblahl"
+text_overrun_behavior = 1
+
+[node name="HSplitContainer" type="HBoxContainer" parent="VBoxContainer/PanelContainer2/VBoxContainer"]
+layout_mode = 2
+
+[node name="TextureButton" type="TextureButton" parent="VBoxContainer/PanelContainer2/VBoxContainer/HSplitContainer"]
+layout_mode = 2
+texture_normal = SubResource("PlaceholderTexture2D_pc8n1")
+
+[node name="TextureButton2" type="TextureButton" parent="VBoxContainer/PanelContainer2/VBoxContainer/HSplitContainer"]
+layout_mode = 2
+texture_normal = SubResource("PlaceholderTexture2D_pc8n1")

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ship_body_res" load_steps=3 format=3 uid="uid://xler0yetmv2f"]
+
+[ext_resource type="Script" uid="uid://bg7hrojp26x0e" path="res://ShipBodyRes.gd" id="1_onx7i"]
+[ext_resource type="PackedScene" uid="uid://donyvlviw3k2c" path="res://premade scenes/Ship bodies/CLs/Cadorna_Class_CL.tscn" id="2_onx7i"]
+
+[resource]
+script = ExtResource("1_onx7i")
+maxSpeed = 19
+maxPower = 700
+hull_drag_forward = 25
+hull_drag_side = 200
+rudder_effectiveness = 0.3
+align_strength = 10.0
+angular_damping_coeff = 50.0
+template = ExtResource("2_onx7i")
+length = 170
+metadata/_custom_type_script = "uid://bg7hrojp26x0e"

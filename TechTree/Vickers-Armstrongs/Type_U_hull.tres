@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="TechNode" load_steps=3 format=3 uid="uid://5g01uwniku75"]
+
+[ext_resource type="Resource" uid="uid://bcgx4ic5hm2eu" path="res://premade scenes/Ship bodies/Bodyresources/DDs/UandV_class_DD.tres" id="1_bjxbk"]
+[ext_resource type="Script" uid="uid://d1nysgnafmypp" path="res://tech_node.gd" id="1_p62ux"]
+
+[resource]
+script = ExtResource("1_p62ux")
+id = "vickers_type_u_hull"
+display_name = "Type U Hull (Destroyer)"
+manufacturer = "Vickers-Armstrongs"
+description = "A faster, more efficient iteration of the small destroyer hull, capable of holding more armaments"
+prerequisites = Array[String]([])
+cost = 100
+category = "hull"
+base_resource = ExtResource("1_bjxbk")
+modifiers = {}
+modifier_mode = "add"
+tree_position = Vector2(1, 0)
+metadata/_custom_type_script = "uid://d1nysgnafmypp"

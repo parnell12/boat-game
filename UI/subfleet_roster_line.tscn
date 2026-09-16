@@ -1,0 +1,124 @@
+[gd_scene load_steps=4 format=3 uid="uid://df6p1e8axpm4x"]
+
+[ext_resource type="Script" uid="uid://bj1lcujobjm4i" path="res://UI/subfleet_roster_line.gd" id="1_kgq18"]
+
+[sub_resource type="Gradient" id="Gradient_7ubrt"]
+colors = PackedColorArray(0, 0.34902, 0, 0.596078, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_kgq18"]
+gradient = SubResource("Gradient_7ubrt")
+fill_from = Vector2(0.491453, 1)
+fill_to = Vector2(0.470085, 0)
+
+[node name="exampleSubFleet" type="HBoxContainer"]
+script = ExtResource("1_kgq18")
+
+[node name="Control" type="Control" parent="."]
+custom_minimum_size = Vector2(25, 0)
+layout_mode = 2
+
+[node name="Example_Fleet" type="PanelContainer" parent="."]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Button" type="Button" parent="Example_Fleet"]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Example_Fleet"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Control4" type="Control" parent="Example_Fleet/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Example_Fleet/VBoxContainer"]
+layout_mode = 2
+
+[node name="Control2" type="Control" parent="Example_Fleet/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+
+[node name="Dynamic Power Indicator?" type="ReferenceRect" parent="Example_Fleet/VBoxContainer/HBoxContainer"]
+custom_minimum_size = Vector2(66, 25)
+layout_mode = 2
+
+[node name="Control3" type="Control" parent="Example_Fleet/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Example_Fleet/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Fleet_Name" type="RichTextLabel" parent="Example_Fleet/VBoxContainer/HBoxContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 25)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/normal_font_size = 11
+text = "22nd unit (detached)"
+scroll_active = false
+vertical_alignment = 1
+
+[node name="Admiral_Name" type="RichTextLabel" parent="Example_Fleet/VBoxContainer/HBoxContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 25)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/normal_font_size = 10
+text = "Admiral XYZ"
+vertical_alignment = 1
+
+[node name="Control" type="Control" parent="Example_Fleet/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="Example_Fleet/VBoxContainer"]
+layout_mode = 2
+
+[node name="Control2" type="Control" parent="Example_Fleet/VBoxContainer/HBoxContainer2"]
+layout_mode = 2
+
+[node name="Order_Label" type="RichTextLabel" parent="Example_Fleet/VBoxContainer/HBoxContainer2"]
+custom_minimum_size = Vector2(0, 25)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Returning to base"
+
+[node name="Control3" type="Control" parent="Example_Fleet/VBoxContainer/HBoxContainer2"]
+layout_mode = 2
+
+[node name="ReferenceRect" type="ReferenceRect" parent="Example_Fleet/VBoxContainer/HBoxContainer2"]
+custom_minimum_size = Vector2(66, 25)
+layout_mode = 2
+
+[node name="Control" type="Control" parent="Example_Fleet/VBoxContainer/HBoxContainer2"]
+layout_mode = 2
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="Example_Fleet/VBoxContainer"]
+layout_mode = 2
+
+[node name="Control2" type="Control" parent="Example_Fleet/VBoxContainer/HBoxContainer3"]
+layout_mode = 2
+
+[node name="Position Label" type="RichTextLabel" parent="Example_Fleet/VBoxContainer/HBoxContainer3"]
+custom_minimum_size = Vector2(0, 25)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Egyptian Coast"
+
+[node name="Minimise children arrow" type="ReferenceRect" parent="Example_Fleet/VBoxContainer/HBoxContainer3"]
+custom_minimum_size = Vector2(25, 25)
+layout_mode = 2
+
+[node name="Control" type="Control" parent="Example_Fleet/VBoxContainer/HBoxContainer3"]
+layout_mode = 2
+
+[node name="Control3" type="Control" parent="Example_Fleet/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Selected" type="TextureRect" parent="Example_Fleet"]
+visible = false
+layout_mode = 2
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_kgq18")
+
+[connection signal="pressed" from="Example_Fleet/Button" to="." method="_on_button_pressed"]

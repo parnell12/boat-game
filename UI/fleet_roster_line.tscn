@@ -1,0 +1,114 @@
+[gd_scene load_steps=4 format=3 uid="uid://diean74xj1xjn"]
+
+[ext_resource type="Script" uid="uid://c4sf5ip3evqwb" path="res://UI/fleet_roster_line.gd" id="1_7ubrt"]
+
+[sub_resource type="Gradient" id="Gradient_7ubrt"]
+colors = PackedColorArray(0, 0.34902, 0, 0.596078, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_7es28"]
+gradient = SubResource("Gradient_7ubrt")
+fill_from = Vector2(0.491453, 1)
+fill_to = Vector2(0.470085, 0)
+
+[node name="Example Fleet" type="PanelContainer"]
+offset_right = 300.0
+offset_bottom = 120.0
+script = ExtResource("1_7ubrt")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 2
+
+[node name="Control4" type="Control" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+
+[node name="Control2" type="Control" parent="VBoxContainer/HBoxContainer"]
+layout_mode = 2
+
+[node name="Dynamic Power Indicator?" type="ReferenceRect" parent="VBoxContainer/HBoxContainer"]
+custom_minimum_size = Vector2(66, 25)
+layout_mode = 2
+
+[node name="Control3" type="Control" parent="VBoxContainer/HBoxContainer"]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Fleet_Name" type="RichTextLabel" parent="VBoxContainer/HBoxContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 25)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "1st Fleet"
+
+[node name="Admiral_Name" type="RichTextLabel" parent="VBoxContainer/HBoxContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 25)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/normal_font_size = 10
+text = "Admiral XYZ"
+vertical_alignment = 1
+
+[node name="Control" type="Control" parent="VBoxContainer/HBoxContainer"]
+layout_mode = 2
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+
+[node name="Control2" type="Control" parent="VBoxContainer/HBoxContainer2"]
+layout_mode = 2
+
+[node name="Order_Label" type="RichTextLabel" parent="VBoxContainer/HBoxContainer2"]
+custom_minimum_size = Vector2(0, 25)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Escorting"
+
+[node name="Control3" type="Control" parent="VBoxContainer/HBoxContainer2"]
+layout_mode = 2
+
+[node name="ReferenceRect" type="ReferenceRect" parent="VBoxContainer/HBoxContainer2"]
+custom_minimum_size = Vector2(66, 25)
+layout_mode = 2
+
+[node name="Control" type="Control" parent="VBoxContainer/HBoxContainer2"]
+layout_mode = 2
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+
+[node name="Control2" type="Control" parent="VBoxContainer/HBoxContainer3"]
+layout_mode = 2
+
+[node name="Position Label" type="RichTextLabel" parent="VBoxContainer/HBoxContainer3"]
+custom_minimum_size = Vector2(0, 25)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Tyrhennian Sea"
+
+[node name="Minimise children arrow" type="ReferenceRect" parent="VBoxContainer/HBoxContainer3"]
+custom_minimum_size = Vector2(25, 25)
+layout_mode = 2
+
+[node name="Control" type="Control" parent="VBoxContainer/HBoxContainer3"]
+layout_mode = 2
+
+[node name="Control3" type="Control" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Button" type="Button" parent="."]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+
+[node name="Selected" type="TextureRect" parent="."]
+visible = false
+layout_mode = 2
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_7es28")
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

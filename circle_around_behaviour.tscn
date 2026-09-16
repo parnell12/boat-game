@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://bob63ogppo1d6"]
+
+[ext_resource type="Script" uid="uid://djdve141bnu8b" path="res://circle_around_behaviour.gd" id="1_ijhuo"]
+
+[node name="CircleAroundBehaviour" type="Node"]
+script = ExtResource("1_ijhuo")

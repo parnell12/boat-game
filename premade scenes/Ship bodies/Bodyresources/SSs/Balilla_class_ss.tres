@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="submarine_body_res" load_steps=3 format=3 uid="uid://blfawb5dyip6n"]
+
+[ext_resource type="Script" uid="uid://d20axbjs1jog7" path="res://submarine_body_res.gd" id="1_0m500"]
+[ext_resource type="PackedScene" uid="uid://c2427vmiav8es" path="res://Submarine.tscn" id="2_kv88y"]
+
+[resource]
+script = ExtResource("1_0m500")
+submerged_power = 16.0
+submerged_speed = 5.0
+submerged_hull_drag_forward = 3
+submerged_hull_drag_side = 32
+maxSpeed = 9
+maxPower = 37
+hull_drag_forward = 4
+hull_drag_side = 41
+rudder_effectiveness = 1.0
+align_strength = 0.0229885
+angular_damping_coeff = 0.001
+template = ExtResource("2_kv88y")
+length = 87
+mass = 1.5

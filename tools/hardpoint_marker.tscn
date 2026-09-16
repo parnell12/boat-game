@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3 uid="uid://biqnhbbl3i0ka"]
+
+[ext_resource type="Script" uid="uid://jd8v1e1o82t3" path="res://tools/hardpoint_marker.gd" id="1_3hitj"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_jkw0j"]
+radius = 40.0
+
+[node name="Area2D" type="Area2D"]
+z_index = 3
+priority = 1
+script = ExtResource("1_3hitj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_jkw0j")

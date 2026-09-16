@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ship_body_res" load_steps=3 format=3 uid="uid://dx77ync8co0ug"]
+
+[ext_resource type="Script" uid="uid://bg7hrojp26x0e" path="res://ShipBodyRes.gd" id="1_0e0cd"]
+[ext_resource type="PackedScene" uid="uid://cx5ehubwalrg" path="res://premade scenes/Ship bodies/CLs/Duca_d'aosto_class_CL.tscn" id="2_0e0cd"]
+
+[resource]
+script = ExtResource("1_0e0cd")
+maxSpeed = 18
+maxPower = 820
+hull_drag_forward = 25
+hull_drag_side = 200
+rudder_effectiveness = 0.3
+align_strength = 10.0
+angular_damping_coeff = 50.0
+template = ExtResource("2_0e0cd")
+length = 188
+metadata/_custom_type_script = "uid://bg7hrojp26x0e"

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ship_body_res" load_steps=3 format=3 uid="uid://cyie7apewd3wj"]
+
+[ext_resource type="Script" uid="uid://bg7hrojp26x0e" path="res://ShipBodyRes.gd" id="1_f4yl4"]
+[ext_resource type="PackedScene" uid="uid://bfsckdrtvct8d" path="res://premade scenes/Ship bodies/BBs/Littorio_class_BB.tscn" id="2_f4yl4"]
+
+[resource]
+script = ExtResource("1_f4yl4")
+maxSpeed = 15
+maxPower = 950
+hull_drag_forward = 50
+hull_drag_side = 150
+rudder_effectiveness = 1.0
+align_strength = 3.0
+angular_damping_coeff = 10.0
+template = ExtResource("2_f4yl4")
+length = 230
+metadata/_custom_type_script = "uid://bg7hrojp26x0e"

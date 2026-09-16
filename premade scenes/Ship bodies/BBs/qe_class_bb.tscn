@@ -1,0 +1,23 @@
+[gd_scene load_steps=4 format=3 uid="uid://uujrubu56pug"]
+
+[ext_resource type="PackedScene" uid="uid://bk5fmbi8mv50v" path="res://premade scenes/Ship bodies/ShipTemplate.tscn" id="1_r6ary"]
+[ext_resource type="Texture2D" uid="uid://ptqw6svcwag" path="res://premade scenes/Ship bodies/BodyAssets/QE class BB base.png" id="2_78xho"]
+[ext_resource type="Script" uid="uid://bppj66av8j7s0" path="res://filght_deck.gd" id="3_78xho"]
+
+[node name="QE class BB" instance=ExtResource("1_r6ary")]
+mass = 32.0
+maxSpeed = 12
+
+[node name="MainSprite" parent="." index="0"]
+scale = Vector2(0.2, 0.3)
+texture = ExtResource("2_78xho")
+
+[node name="FlightDeck" type="Node2D" parent="." index="6"]
+script = ExtResource("3_78xho")
+metadata/_custom_type_script = "uid://bppj66av8j7s0"
+
+[node name="CollisionShape2D" parent="." index="7"]
+position = Vector2(-1, -0.5)
+
+[node name="CollisionShape2D" parent="Area2D" index="0"]
+position = Vector2(4, 2)

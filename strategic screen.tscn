@@ -1,0 +1,675 @@
+[gd_scene load_steps=160 format=3 uid="uid://3kbmmbpqovgr"]
+
+[ext_resource type="Texture2D" uid="uid://bdnioiwvvjgaw" path="res://Mediterranean_Sea_location_map_(blank).svg" id="1_deeo4"]
+[ext_resource type="Script" uid="uid://bxol3q38ab1tk" path="res://strat_screen_player.gd" id="1_qkojt"]
+[ext_resource type="PackedScene" uid="uid://cre6rfne82c0j" path="res://port_(large).tscn" id="2_3vb4g"]
+[ext_resource type="Script" uid="uid://dc7v5o6ultmco" path="res://strategic_camera.gd" id="3_c35it"]
+[ext_resource type="Script" uid="uid://cnd051cj0gjpm" path="res://ship_spawner.gd" id="3_k6brs"]
+[ext_resource type="PackedScene" uid="uid://oque110oiexg" path="res://airstrip.tscn" id="3_q5uq7"]
+[ext_resource type="PackedScene" uid="uid://bawbxa8rd3iog" path="res://basic_convoy.tscn" id="3_txm20"]
+[ext_resource type="Script" uid="uid://bnwciemealmnb" path="res://time_manager.gd" id="4_g7thh"]
+[ext_resource type="PackedScene" uid="uid://7vdwbxxdcbcj" path="res://strat_scout_plane.tscn" id="4_wmbha"]
+[ext_resource type="Script" uid="uid://dma02jv74f5ly" path="res://weather_manager.gd" id="5_28t5j"]
+[ext_resource type="Script" uid="uid://bjd4quh01hox0" path="res://air_patrol_zones.gd" id="5_74pso"]
+[ext_resource type="Script" uid="uid://b1gxbjuk8jakc" path="res://premade scenes/ship_characteristics.gd" id="5_f5udg"]
+[ext_resource type="Script" uid="uid://858aaaqd26r4" path="res://AirPatrolZone.gd" id="5_rtvla"]
+[ext_resource type="Script" uid="uid://dckooemipuvpg" path="res://fleet_manager.gd" id="8_c2nhu"]
+[ext_resource type="Script" uid="uid://byhn5r46hklfk" path="res://fog_parent.gd" id="9_eaowu"]
+[ext_resource type="Script" uid="uid://cfvqley11ubey" path="res://premade_fleet_resource.gd" id="9_exl0m"]
+[ext_resource type="PackedScene" uid="uid://c3a5r6s3m7oob" path="res://basic_mil_fleet.tscn" id="9_gwlh6"]
+[ext_resource type="Texture2D" uid="uid://ckjrywte46n23" path="res://UI/repair cursor.png" id="10_3lywy"]
+[ext_resource type="PackedScene" uid="uid://dadgg3gk5mir2" path="res://UI/strategic UI Main.tscn" id="10_pp2om"]
+[ext_resource type="Shader" uid="uid://ck4vpsd6o6v5r" path="res://FogOfWar.gdshader" id="11_f8ctg"]
+[ext_resource type="Resource" uid="uid://cffmwvdjavvbu" path="res://premade scenes/Premade_ships/Regia Marina/BBs/Littorio.tres" id="13_0a3q8"]
+[ext_resource type="Resource" uid="uid://dvgwv8c38w2eg" path="res://premade scenes/Premade_ships/Regia Marina/BBs/Andrea Doria.tres" id="13_g7thh"]
+[ext_resource type="PackedScene" uid="uid://c1qh42ipaynrh" path="res://potential_conflict.tscn" id="13_nomgv"]
+[ext_resource type="Resource" uid="uid://dcxo7o83x4r6a" path="res://premade scenes/Premade_ships/Regia Marina/CLs/Bande Nere.tres" id="14_exl0m"]
+[ext_resource type="PackedScene" uid="uid://07x8tgn70tex" path="res://AutoresolveViewer.tscn" id="15_guv52"]
+[ext_resource type="PackedScene" uid="uid://bai4mj8frxb03" path="res://air_recon_line.tscn" id="15_wq0ew"]
+[ext_resource type="Script" uid="uid://bof3ji4rqoctq" path="res://italy_theatre_admiral_ai.gd" id="17_eokbr"]
+[ext_resource type="PackedScene" uid="uid://dpvjjh8vlbhi" path="res://premade scenes/Ship bodies/basic_supply_ship.tscn" id="18_3erwr"]
+[ext_resource type="PackedScene" uid="uid://bw81wi8tu8y04" path="res://ai_mil_fleet.tscn" id="18_eqccy"]
+[ext_resource type="Resource" uid="uid://cstg8cdbtp8hl" path="res://premade scenes/Premade_ships/Regia Marina/BBs/Conte_Di_Cavour.tres" id="23_7waw0"]
+[ext_resource type="Script" uid="uid://cnhx4gmphf27s" path="res://detection_manager.gd" id="24_0a3q8"]
+[ext_resource type="Resource" uid="uid://cgc8j8asoimcd" path="res://premade scenes/Premade_ships/Regia Marina/BBs/Guilio Cesare.tres" id="25_wmbha"]
+[ext_resource type="PackedScene" uid="uid://dy4jqalyinyyk" path="res://strat_detection.tscn" id="26_e4ln4"]
+[ext_resource type="Resource" uid="uid://cxrmy7mktsdhf" path="res://premade scenes/Premade_ships/Regia Marina/BBs/Roma.tres" id="26_qhrsm"]
+[ext_resource type="Resource" uid="uid://dabkn8i1vmkbp" path="res://premade scenes/Premade_ships/Regia Marina/BBs/Duilio.tres" id="27_f8ctg"]
+[ext_resource type="Resource" uid="uid://dnatqmql18qku" path="res://premade scenes/Premade_ships/Regia Marina/BBs/Vittorio Veneto.tres" id="27_otxi6"]
+[ext_resource type="Resource" uid="uid://fyp7v0yy2unp" path="res://premade scenes/Premade_ships/Regia Marina/DDs/Artigliere.tres" id="28_3nu5b"]
+[ext_resource type="Resource" uid="uid://d1q8yh8hiq8af" path="res://premade scenes/Premade_ships/Regia Marina/DDs/Alpino.tres" id="29_rtvla"]
+[ext_resource type="Resource" uid="uid://camxqw5jepres" path="res://premade scenes/Premade_ships/Regia Marina/DDs/Asari.tres" id="31_3nu5b"]
+[ext_resource type="Script" uid="uid://dovf5vx51jxw" path="res://italy_supply_ai.gd" id="32_28t5j"]
+[ext_resource type="Resource" uid="uid://cf8cq38adfuf3" path="res://premade scenes/Premade_ships/Regia Marina/DDs/Aviere.tres" id="32_rtvla"]
+[ext_resource type="Resource" uid="uid://btlxsffwbhwsc" path="res://premade scenes/Premade_ships/Regia Marina/DDs/Bersagliere.tres" id="33_74pso"]
+[ext_resource type="Script" uid="uid://dsoeqp0qx8rbf" path="res://front_line.gd" id="33_dyxfp"]
+[ext_resource type="Resource" uid="uid://cennn63jdhdvt" path="res://premade scenes/Premade_ships/Regia Marina/DDs/Bombardiere.tres" id="34_eaowu"]
+[ext_resource type="Resource" uid="uid://cit8uscgqriqc" path="res://premade scenes/Premade_ships/Regia Marina/DDs/Camicia Nera.tres" id="35_k4nbf"]
+[ext_resource type="Resource" uid="uid://cq6bb8hkabpvd" path="res://premade scenes/Premade_ships/Regia Marina/DDs/Carabiniere.tres" id="36_kgvm6"]
+[ext_resource type="Resource" uid="uid://caepsxnjllf01" path="res://premade scenes/Premade_ships/Regia Marina/DDs/Corazziere.tres" id="37_f8ctg"]
+[ext_resource type="Resource" uid="uid://7gg4e4s1kipb" path="res://premade scenes/Premade_ships/Regia Marina/DDs/Corsaro.tres" id="38_scx2m"]
+[ext_resource type="Resource" uid="uid://b1udy20gl6f24" path="res://premade scenes/Premade_ships/Regia Marina/DDs/Fuciliere.tres" id="39_hqia5"]
+[ext_resource type="Script" uid="uid://c8ox2wh0deqgu" path="res://cursor.gd" id="39_pp2om"]
+[ext_resource type="Resource" uid="uid://btoqnjcv3vdj0" path="res://premade scenes/Premade_ships/Regia Marina/DDs/Geniere.tres" id="40_jhr3e"]
+[ext_resource type="Resource" uid="uid://d4b6o3cfk3eay" path="res://premade scenes/Premade_ships/Regia Marina/DDs/Granatiere.tres" id="41_nm4mo"]
+[ext_resource type="Script" uid="uid://lwgw1rlbqcoh" path="res://input_overlay.gd" id="41_yutgp"]
+[ext_resource type="Resource" uid="uid://c1vymvxoyghbj" path="res://premade scenes/Premade_ships/Regia Marina/DDs/Lanciere.tres" id="42_bhj5y"]
+[ext_resource type="Resource" uid="uid://b5kq730pkfxo4" path="res://premade scenes/Premade_ships/Regia Marina/DDs/Legionario.tres" id="43_gk3xx"]
+[ext_resource type="Resource" uid="uid://dawutsl1t78lc" path="res://premade scenes/Premade_ships/Regia Marina/CAs/Fiume.tres" id="44_evvj7"]
+[ext_resource type="Resource" uid="uid://bs4xaa3o2cgyj" path="res://premade scenes/Premade_ships/Regia Marina/CAs/Gorizia.tres" id="45_cb7fq"]
+[ext_resource type="Resource" uid="uid://rhv3db7bxpgl" path="res://premade scenes/Premade_ships/Regia Marina/CAs/Pola.tres" id="46_uppg1"]
+[ext_resource type="Resource" uid="uid://dn0cwkwxnymst" path="res://premade scenes/Premade_ships/Regia Marina/CAs/Trento.tres" id="47_erh1l"]
+[ext_resource type="Resource" uid="uid://cfttbfl46vsne" path="res://premade scenes/Premade_ships/Regia Marina/CAs/Trieste.tres" id="48_wp0v8"]
+[ext_resource type="Resource" uid="uid://bu7i5jgg0o6x8" path="res://premade scenes/Premade_ships/Regia Marina/CAs/Zara.tres" id="49_7qogk"]
+[ext_resource type="Resource" uid="uid://m7l8l35fbjwa" path="res://premade scenes/Premade_ships/Regia Marina/CLs/Alberico da Barbiano.tres" id="50_i0fep"]
+[ext_resource type="Resource" uid="uid://by7rm8xsecnl3" path="res://premade scenes/Premade_ships/Regia Marina/CLs/Alberto di Guissano.tres" id="51_5pmgx"]
+[ext_resource type="Resource" uid="uid://bsd2invv8on8u" path="res://premade scenes/Premade_ships/Regia Marina/CLs/Armando_Diaz.tres" id="52_wgmum"]
+[ext_resource type="Resource" uid="uid://mv3b1xdvlmpi" path="res://premade scenes/Premade_ships/Regia Marina/CLs/Bartolomeo Colleoni.tres" id="53_7xnin"]
+[ext_resource type="Resource" uid="uid://b7f48wadwprp0" path="res://premade scenes/Premade_ships/Regia Marina/CLs/Duca D'Aosta.tres" id="54_gqh1y"]
+[ext_resource type="Resource" uid="uid://g2mmtvv0hb6y" path="res://premade scenes/Premade_ships/Regia Marina/CLs/Duca degli Abruzzi.tres" id="55_h45wv"]
+[ext_resource type="Resource" uid="uid://dh2byc4dbkp7g" path="res://premade scenes/Premade_ships/Regia Marina/CLs/Eugenio di Savoia.tres" id="56_ukcdw"]
+[ext_resource type="Resource" uid="uid://dfbapidln23cu" path="res://premade scenes/Premade_ships/Regia Marina/CLs/Giuseppe Garibaldi.tres" id="57_bt66a"]
+[ext_resource type="Resource" uid="uid://rwhycd4fmiit" path="res://premade scenes/Premade_ships/Regia Marina/CLs/Luigi_Cadorna.tres" id="58_y7eug"]
+[ext_resource type="Resource" uid="uid://dp3ey7ctydxt4" path="res://premade scenes/Premade_ships/Regia Marina/CLs/Muzio Attendolo.tres" id="59_kx5bl"]
+[ext_resource type="Resource" uid="uid://bhldulypioagt" path="res://premade scenes/Premade_ships/Regia Marina/CLs/Raimondo_Montecuccoli.tres" id="60_dgbim"]
+[ext_resource type="Resource" uid="uid://b5uwenwkvptga" path="res://premade scenes/Premade_ships/Royal Navy/BBs/Malaya.tres" id="63_ukcdw"]
+[ext_resource type="Resource" uid="uid://c72a81ubfnthj" path="res://premade scenes/Premade_ships/Royal Navy/BBs/Resolution.tres" id="64_bt66a"]
+[ext_resource type="Resource" uid="uid://bpldvudkqi2ml" path="res://premade scenes/Premade_ships/Royal Navy/BBs/Revenge.tres" id="65_y7eug"]
+[ext_resource type="Resource" uid="uid://en6ni8swl0ca" path="res://premade scenes/Premade_ships/Royal Navy/BBs/Royal Oak.tres" id="66_kx5bl"]
+[ext_resource type="Resource" uid="uid://day82hqmcflv4" path="res://premade scenes/Premade_ships/Royal Navy/BBs/Valiant.tres" id="67_dgbim"]
+[ext_resource type="Resource" uid="uid://caallreik6xck" path="res://premade scenes/Premade_ships/Royal Navy/BBs/Warspite.tres" id="68_wt3oi"]
+[ext_resource type="Resource" uid="uid://6xewj7feih5g" path="res://premade scenes/Premade_ships/Royal Navy/CAs/Australia.tres" id="69_4gk35"]
+[ext_resource type="Resource" uid="uid://djhg6ywkhx5qr" path="res://premade scenes/Premade_ships/Royal Navy/CAs/Berwick.tres" id="70_i6lev"]
+[ext_resource type="Resource" uid="uid://bc50taql5w8i3" path="res://premade scenes/Premade_ships/Royal Navy/CAs/Effingham.tres" id="71_4622c"]
+[ext_resource type="Resource" uid="uid://ugk5mcireugf" path="res://premade scenes/Premade_ships/Royal Navy/CAs/Exeter.tres" id="72_breap"]
+[ext_resource type="Resource" uid="uid://46rp18yq4l7c" path="res://premade scenes/Premade_ships/Royal Navy/CAs/Hawkins.tres" id="73_yjr78"]
+[ext_resource type="Resource" uid="uid://hscun81bb743" path="res://premade scenes/Premade_ships/Royal Navy/CAs/Suffolk.tres" id="74_4jg8c"]
+[ext_resource type="Resource" uid="uid://dp83rfowkw6j3" path="res://premade scenes/Premade_ships/Royal Navy/CAs/York.tres" id="75_uy4s3"]
+[ext_resource type="Resource" uid="uid://csajxq6e2jike" path="res://premade scenes/Premade_ships/Royal Navy/CLs/Achilles.tres" id="76_dhulf"]
+[ext_resource type="Resource" uid="uid://2bxm6qymtba" path="res://premade scenes/Premade_ships/Royal Navy/CLs/Hobart.tres" id="77_qlsq4"]
+[ext_resource type="Resource" uid="uid://iyfkepwjo748" path="res://premade scenes/Premade_ships/Royal Navy/CLs/Leander.tres" id="78_aikgk"]
+[ext_resource type="Resource" uid="uid://bqexfmt0acrsy" path="res://premade scenes/Premade_ships/Royal Navy/CLs/Neptune.tres" id="79_axc2b"]
+[ext_resource type="Resource" uid="uid://dbi28k75ry0y6" path="res://premade scenes/Premade_ships/Royal Navy/CLs/Orion.tres" id="80_v1wis"]
+[ext_resource type="Resource" uid="uid://bk3y1ifp1v6ns" path="res://premade scenes/Premade_ships/Royal Navy/DDs/Anthony.tres" id="81_l0fe7"]
+[ext_resource type="Resource" uid="uid://d4amjslqe5ub2" path="res://premade scenes/Premade_ships/Royal Navy/DDs/Acheron.tres" id="82_byqnp"]
+[ext_resource type="Resource" uid="uid://dfj5s6rranail" path="res://premade scenes/Premade_ships/Royal Navy/DDs/Acasta.tres" id="83_4tsq5"]
+[ext_resource type="Resource" uid="uid://cmr4mydqqqpqj" path="res://premade scenes/Premade_ships/Regia Marina/SSs/Acciaio.tres" id="84_bx3gm"]
+[ext_resource type="Resource" uid="uid://bxdy6gxsqkrs2" path="res://premade scenes/Premade_ships/Royal Navy/DDs/Boreas.tres" id="84_rsk4t"]
+[ext_resource type="Resource" uid="uid://dpv6wko6mrbsq" path="res://premade scenes/Premade_ships/Regia Marina/SSs/Adua.tres" id="85_pg3oc"]
+[ext_resource type="Resource" uid="uid://dxfnjyed6olub" path="res://premade scenes/Premade_ships/Royal Navy/DDs/Bulldog.tres" id="85_u0vvb"]
+[ext_resource type="Resource" uid="uid://d24ptdgr1lx7t" path="res://premade scenes/Premade_ships/Regia Marina/SSs/Agostino Barbarigo.tres" id="86_rsix4"]
+[ext_resource type="Resource" uid="uid://dbhrs4oq0dhnc" path="res://premade scenes/Premade_ships/Royal Navy/DDs/Brilliant.tres" id="86_smjl6"]
+[ext_resource type="Resource" uid="uid://csjmjt8sa76jw" path="res://premade scenes/Premade_ships/Regia Marina/SSs/Alabastro.tres" id="87_2fhxk"]
+[ext_resource type="Resource" uid="uid://b5ijklffomv3f" path="res://premade scenes/Premade_ships/Royal Navy/DDs/Keith.tres" id="87_ib225"]
+[ext_resource type="Resource" uid="uid://bno244ft6xh20" path="res://premade scenes/Premade_ships/Regia Marina/SSs/Alagi.tres" id="88_228e6"]
+[ext_resource type="Resource" uid="uid://bsa8vc4sx82va" path="res://premade scenes/Premade_ships/Royal Navy/DDs/Codrington.tres" id="88_hi7my"]
+[ext_resource type="Resource" uid="uid://rh0ts4adm2fb" path="res://premade scenes/Premade_ships/Regia Marina/SSs/Alessandro Malaspina.tres" id="89_gar18"]
+[ext_resource type="Resource" uid="uid://b1yw130lfbguo" path="res://premade scenes/Premade_ships/Regia Marina/SSs/Ambra.tres" id="90_qe8f4"]
+[ext_resource type="Resource" uid="uid://b0wf43kk8uvm8" path="res://premade scenes/Premade_ships/Regia Marina/SSs/Alpino Bagnolini.tres" id="91_guv52"]
+[ext_resource type="Resource" uid="uid://cbbi8crbibwjl" path="res://premade scenes/Premade_ships/Regia Marina/SSs/Ametista.tres" id="92_wq0ew"]
+[ext_resource type="Resource" uid="uid://by8bxg440vlgu" path="res://premade scenes/Premade_ships/Regia Marina/SSs/Andrea Provana.tres" id="93_ig7bs"]
+[ext_resource type="Resource" uid="uid://dr0cgqq80aiei" path="res://premade scenes/Premade_ships/Regia Marina/SSs/Anfitrite.tres" id="94_83ddw"]
+[ext_resource type="Resource" uid="uid://dr24246t1ojjo" path="res://premade scenes/Premade_ships/Regia Marina/SSs/Angelo Emo.tres" id="95_0sexl"]
+[ext_resource type="Resource" uid="uid://txcpyhdx14kw" path="res://premade scenes/Premade_ships/Regia Marina/SSs/Antonio Sciesa.tres" id="96_7xhx3"]
+[ext_resource type="Resource" uid="uid://q6s5ut8fk4wf" path="res://premade scenes/Premade_ships/Regia Marina/SSs/Aradam.tres" id="97_mcnsr"]
+[ext_resource type="Resource" uid="uid://ctn3ju2reow1k" path="res://premade scenes/Premade_ships/Regia Marina/SSs/Archimede II.tres" id="98_i3rfg"]
+[ext_resource type="Resource" uid="uid://cigumdc4rlsty" path="res://premade scenes/Premade_ships/Regia Marina/SSs/Archimede�.tres" id="99_3hquf"]
+[ext_resource type="Resource" uid="uid://dv87dsmxhkduh" path="res://premade scenes/Premade_ships/Regia Marina/SSs/Argento.tres" id="100_07vph"]
+[ext_resource type="Resource" uid="uid://cruij003p6s08" path="res://premade scenes/Premade_ships/Regia Marina/SSs/Argo.tres" id="101_jkk2w"]
+[ext_resource type="Resource" uid="uid://c027kjg3wttgc" path="res://premade scenes/Premade_ships/Regia Marina/SSs/Argonauta�.tres" id="102_5deed"]
+[ext_resource type="Resource" uid="uid://cnqv615jpxxhm" path="res://premade scenes/Premade_ships/Regia Marina/SSs/Ascianghi.tres" id="103_oo653"]
+[ext_resource type="Resource" uid="uid://baqo8y3q7sgcx" path="res://premade scenes/Premade_ships/Regia Marina/SSs/Asteria.tres" id="104_elkwf"]
+[ext_resource type="Resource" uid="uid://cgw5yn8tqv47u" path="res://premade scenes/Premade_ships/Regia Marina/SSs/Avorio.tres" id="105_401eo"]
+[ext_resource type="Resource" uid="uid://l66iy08qrwcx" path="res://premade scenes/Premade_ships/Regia Marina/SSs/Axum.tres" id="106_hoyhd"]
+[ext_resource type="Resource" uid="uid://cdixhbyjkjg0m" path="res://premade scenes/Premade_ships/Regia Marina/SSs/Balilla.tres" id="107_w20tb"]
+[ext_resource type="Resource" uid="uid://b2kulu2ufqhwq" path="res://premade scenes/Premade_ships/Regia Marina/SSs/Beilul.tres" id="108_5cn26"]
+[ext_resource type="Resource" uid="uid://bvaf2xa5s07cl" path="res://premade scenes/Premade_ships/Regia Marina/SSs/Berillo.tres" id="109_bng1e"]
+[ext_resource type="Resource" uid="uid://csslvi3ujtw32" path="res://premade scenes/Premade_ships/Regia Marina/SSs/Brin.tres" id="110_lvauk"]
+[ext_resource type="Resource" uid="uid://ddmial2klrssf" path="res://premade scenes/Premade_ships/Regia Marina/SSs/Bronzo.tres" id="111_bektd"]
+[ext_resource type="Resource" uid="uid://yikacrwvsl1d" path="res://premade scenes/Premade_ships/Regia Marina/SSs/Capitano Tarantini.tres" id="112_ox4gr"]
+[ext_resource type="Resource" uid="uid://r7x7k5qwpo7h" path="res://premade scenes/Premade_ships/Regia Marina/SSs/Ciro Menotti.tres" id="113_d2lb6"]
+[ext_resource type="Resource" uid="uid://bpr5cycjphp4s" path="res://premade scenes/Premade_ships/Regia Marina/SSs/Cobalto.tres" id="114_bi6l2"]
+[ext_resource type="Resource" uid="uid://bp1jblooaxbtb" path="res://premade scenes/Premade_ships/Regia Marina/SSs/Console Generale Liuzzi.tres" id="115_kcbge"]
+[ext_resource type="Resource" uid="uid://bi17nfh27c7mo" path="res://premade scenes/Premade_ships/Regia Marina/SSs/Corallo.tres" id="116_c4ycu"]
+[ext_resource type="Resource" uid="uid://beuf113jdsq4u" path="res://premade scenes/Premade_ships/Regia Marina/SSs/Dagabur.tres" id="117_u4wy7"]
+[ext_resource type="Resource" uid="uid://wqpxv84hnq87" path="res://premade scenes/Premade_ships/Regia Marina/SSs/Delfino.tres" id="118_ofgls"]
+[ext_resource type="Resource" uid="uid://dq3lrhek3os3b" path="res://premade scenes/Premade_ships/Regia Marina/SSs/Des Geneys.tres" id="119_nick4"]
+[ext_resource type="Resource" uid="uid://b4q5jsut4oohq" path="res://premade scenes/Premade_ships/Regia Marina/SSs/Diamante.tres" id="120_ewa6u"]
+[ext_resource type="Resource" uid="uid://c80a4w8wl1hdh" path="res://premade scenes/Premade_ships/Regia Marina/SSs/Diaspro.tres" id="121_7enuw"]
+[ext_resource type="Resource" uid="uid://benwk0n0d34u1" path="res://premade scenes/Premade_ships/Regia Marina/SSs/Domenico Millelire.tres" id="122_6lp5h"]
+[ext_resource type="Resource" uid="uid://uc5qmsinjm1l" path="res://premade scenes/Premade_ships/Regia Marina/SSs/Durbo.tres" id="123_nouvm"]
+[ext_resource type="Resource" uid="uid://bfxk21kaoeec3" path="res://premade scenes/Premade_ships/Regia Marina/SSs/Enrico Dandolo.tres" id="124_0a8sh"]
+[ext_resource type="Script" uid="uid://p8y6mxiho622" path="res://cursor_controller.gd" id="138_pg3oc"]
+[ext_resource type="Script" uid="uid://q866f6swvfpm" path="res://high_command.gd" id="139_rsix4"]
+[ext_resource type="Script" uid="uid://d2lhcm4apcyuk" path="res://military_industrial_complex.gd" id="140_2fhxk"]
+[ext_resource type="Resource" uid="uid://crk8vrfnxx4sg" path="res://TechTree/Tizard Mission.tres" id="141_228e6"]
+[ext_resource type="Script" uid="uid://bvfl143udox67" path="res://manufacturer_tech_tree.gd" id="141_qe8f4"]
+[ext_resource type="Resource" uid="uid://b3hth34w576k7" path="res://TechTree/Vickers-Armstrongs.tres" id="143_guv52"]
+
+[sub_resource type="Curve2D" id="Curve2D_wmbha"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 11, -12, 0, 0, 0, 0, 17, 9, 0, 0, 0, 0, 10, 22, 0, 0, 0, 0, -14, 25, 0, 0, 0, 0, -32, 17, 0, 0, 0, 0, -38, -3, 0, 0, 0, 0, -33, -19, 0, 0, 0, 0, -18, -25, 0, 0, 0, 0, -8, -23, 0, 0, 0, 0, 32, -23, 0, 0, 0, 0, 42, 1, 0, 0, 0, 0, 33, 36, 0, 0, 0, 0, -1, 40, 0, 0, 0, 0, -46, 35, 0, 0, 0, 0, -54, 9, 0, 0, 0, 0, -55, -6, 0, 0, 0, 0, -1, -1)
+}
+point_count = 17
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_dyxfp"]
+vertices = PackedVector2Array(137, 251, 140, 94, 198, 150, 188, 263, 592, 101, 648, 76, 621, 226, 474, 318, 455, 101, 460, 76, 525, 116, 599, 305, 555, 331, 504, 333, 197, 287, 281, 167, 406, 345, 431, 110)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 5, 6), PackedInt32Array(7, 8, 9, 10, 6, 11, 12, 13), PackedInt32Array(14, 3, 2, 15, 16), PackedInt32Array(10, 4, 6), PackedInt32Array(7, 16, 15, 17, 8)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(599, 305, 555, 331, 504, 333, 474, 318, 406, 345, 197, 287, 188, 263, 137, 251, 140, 94, 198, 150, 281, 167, 431, 110, 455, 101, 460, 76, 525, 116, 592, 101, 648, 76, 621, 226)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_3erwr"]
+vertices = PackedVector2Array(-316, -136, -297, -141, -317, -113, -345, -106, -324, -183, -329, -247, -317, -268, -297, -205, -304, -194, -819, 129, -848, 117, -799, 90, -785, 149, -703, 80, -734, 139, -615, -15, -640, -44, -587, -117, -514, -154, -446, 69, -627, 108, -694, 148, -723, 150, -655, 36, -577, 86, -514, -214, -477, -227, -400, -207, -325, -161, -366, -238)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 5, 6, 7, 8), PackedInt32Array(9, 10, 11), PackedInt32Array(12, 9, 11, 13, 14), PackedInt32Array(15, 16, 17, 18, 3, 19), PackedInt32Array(20, 21, 22, 14, 13, 23), PackedInt32Array(24, 20, 23, 15), PackedInt32Array(19, 24, 15), PackedInt32Array(0, 3, 18, 25, 26, 27, 28), PackedInt32Array(4, 28, 27, 29, 5)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-317, -113, -345, -106, -446, 69, -577, 86, -627, 108, -694, 148, -723, 150, -734, 139, -785, 149, -819, 129, -848, 117, -799, 90, -703, 80, -655, 36, -615, -15, -640, -44, -587, -117, -514, -154, -514, -214, -477, -227, -400, -207, -366, -238, -329, -247, -317, -268, -297, -205, -304, -194, -324, -183, -325, -161, -316, -136, -297, -141)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_f5udg"]
+vertices = PackedVector2Array(-110, -307, -81, -261, -98, -261, -126, -291, 20, -87, -63, -139, -53, -146, 12, -186, 64, -147, 54, -83, -147, -329, -140, -326, -148, -318, -170, -323, 101, 41, -87, 90, -82, 27, -72, 26, -57, 21, -43, 5, 89, 2, -38, -17, -20, -18, 92, -35, 104, -18, -20, -36, 66, -44, -27, -45, -42, -57, -34, -75, -26, -90, -10, -85, -1, -81, 8, -74, 8, -67, -190, -295, -193, -310, -147, -291, -185, -288, 64, -57, 21, -59, -16, -93, 68, -73, 31, -70, -41, -228, -56, -156, -67, -225, -101, -162, -126, -177, -148, -231, -178, -248, -195, -275)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 5, 6, 7, 8, 9), PackedInt32Array(10, 11, 12, 13), PackedInt32Array(14, 15, 16, 17), PackedInt32Array(14, 17, 18), PackedInt32Array(14, 18, 19, 20), PackedInt32Array(20, 19, 21, 22), PackedInt32Array(23, 24, 20, 22, 25, 26), PackedInt32Array(27, 28, 29, 30, 31, 32, 33, 34), PackedInt32Array(35, 36, 13, 12, 37, 38), PackedInt32Array(39, 26, 25, 40), PackedInt32Array(30, 41, 31), PackedInt32Array(25, 27, 34, 40), PackedInt32Array(42, 39, 40, 43, 9), PackedInt32Array(9, 43, 4), PackedInt32Array(44, 7, 6, 45, 46), PackedInt32Array(3, 2, 46, 45, 47, 48, 49, 37), PackedInt32Array(38, 37, 49, 50, 51)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-82, 27, -87, 90, 101, 41, 89, 2, 104, -18, 92, -35, 66, -44, 64, -57, 68, -73, 54, -83, 64, -147, 12, -186, -41, -228, -67, -225, -98, -261, -81, -261, -110, -307, -126, -291, -147, -291, -148, -318, -140, -326, -147, -329, -170, -323, -193, -310, -190, -295, -185, -288, -195, -275, -178, -248, -148, -231, -126, -177, -101, -162, -56, -156, -53, -146, -63, -139, 20, -87, 31, -70, 21, -59, 8, -67, 8, -74, -1, -81, -10, -85, -16, -93, -26, -90, -34, -75, -42, -57, -27, -45, -20, -36, -20, -18, -38, -17, -43, 5, -57, 21, -72, 26)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_u8f84"]
+vertices = PackedVector2Array(199, 150, 141, 94, 197, 92, 282, 167, 220, -71, 299, -44, 331, 0, 287, -6, 195, -32, 178, -93, 385, 82, 432, 110, 379, 130, 358, 84, 184, 41, 214, 53, 223, -100, 305, -99, 342, 62, 352, 74, 292, 17, 321, 39, 232, -1)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 5, 6, 7, 8), PackedInt32Array(8, 9, 4), PackedInt32Array(10, 11, 12, 13), PackedInt32Array(2, 14, 15), PackedInt32Array(16, 17, 5, 4), PackedInt32Array(18, 19, 13, 12, 3, 2, 15, 20, 21), PackedInt32Array(22, 8, 7, 20), PackedInt32Array(15, 22, 20)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(232, -1, 195, -32, 178, -93, 220, -71, 223, -100, 305, -99, 299, -44, 331, 0, 287, -6, 292, 17, 321, 39, 342, 62, 352, 74, 358, 84, 385, 82, 432, 110, 379, 130, 282, 167, 199, 150, 141, 94, 197, 92, 184, 41, 214, 53)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_k6brs"]
+vertices = PackedVector2Array(-307, -119, -316, -113, -301, -133, -188, 19, -187, 57, -215, -4, -336, -7, -313, -18, -296, -205, -316, -268, -299, -263, -288, -258, -263, -246, -254, -202, -292, -191, -307, -32, -290, -30, -164, -121, -290, -114, -296, -141, -290, -176, -288, -164, -74, -69, -51, -15, -66, -3, -287, -79, -280, -89, -76, 10, -149, -125)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2), PackedInt32Array(3, 4, 5), PackedInt32Array(5, 6, 7), PackedInt32Array(8, 9, 10, 11, 12, 13), PackedInt32Array(14, 8, 13), PackedInt32Array(5, 7, 15, 16), PackedInt32Array(17, 18, 0, 2, 19), PackedInt32Array(20, 14, 13, 17, 21), PackedInt32Array(19, 21, 17), PackedInt32Array(22, 23, 24), PackedInt32Array(5, 16, 25, 26, 17), PackedInt32Array(26, 18, 17), PackedInt32Array(27, 3, 5, 17, 28, 22, 24)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-299, -263, -316, -268, -296, -205, -292, -191, -290, -176, -288, -164, -296, -141, -301, -133, -301, -133, -316, -113, -307, -119, -290, -114, -280, -89, -287, -79, -290, -30, -307, -32, -313, -18, -336, -7, -215, -4, -187, 57, -188, 19, -76, 10, -66, -3, -51, -15, -74, -69, -149, -125, -164, -121, -254, -202, -263, -246, -288, -258)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_txm20"]
+vertices = PackedVector2Array(-406, 1, -344, -109, -336, -10, -302, 49, -445, 66, -215, -7, -239, 60, -187, 54, -151, 256, -188, 258, -245, 220, -273, 197, -223, 142, -87, 87, -251, 108, -94, 274, 53, 51, 141, 91, 138, 248, 113, 258, 101, 38, -61, 322, 82, 287, 9, 344, 76, 310, 45, 374, 87, 341, 64, 368)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2), PackedInt32Array(3, 4, 0, 2, 5), PackedInt32Array(6, 3, 5, 7), PackedInt32Array(8, 9, 10, 11, 12, 13), PackedInt32Array(12, 14, 6, 7, 13), PackedInt32Array(15, 8, 13, 16, 17, 18, 19), PackedInt32Array(16, 20, 17), PackedInt32Array(21, 15, 19, 22, 23), PackedInt32Array(23, 22, 24, 25), PackedInt32Array(25, 24, 26, 27)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(138, 248, 113, 258, 82, 287, 76, 310, 87, 341, 64, 368, 45, 374, 9, 344, -61, 322, -94, 274, -151, 256, -188, 258, -245, 220, -273, 197, -223, 142, -251, 108, -239, 60, -302, 49, -445, 66, -406, 1, -344, -109, -336, -10, -215, -7, -187, 54, -87, 87, 53, 51, 101, 38, 141, 91)])
+agent_radius = 0.0
+
+[sub_resource type="Curve2D" id="Curve2D_ukcdw"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -215, 91, 0, 0, 0, 0, -226, 96, 0, 0, 0, 0, -235, 111, 0, 0, 0, 0, -228, 125, 0, 0, 0, 0, -224, 136, 0, 0, 0, 0, -208, 142, 0, 0, 0, 0, -214, 160, 0, 0, 0, 0, -227, 179, 0, 0, 0, 0, -240, 200, 0, 0, 0, 0, -251, 213, 0, 0, 0, 0, -221, 228, 0, 0, 0, 0, -206, 234, 0, 0, 0, 0, -197, 241, 0, 0, 0, 0, -181, 249, 0, 0, 0, 0, -154, 259, 0, 0, 0, 0, -119, 261, 0, 0, 0, 0, -106, 270, 0, 0, 0, 0, -69, 284, 0, 0, 0, 0, -62, 315, 0, 0, 0, 0, -51, 324, 0, 0, 0, 0, -31, 332, 0, 0, 0, 0, -4, 338, 0, 0, 0, 0, 19, 345, 0, 0, 0, 0, 51, 364, 0, 0, 0, 0, 69, 376, 0, 0, 0, 0, 92, 375, 0, 0, 0, 0, 115, 359, 0, 0, 0, 0, 113, 335, 0, 0, 0, 0, 110, 329, 0, 0, 0, 0, 106, 311, 0, 0, 0, 0, 109, 303, 0, 0, 0, 0, 114, 286, 0, 0, 0, 0, 124, 278, 0, 0, 0, 0, 166, 263, 0, 0, 0, 0, 203, 269, 0, 0, 0, 0, 224, 280, 0, 0, 0, 0, 231, 293, 0, 0, 0, 0, 243, 298, 0, 0, 0, 0, 259, 300, 0, 0, 0, 0, 277, 307, 0, 0, 0, 0, 298, 316, 0, 0, 0, 0, 325, 322, 0, 0, 0, 0, 375, 335, 0, 0, 0, 0, 395, 342, 0, 0, 0, 0, 442, 350, 0, 0, 0, 0, 470, 330, 0, 0, 0, 0, 498, 324, 0, 0, 0, 0, 565, 345)
+}
+point_count = 48
+
+[sub_resource type="Curve2D" id="Curve2D_bt66a"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -284, 21, 0, 0, 0, 0, -287, 42, 0, 0, 0, 0, -284, 57, 0, 0, 0, 0, -281, 73, 0, 0, 0, 0, -272, 95, 0, 0, 0, 0, -279, 108, 0, 0, 0, 0, -282, 127, 0, 0, 0, 0, -288, 147, 0, 0, 0, 0, -294, 178, 0, 0, 0, 0, -251, 213, 0, 0, 0, 0, -221, 228, 0, 0, 0, 0, -206, 234, 0, 0, 0, 0, -197, 241, 0, 0, 0, 0, -181, 249, 0, 0, 0, 0, -154, 259, 0, 0, 0, 0, -135, 268, 0, 0, 0, 0, -121, 279, 0, 0, 0, 0, -94, 288, 0, 0, 0, 0, -62, 315, 0, 0, 0, 0, -51, 324, 0, 0, 0, 0, -31, 332, 0, 0, 0, 0, -4, 338, 0, 0, 0, 0, 19, 345, 0, 0, 0, 0, 51, 364, 0, 0, 0, 0, 69, 376, 0, 0, 0, 0, 92, 375, 0, 0, 0, 0, 115, 359, 0, 0, 0, 0, 113, 335, 0, 0, 0, 0, 110, 329, 0, 0, 0, 0, 106, 311, 0, 0, 0, 0, 109, 303, 0, 0, 0, 0, 114, 286, 0, 0, 0, 0, 124, 278, 0, 0, 0, 0, 166, 263, 0, 0, 0, 0, 203, 269, 0, 0, 0, 0, 224, 280, 0, 0, 0, 0, 231, 293, 0, 0, 0, 0, 243, 298, 0, 0, 0, 0, 259, 300, 0, 0, 0, 0, 277, 307, 0, 0, 0, 0, 298, 316, 0, 0, 0, 0, 325, 322, 0, 0, 0, 0, 375, 335, 0, 0, 0, 0, 395, 342, 0, 0, 0, 0, 442, 350, 0, 0, 0, 0, 470, 330, 0, 0, 0, 0, 498, 324, 0, 0, 0, 0, 565, 345)
+}
+point_count = 48
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_74pso"]
+shader = ExtResource("11_f8ctg")
+shader_parameter/fog_strength = 0.85
+shader_parameter/reveal_duration = 15.0
+shader_parameter/cycleTime = 0.25
+
+[sub_resource type="Resource" id="Resource_e4ln4"]
+script = ExtResource("9_exl0m")
+flagship = ExtResource("13_0a3q8")
+admiral = "Italian Guy"
+otherships = Array[ExtResource("5_f5udg")]([ExtResource("14_exl0m"), ExtResource("13_g7thh"), ExtResource("23_7waw0"), ExtResource("27_f8ctg"), ExtResource("25_wmbha"), ExtResource("26_qhrsm"), ExtResource("27_otxi6"), ExtResource("28_3nu5b"), ExtResource("29_rtvla"), ExtResource("31_3nu5b"), ExtResource("32_rtvla"), ExtResource("33_74pso"), ExtResource("34_eaowu"), ExtResource("35_k4nbf"), ExtResource("36_kgvm6"), ExtResource("37_f8ctg"), ExtResource("38_scx2m"), ExtResource("39_hqia5"), ExtResource("40_jhr3e"), ExtResource("41_nm4mo"), ExtResource("42_bhj5y"), ExtResource("43_gk3xx"), ExtResource("44_evvj7"), ExtResource("45_cb7fq"), ExtResource("46_uppg1"), ExtResource("47_erh1l"), ExtResource("48_wp0v8"), ExtResource("49_7qogk"), ExtResource("50_i0fep"), ExtResource("51_5pmgx"), ExtResource("52_wgmum"), ExtResource("53_7xnin"), ExtResource("14_exl0m"), ExtResource("54_gqh1y"), ExtResource("55_h45wv"), ExtResource("56_ukcdw"), ExtResource("57_bt66a"), ExtResource("58_y7eug"), ExtResource("59_kx5bl"), ExtResource("60_dgbim")])
+startingPos = Vector2(-18, -90)
+metadata/_custom_type_script = "uid://cfvqley11ubey"
+
+[sub_resource type="Resource" id="Resource_50763"]
+script = ExtResource("9_exl0m")
+flagship = ExtResource("63_ukcdw")
+admiral = "Huntington"
+otherships = Array[ExtResource("5_f5udg")]([ExtResource("64_bt66a"), ExtResource("65_y7eug"), ExtResource("66_kx5bl"), ExtResource("67_dgbim"), ExtResource("68_wt3oi"), ExtResource("69_4gk35"), ExtResource("70_i6lev"), ExtResource("71_4622c"), ExtResource("72_breap"), ExtResource("73_yjr78"), ExtResource("74_4jg8c"), ExtResource("75_uy4s3"), ExtResource("76_dhulf"), ExtResource("77_qlsq4"), ExtResource("78_aikgk"), ExtResource("79_axc2b"), ExtResource("80_v1wis"), ExtResource("81_l0fe7"), ExtResource("82_byqnp"), ExtResource("83_4tsq5"), ExtResource("84_rsk4t"), ExtResource("85_u0vvb"), ExtResource("86_smjl6"), ExtResource("87_ib225"), ExtResource("88_hi7my")])
+startingPos = Vector2(510, 328)
+metadata/_custom_type_script = "uid://cfvqley11ubey"
+
+[sub_resource type="Resource" id="Resource_umr1u"]
+script = ExtResource("9_exl0m")
+flagship = ExtResource("84_bx3gm")
+admiral = "italian sub guy"
+otherships = Array[ExtResource("5_f5udg")]([ExtResource("85_pg3oc"), ExtResource("86_rsix4"), ExtResource("87_2fhxk"), ExtResource("88_228e6"), ExtResource("89_gar18"), ExtResource("90_qe8f4"), ExtResource("91_guv52"), ExtResource("92_wq0ew"), ExtResource("93_ig7bs"), ExtResource("94_83ddw"), ExtResource("95_0sexl"), ExtResource("96_7xhx3"), ExtResource("97_mcnsr"), ExtResource("98_i3rfg"), ExtResource("99_3hquf"), ExtResource("100_07vph"), ExtResource("101_jkk2w"), ExtResource("102_5deed"), ExtResource("103_oo653"), ExtResource("104_elkwf"), ExtResource("105_401eo"), ExtResource("106_hoyhd"), ExtResource("107_w20tb"), ExtResource("108_5cn26"), ExtResource("109_bng1e"), ExtResource("110_lvauk"), ExtResource("111_bektd"), ExtResource("112_ox4gr"), ExtResource("113_d2lb6"), ExtResource("114_bi6l2"), ExtResource("115_kcbge"), ExtResource("116_c4ycu"), ExtResource("117_u4wy7"), ExtResource("118_ofgls"), ExtResource("119_nick4"), ExtResource("120_ewa6u"), ExtResource("121_7enuw"), ExtResource("122_6lp5h"), ExtResource("123_nouvm"), ExtResource("124_0a8sh")])
+startingPos = Vector2(-18, -90)
+metadata/_custom_type_script = "uid://cfvqley11ubey"
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_eokbr"]
+size = Vector2(50, 50)
+
+[node name="StrategicScreen" type="Node2D"]
+process_mode = 1
+
+[node name="Map_Objects" type="Node2D" parent="."]
+
+[node name="Background" type="Sprite2D" parent="Map_Objects"]
+z_index = -1
+texture = ExtResource("1_deeo4")
+
+[node name="Ports" type="Node2D" parent="Map_Objects/Background"]
+
+[node name="Taranto" parent="Map_Objects/Background/Ports" instance=ExtResource("2_3vb4g")]
+position = Vector2(-18, -90)
+supply = 100000
+supply_generation_per_tick = 2
+numBerths = 10
+
+[node name="Tobruk" parent="Map_Objects/Background/Ports" instance=ExtResource("2_3vb4g")]
+position = Vector2(218, 289)
+supply = 10000
+supply_per_tick = 1
+numBerths = 10
+
+[node name="Tripoli" parent="Map_Objects/Background/Ports" instance=ExtResource("2_3vb4g")]
+position = Vector2(-164, 252)
+supply = 10000
+supply_per_tick = 1
+numBerths = 10
+
+[node name="Naples" parent="Map_Objects/Background/Ports" instance=ExtResource("2_3vb4g")]
+position = Vector2(-139, -115)
+supply = 100000
+supply_generation_per_tick = 2
+numBerths = 1
+
+[node name="La Maddelena" parent="Map_Objects/Background/Ports" instance=ExtResource("2_3vb4g")]
+position = Vector2(-299, -122)
+supply = 100000
+supply_generation_per_tick = 2
+numBerths = 10
+
+[node name="Venice" parent="Map_Objects/Background/Ports" instance=ExtResource("2_3vb4g")]
+position = Vector2(-190, -309)
+supply = 100000
+supply_generation_per_tick = 2
+numBerths = 10
+
+[node name="Pula" parent="Map_Objects/Background/Ports" instance=ExtResource("2_3vb4g")]
+position = Vector2(-138, -287)
+supply = 100000
+supply_generation_per_tick = 2
+numBerths = 10
+
+[node name="La Spezia" parent="Map_Objects/Background/Ports" instance=ExtResource("2_3vb4g")]
+position = Vector2(-267, -240)
+supply = 100000
+supply_generation_per_tick = 2
+numBerths = 10
+
+[node name="Leros" parent="Map_Objects/Background/Ports" instance=ExtResource("2_3vb4g")]
+position = Vector2(319, 54)
+supply = 10000
+supply_per_tick = 1
+numBerths = 5
+
+[node name="Crete" parent="Map_Objects/Background/Ports" instance=ExtResource("2_3vb4g")]
+position = Vector2(230, 138)
+supply = 100000
+supply_per_tick = 1
+numBerths = 10
+
+[node name="Gibraltar" parent="Map_Objects/Background/Ports" instance=ExtResource("2_3vb4g")]
+position = Vector2(-828, 115)
+team = 1
+supply = 100000
+supply_generation_per_tick = 10
+numBerths = 100
+
+[node name="Alexandria" parent="Map_Objects/Background/Ports" instance=ExtResource("2_3vb4g")]
+position = Vector2(509, 328)
+team = 1
+supply = 10000
+supply_generation_per_tick = 5
+numBerths = 10
+
+[node name="Malta" parent="Map_Objects/Background/Ports" instance=ExtResource("2_3vb4g")]
+position = Vector2(-117, 114)
+team = 1
+supply = 10000
+supply_per_tick = 3
+numBerths = 10
+
+[node name="Airstrips" type="Node2D" parent="Map_Objects/Background"]
+
+[node name="Airstrip2" parent="Map_Objects/Background/Airstrips" node_paths=PackedStringArray("Paths") instance=ExtResource("3_q5uq7")]
+position = Vector2(159, 265)
+ScoutPlane = ExtResource("4_wmbha")
+Paths = [NodePath("Path2D")]
+radius = 30.0
+
+[node name="Path2D" type="Path2D" parent="Map_Objects/Background/Airstrips/Airstrip2"]
+curve = SubResource("Curve2D_wmbha")
+
+[node name="Airstrip" parent="Map_Objects/Background/Airstrips" node_paths=PackedStringArray("Paths") instance=ExtResource("3_q5uq7")]
+position = Vector2(-117, 113)
+ScoutPlane = ExtResource("4_wmbha")
+Paths = [NodePath("Path2D")]
+ControllingTeam = 1
+radius = 30.0
+
+[node name="Path2D" type="Path2D" parent="Map_Objects/Background/Airstrips/Airstrip"]
+curve = SubResource("Curve2D_wmbha")
+
+[node name="AirPatrolZones" type="Node2D" parent="Map_Objects/Background"]
+visible = false
+z_index = 5
+script = ExtResource("5_74pso")
+
+[node name="Area2D" type="Area2D" parent="Map_Objects/Background/AirPatrolZones"]
+position = Vector2(31, 135)
+script = ExtResource("5_rtvla")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Map_Objects/Background/AirPatrolZones/Area2D"]
+modulate = Color(0.756852, 0.744972, 0, 1)
+position = Vector2(-35, -72)
+polygon = PackedVector2Array(0, -2, -42, 97, 48, 142, 106, 142, 105, 53)
+
+[node name="Polygon2D" type="Polygon2D" parent="Map_Objects/Background/AirPatrolZones/Area2D"]
+color = Color(1, 1, 0.545098, 0.545098)
+polygon = PackedVector2Array(-35, -75, -77, 26, 12, 70, 70, 71, 71, -18)
+
+[node name="Area2D5" type="Area2D" parent="Map_Objects/Background/AirPatrolZones"]
+position = Vector2(203, 224)
+script = ExtResource("5_rtvla")
+zone_id = 1
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Map_Objects/Background/AirPatrolZones/Area2D5"]
+modulate = Color(0.674282, 0.835908, 3.85046e-07, 1)
+position = Vector2(-35, -72)
+polygon = PackedVector2Array(-121, 52, -68, 111, 48, 142, 138, 165, 159, 112, -26, 54)
+
+[node name="Polygon2D" type="Polygon2D" parent="Map_Objects/Background/AirPatrolZones/Area2D5"]
+color = Color(1, 1, 0.545098, 0.545098)
+polygon = PackedVector2Array(-158, -20, -110, 43, 12, 70, 102, 91, 124, 41, -60, -17)
+
+[node name="Area2D2" type="Area2D" parent="Map_Objects/Background/AirPatrolZones"]
+script = ExtResource("5_rtvla")
+zone_id = 2
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Map_Objects/Background/AirPatrolZones/Area2D2"]
+modulate = Color(0.811741, 0.804581, 1.92523e-06, 1)
+position = Vector2(-44, 161)
+polygon = PackedVector2Array(0, -2, -34, 86, 27, 103, 125, 144, 149, 109, 91, 43)
+
+[node name="Polygon2D" type="Polygon2D" parent="Map_Objects/Background/AirPatrolZones/Area2D2"]
+position = Vector2(-8, 234)
+color = Color(1, 1, 0.545098, 0.545098)
+polygon = PackedVector2Array(-35, -75, -69, 14, -8, 31, 87, 69, 111, 26, 56, -28)
+
+[node name="Area2D3" type="Area2D" parent="Map_Objects/Background/AirPatrolZones"]
+position = Vector2(-16, 274)
+script = ExtResource("5_rtvla")
+zone_id = 3
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Map_Objects/Background/AirPatrolZones/Area2D3"]
+modulate = Color(0.86227, 0.850407, 3.85046e-07, 1)
+position = Vector2(-35, -72)
+polygon = PackedVector2Array(-29, 46, -34, 86, -25, 117, 20, 131, 68, 149, 97, 175, 120, 165, 138, 138, 127, 103, 48, 66)
+
+[node name="Polygon2D" type="Polygon2D" parent="Map_Objects/Background/AirPatrolZones/Area2D3"]
+z_index = 5
+color = Color(1, 1, 0.545098, 0.545098)
+polygon = PackedVector2Array(-63, -26, -69, 14, -60, 48, -15, 60, 23, 73, 59, 102, 81, 94, 101, 70, 92, 32, 16, -6)
+
+[node name="Area2D4" type="Area2D" parent="Map_Objects/Background/AirPatrolZones"]
+position = Vector2(-182, 159)
+script = ExtResource("5_rtvla")
+zone_id = 4
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Map_Objects/Background/AirPatrolZones/Area2D4"]
+modulate = Color(0.932425, 0.92257, 0, 1)
+position = Vector2(-35, -72)
+polygon = PackedVector2Array(-29, 46, -34, 86, -59, 112, -40, 131, -23.7662, 120.113, -16, 146, 24, 169, 77, 171, 132, 196, 137, 161, 155, 112, 127, 103, 48, 66)
+
+[node name="Polygon2D" type="Polygon2D" parent="Map_Objects/Background/AirPatrolZones/Area2D4"]
+color = Color(1, 1, 0.545098, 0.545098)
+polygon = PackedVector2Array(-63, -26, -69, 14, -95, 40, -76, 59, -60, 48, -53, 76, -13, 99, 42, 100, 97, 123, 103, 89, 121, 40, 92, 32, 16, -6)
+
+[node name="Area2D6" type="Area2D" parent="Map_Objects/Background/AirPatrolZones"]
+position = Vector2(-158, 79)
+script = ExtResource("5_rtvla")
+zone_id = 5
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Map_Objects/Background/AirPatrolZones/Area2D6"]
+modulate = Color(0.955216, 0.947169, 0, 1)
+position = Vector2(-35, -72)
+polygon = PackedVector2Array(-16, 136, 77, 171, 132, 196, 144, 158, 170, 101, 128, 89, 76, 70, 68, 58, 55, 55)
+
+[node name="Polygon2D" type="Polygon2D" parent="Map_Objects/Background/AirPatrolZones/Area2D6"]
+color = Color(1, 1, 0.545098, 0.545098)
+polygon = PackedVector2Array(19, -17, -46, 63, 42, 100, 97, 123, 133, 29, 102, 20, 42, -2, 35, -15)
+
+[node name="PatrolPopup" type="Panel" parent="Map_Objects/Background/AirPatrolZones"]
+visible = false
+offset_right = 116.0
+offset_bottom = 176.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Map_Objects/Background/AirPatrolZones/PatrolPopup"]
+layout_mode = 0
+offset_right = 115.0
+offset_bottom = 176.0
+
+[node name="Control" type="Control" parent="Map_Objects/Background/AirPatrolZones/PatrolPopup/VBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Map_Objects/Background/AirPatrolZones/PatrolPopup/VBoxContainer"]
+layout_mode = 2
+text = "LoiterTime"
+
+[node name="LoiterTime" type="SpinBox" parent="Map_Objects/Background/AirPatrolZones/PatrolPopup/VBoxContainer"]
+layout_mode = 2
+min_value = 1.0
+max_value = 120.0
+value = 10.0
+
+[node name="Label2" type="Label" parent="Map_Objects/Background/AirPatrolZones/PatrolPopup/VBoxContainer"]
+layout_mode = 2
+text = "Repeat"
+
+[node name="Repeat" type="OptionButton" parent="Map_Objects/Background/AirPatrolZones/PatrolPopup/VBoxContainer"]
+layout_mode = 2
+selected = 0
+item_count = 3
+popup/item_0/text = "Once"
+popup/item_0/id = 0
+popup/item_1/text = "Constant"
+popup/item_1/id = 2
+popup/item_2/text = "Daily"
+popup/item_2/id = 1
+
+[node name="Button" type="Button" parent="Map_Objects/Background/AirPatrolZones/PatrolPopup/VBoxContainer"]
+layout_mode = 2
+text = "Confirm"
+
+[node name="NavigationMeshes" type="Node2D" parent="Map_Objects"]
+
+[node name="basic1" type="NavigationRegion2D" parent="Map_Objects/NavigationMeshes"]
+navigation_polygon = SubResource("NavigationPolygon_dyxfp")
+
+[node name="basic2" type="NavigationRegion2D" parent="Map_Objects/NavigationMeshes"]
+navigation_polygon = SubResource("NavigationPolygon_3erwr")
+
+[node name="basic3" type="NavigationRegion2D" parent="Map_Objects/NavigationMeshes"]
+position = Vector2(-1, 0)
+navigation_polygon = SubResource("NavigationPolygon_f5udg")
+
+[node name="basic4" type="NavigationRegion2D" parent="Map_Objects/NavigationMeshes"]
+position = Vector2(-1, 0)
+navigation_polygon = SubResource("NavigationPolygon_u8f84")
+
+[node name="basic5" type="NavigationRegion2D" parent="Map_Objects/NavigationMeshes"]
+position = Vector2(-1, 0)
+navigation_polygon = SubResource("NavigationPolygon_k6brs")
+
+[node name="basic6" type="NavigationRegion2D" parent="Map_Objects/NavigationMeshes"]
+position = Vector2(-1, 3)
+navigation_polygon = SubResource("NavigationPolygon_txm20")
+
+[node name="AfricaFrontLine" type="Node2D" parent="Map_Objects"]
+z_index = 9
+script = ExtResource("33_dyxfp")
+
+[node name="Path2D" type="Path2D" parent="Map_Objects/AfricaFrontLine"]
+position = Vector2(-27, -2)
+curve = SubResource("Curve2D_ukcdw")
+
+[node name="Path2D2" type="Path2D" parent="Map_Objects/AfricaFrontLine"]
+position = Vector2(5, 45)
+curve = SubResource("Curve2D_bt66a")
+
+[node name="PolygonA" type="Polygon2D" parent="Map_Objects/AfricaFrontLine"]
+z_index = 3
+position = Vector2(-48, -4)
+color = Color(1, 0.376471, 0.223529, 0.733333)
+
+[node name="PolygonB" type="Polygon2D" parent="Map_Objects/AfricaFrontLine"]
+z_index = 3
+color = Color(0.431373, 0.74902, 1, 0.431373)
+
+[node name="WeatherManager" type="CanvasLayer" parent="Map_Objects"]
+script = ExtResource("5_28t5j")
+
+[node name="FogParent" type="Node2D" parent="Map_Objects" node_paths=PackedStringArray("fog_rect")]
+script = ExtResource("9_eaowu")
+fog_resolution = Vector2i(2048, 2048)
+fog_rect = NodePath("FogOverlay")
+
+[node name="FogOverlay" type="ColorRect" parent="Map_Objects/FogParent"]
+visible = false
+material = SubResource("ShaderMaterial_74pso")
+anchors_preset = -1
+anchor_bottom = 3.16
+offset_left = -900.0
+offset_top = -900.0
+offset_right = 900.0
+offset_bottom = 900.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="StratCamera" type="Camera2D" parent="." node_paths=PackedStringArray("background")]
+zoom = Vector2(1.2, 1.2)
+script = ExtResource("3_c35it")
+background = NodePath("../Map_Objects/Background")
+
+[node name="UILayer" type="CanvasLayer" parent="StratCamera"]
+layer = 4
+
+[node name="Cursor" type="Sprite2D" parent="StratCamera/UILayer"]
+visible = false
+position = Vector2(-30, -1)
+scale = Vector2(0.05, 0.05)
+texture = ExtResource("10_3lywy")
+script = ExtResource("39_pp2om")
+
+[node name="MainUI" parent="StratCamera/UILayer" node_paths=PackedStringArray("portsParent", "player", "fleetManager", "highCommand", "technology", "detectionManager", "air_recon_parent") instance=ExtResource("10_pp2om")]
+mouse_default_cursor_shape = 8
+portsParent = NodePath("../../../Map_Objects/Background/Ports")
+player = NodePath("../../../Controllers/Player")
+fleetManager = NodePath("../../../Controllers/FleetManager")
+highCommand = NodePath("../../../Controllers/High Command")
+technology = NodePath("../../../Controllers/High Command/MilitaryIndustrialComplex")
+detectionManager = NodePath("../../../Controllers/DetectionManager")
+air_recon_parent = NodePath("../../../Map_Objects/Background/AirPatrolZones")
+air_recon_line_template = ExtResource("15_wq0ew")
+
+[node name="AutoresolveViewer" parent="StratCamera/UILayer" instance=ExtResource("15_guv52")]
+visible = false
+
+[node name="Controllers" type="Node" parent="."]
+
+[node name="Player" type="Node2D" parent="Controllers" node_paths=PackedStringArray("detection_manager", "cursor_controller")]
+script = ExtResource("1_qkojt")
+detection_manager = NodePath("../DetectionManager")
+cursor_controller = NodePath("CursorController")
+
+[node name="InputOverlay" type="Node2D" parent="Controllers/Player"]
+script = ExtResource("41_yutgp")
+
+[node name="PlayerSupplyAI" type="Node" parent="Controllers/Player" node_paths=PackedStringArray("fleetManager")]
+script = ExtResource("32_28t5j")
+team = 1
+fleetManager = NodePath("../../FleetManager")
+
+[node name="CursorController" type="Node2D" parent="Controllers/Player" node_paths=PackedStringArray("cursor_sprite")]
+script = ExtResource("138_pg3oc")
+cursor_sprite = NodePath("../../../StratCamera/UILayer/Cursor")
+
+[node name="ItalyAI" type="Node" parent="Controllers"]
+
+[node name="ItalyTheatreAdmiralAI" type="Node" parent="Controllers/ItalyAI" node_paths=PackedStringArray("FleetManager", "DetectionManager")]
+script = ExtResource("17_eokbr")
+FleetManager = NodePath("../../FleetManager")
+DetectionManager = NodePath("../../DetectionManager")
+
+[node name="ItalySupplyAI" type="Node" parent="Controllers/ItalyAI" node_paths=PackedStringArray("fleetManager")]
+script = ExtResource("32_28t5j")
+fleetManager = NodePath("../../FleetManager")
+
+[node name="ShipSpawner" type="Node2D" parent="Controllers" node_paths=PackedStringArray("fleetManager")]
+script = ExtResource("3_k6brs")
+fleetsToSpawn = Array[ExtResource("9_exl0m")]([SubResource("Resource_e4ln4"), SubResource("Resource_50763"), SubResource("Resource_umr1u")])
+convoys = [[ExtResource("18_3erwr"), ExtResource("18_3erwr"), ExtResource("18_3erwr"), ExtResource("18_3erwr"), ExtResource("18_3erwr"), ExtResource("18_3erwr")], [ExtResource("18_3erwr"), ExtResource("18_3erwr"), ExtResource("18_3erwr")], [ExtResource("18_3erwr")], [ExtResource("18_3erwr"), ExtResource("18_3erwr"), ExtResource("18_3erwr"), ExtResource("18_3erwr"), ExtResource("18_3erwr"), ExtResource("18_3erwr"), ExtResource("18_3erwr"), ExtResource("18_3erwr"), ExtResource("18_3erwr"), ExtResource("18_3erwr")]]
+italyConvoys = [[ExtResource("18_3erwr"), ExtResource("18_3erwr"), ExtResource("18_3erwr"), ExtResource("18_3erwr"), ExtResource("18_3erwr"), ExtResource("18_3erwr"), ExtResource("18_3erwr"), ExtResource("18_3erwr"), ExtResource("18_3erwr"), ExtResource("18_3erwr"), ExtResource("18_3erwr"), ExtResource("18_3erwr"), ExtResource("18_3erwr"), ExtResource("18_3erwr"), ExtResource("18_3erwr"), ExtResource("18_3erwr"), ExtResource("18_3erwr"), ExtResource("18_3erwr"), ExtResource("18_3erwr"), ExtResource("18_3erwr"), ExtResource("18_3erwr"), ExtResource("18_3erwr"), ExtResource("18_3erwr"), ExtResource("18_3erwr"), ExtResource("18_3erwr"), ExtResource("18_3erwr"), ExtResource("18_3erwr"), ExtResource("18_3erwr"), ExtResource("18_3erwr"), ExtResource("18_3erwr")], [ExtResource("18_3erwr"), ExtResource("18_3erwr"), ExtResource("18_3erwr"), ExtResource("18_3erwr"), ExtResource("18_3erwr")]]
+fleetManager = NodePath("../FleetManager")
+
+[node name="FleetManager" type="Node2D" parent="Controllers" node_paths=PackedStringArray("player", "AI")]
+script = ExtResource("8_c2nhu")
+milFleetTemplate = ExtResource("9_gwlh6")
+aiMilFleetTemplate = ExtResource("18_eqccy")
+convoyTemplate = ExtResource("3_txm20")
+potentialBattle = ExtResource("13_nomgv")
+player = NodePath("../Player")
+AI = NodePath("../ItalyAI/ItalyTheatreAdmiralAI")
+
+[node name="DetectionManager" type="Node2D" parent="Controllers" node_paths=PackedStringArray("navigation_region")]
+unique_name_in_owner = true
+script = ExtResource("24_0a3q8")
+memory_time = 15.0
+conflict_node_template = ExtResource("13_nomgv")
+navigation_region = NodePath("../../Map_Objects/NavigationMeshes/basic1")
+intel_node_template = ExtResource("26_e4ln4")
+
+[node name="High Command" type="Node" parent="Controllers" node_paths=PackedStringArray("FleetManager", "ShipSpawner", "DetectionManager")]
+script = ExtResource("139_rsix4")
+FleetManager = NodePath("../FleetManager")
+ShipSpawner = NodePath("../ShipSpawner")
+DetectionManager = NodePath("../DetectionManager")
+
+[node name="MilitaryIndustrialComplex" type="Node" parent="Controllers/High Command"]
+script = ExtResource("140_2fhxk")
+manufacturer_tree_resources = Array[ExtResource("141_qe8f4")]([ExtResource("141_228e6"), ExtResource("143_guv52")])
+starting_research_points = 1111
+
+[node name="tempbattlescene" type="TextureButton" parent="."]
+visible = false
+offset_left = -228.0
+offset_top = -98.0
+offset_right = -178.0
+offset_bottom = -48.0
+texture_normal = SubResource("PlaceholderTexture2D_eokbr")
+
+[node name="Time Manager" type="Node2D" parent="." node_paths=PackedStringArray("day_night", "UIparent")]
+script = ExtResource("4_g7thh")
+day_night = NodePath("DayNight")
+UIparent = NodePath("../StratCamera/UILayer/MainUI")
+
+[node name="DayNight" type="CanvasModulate" parent="Time Manager"]
+visible = false
+
+[connection signal="pressed" from="Map_Objects/Background/AirPatrolZones/PatrolPopup/VBoxContainer/Button" to="Map_Objects/Background/AirPatrolZones" method="_on_confirm_pressed"]
+[connection signal="selected_detections_change" from="Controllers/Player" to="StratCamera/UILayer/MainUI" method="on_selected_detection_change"]
+[connection signal="selected_fleet_change" from="Controllers/Player" to="StratCamera/UILayer/MainUI" method="on_selected_fleet_change"]
+[connection signal="selected_port_change" from="Controllers/Player" to="StratCamera/UILayer/MainUI" method="on_port_selected_change"]
+[connection signal="fleetCreated" from="Controllers/FleetManager" to="StratCamera/UILayer/MainUI" method="add_supply_fleet_roster_line"]
+[connection signal="fleetCreated" from="Controllers/FleetManager" to="StratCamera/UILayer/MainUI" method="add_fleet_roster_line"]
+[connection signal="fleetCreated" from="Controllers/FleetManager" to="Controllers/Player" method="on_fleet_added"]
+[connection signal="fleetCreated" from="Controllers/FleetManager" to="Controllers/Player/PlayerSupplyAI" method="on_fleet_added"]
+[connection signal="fleetCreated" from="Controllers/FleetManager" to="Controllers/ItalyAI/ItalyTheatreAdmiralAI" method="add_fleet"]
+[connection signal="fleetCreated" from="Controllers/FleetManager" to="Controllers/ItalyAI/ItalySupplyAI" method="on_fleet_added"]
+[connection signal="fleetCreated" from="Controllers/FleetManager" to="Controllers/DetectionManager" method="add_fleet"]
+[connection signal="fleetRemoved" from="Controllers/FleetManager" to="StratCamera/UILayer/MainUI" method="remove_supply_fleet_roster_line"]
+[connection signal="fleetRemoved" from="Controllers/FleetManager" to="Controllers/Player" method="on_fleet_removed"]
+[connection signal="fleetRemoved" from="Controllers/FleetManager" to="Controllers/Player/PlayerSupplyAI" method="on_fleet_removed"]
+[connection signal="fleetRemoved" from="Controllers/FleetManager" to="Controllers/ItalyAI/ItalyTheatreAdmiralAI" method="remove_fleet"]
+[connection signal="fleetRemoved" from="Controllers/FleetManager" to="Controllers/ItalyAI/ItalySupplyAI" method="on_fleet_removed"]
+[connection signal="fleetRemoved" from="Controllers/FleetManager" to="Controllers/DetectionManager" method="remove_fleet"]
+[connection signal="detection_expired" from="Controllers/DetectionManager" to="Controllers/Player" method="on_enemy_lost"]
+[connection signal="detector_scanned" from="Controllers/DetectionManager" to="Map_Objects/FogParent" method="reveal_circle"]
+[connection signal="new_detection" from="Controllers/DetectionManager" to="Controllers/Player" method="on_enemy_detected"]

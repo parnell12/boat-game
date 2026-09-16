@@ -1,0 +1,22 @@
+[gd_scene load_steps=5 format=3 uid="uid://e6cdhpd0id74"]
+
+[ext_resource type="Script" uid="uid://bxk8d4aoe8fjj" path="res://temp_explode_on_mouse.gd" id="1_ownr8"]
+[ext_resource type="PackedScene" uid="uid://dkcri4rhnmcy4" path="res://ship_hit_explosion.tscn" id="2_gpels"]
+[ext_resource type="Texture2D" uid="uid://bw6qythxta5sg" path="res://premade scenes/Ship bodies/BodyAssets/Conte di Cavour top down.png" id="3_1yrai"]
+[ext_resource type="Texture2D" uid="uid://daeftrw4tsyby" path="res://premade scenes/Ship bodies/BodyAssets/Duca degli Abruzzi.png" id="4_lnb5d"]
+
+[node name="Node2D" type="Node2D"]
+script = ExtResource("1_ownr8")
+explosion_scene = ExtResource("2_gpels")
+
+[node name="ConteDiCavourTopDown" type="Sprite2D" parent="."]
+position = Vector2(235, 224)
+texture = ExtResource("3_1yrai")
+
+[node name="DucaDegliAbruzzi" type="Sprite2D" parent="."]
+position = Vector2(455, 390)
+texture = ExtResource("4_lnb5d")
+
+[node name="CanvasModulate" type="CanvasModulate" parent="."]
+visible = false
+color = Color(0.0923971, 0.0923971, 0.0923971, 1)

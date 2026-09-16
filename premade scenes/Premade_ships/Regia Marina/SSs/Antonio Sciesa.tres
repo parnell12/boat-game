@@ -1,0 +1,155 @@
+[gd_resource type="Resource" script_class="ShipCharacteristics" load_steps=26 format=3 uid="uid://txcpyhdx14kw"]
+
+[ext_resource type="Script" uid="uid://duvm0fl1erpyp" path="res://aa_gun_resource.gd" id="1_7f71a"]
+[ext_resource type="Resource" uid="uid://blfawb5dyip6n" path="res://premade scenes/Ship bodies/Bodyresources/SSs/Balilla_class_ss.tres" id="2_q0jkc"]
+[ext_resource type="Script" uid="uid://dmglhvv3rojp1" path="res://depthcharge_launcher_res.gd" id="3_yvdyb"]
+[ext_resource type="Script" uid="uid://deiws6vdc6wc3" path="res://gun_turret.gd" id="4_8vrid"]
+[ext_resource type="Script" uid="uid://5nuriyjmhw3w" path="res://shipGunResource.gd" id="5_jik0k"]
+[ext_resource type="Resource" uid="uid://7mb24t0ylsj6" path="res://premade scenes/Ship Guns/GunResources/Regia Marina/120mm 50 Ansaldo.tres" id="6_acxht"]
+[ext_resource type="PackedScene" uid="uid://bfkin6f5u231u" path="res://premade scenes/turret.tscn" id="7_cc4f2"]
+[ext_resource type="Script" uid="uid://b1gxbjuk8jakc" path="res://premade scenes/ship_characteristics.gd" id="8_6fpsm"]
+[ext_resource type="Script" uid="uid://daoexbdri68tn" path="res://SquadronRes.gd" id="9_la2gk"]
+[ext_resource type="Script" uid="uid://4p2f24yk28td" path="res://torpedo_tube_resource.gd" id="10_jsyws"]
+[ext_resource type="Script" uid="uid://da1culx27bkft" path="res://torpedo_tube.gd" id="11_yvdyb"]
+[ext_resource type="PackedScene" uid="uid://b5k0xwkt7fpgs" path="res://torpedo.tscn" id="12_8vrid"]
+
+[sub_resource type="Resource" id="Resource_jik0k"]
+script = ExtResource("4_8vrid")
+template = ExtResource("7_cc4f2")
+guns = Array[ExtResource("5_jik0k")]([ExtResource("6_acxht")])
+position = Vector2(0, 0)
+min_rotation = 0
+max_rotation = 360
+rotationChangeSpeed = 10.0
+
+[sub_resource type="PackedScene" id="PackedScene_acxht"]
+_bundled = {
+"conn_count": 0,
+"conns": PackedInt32Array(),
+"editable_instances": [],
+"names": PackedStringArray("TorpedoTube", "Node2D", "script", "torpedo_scene"),
+"node_count": 1,
+"node_paths": [],
+"nodes": PackedInt32Array(-1, -1, 1, 0, -1, 2, 2, 0, 3, 1, 0),
+"variants": [ExtResource("11_yvdyb"), ExtResource("12_8vrid")],
+"version": 3
+}
+
+[sub_resource type="Resource" id="Resource_cc4f2"]
+script = ExtResource("10_jsyws")
+template = SubResource("PackedScene_acxht")
+position = Vector2(20, 100)
+angle_deg = 0
+metadata/_custom_type_script = "uid://4p2f24yk28td"
+
+[sub_resource type="PackedScene" id="PackedScene_6fpsm"]
+_bundled = {
+"conn_count": 0,
+"conns": PackedInt32Array(),
+"editable_instances": [],
+"names": PackedStringArray("TorpedoTube", "Node2D", "script", "torpedo_scene"),
+"node_count": 1,
+"node_paths": [],
+"nodes": PackedInt32Array(-1, -1, 1, 0, -1, 2, 2, 0, 3, 1, 0),
+"variants": [ExtResource("11_yvdyb"), ExtResource("12_8vrid")],
+"version": 3
+}
+
+[sub_resource type="Resource" id="Resource_la2gk"]
+script = ExtResource("10_jsyws")
+template = SubResource("PackedScene_6fpsm")
+position = Vector2(10, 100)
+angle_deg = 0
+metadata/_custom_type_script = "uid://4p2f24yk28td"
+
+[sub_resource type="PackedScene" id="PackedScene_jsyws"]
+_bundled = {
+"conn_count": 0,
+"conns": PackedInt32Array(),
+"editable_instances": [],
+"names": PackedStringArray("TorpedoTube", "Node2D", "script", "torpedo_scene"),
+"node_count": 1,
+"node_paths": [],
+"nodes": PackedInt32Array(-1, -1, 1, 0, -1, 2, 2, 0, 3, 1, 0),
+"variants": [ExtResource("11_yvdyb"), ExtResource("12_8vrid")],
+"version": 3
+}
+
+[sub_resource type="Resource" id="Resource_f6e5r"]
+script = ExtResource("10_jsyws")
+template = SubResource("PackedScene_jsyws")
+position = Vector2(-10, 100)
+angle_deg = 0
+metadata/_custom_type_script = "uid://4p2f24yk28td"
+
+[sub_resource type="PackedScene" id="PackedScene_hhgjf"]
+_bundled = {
+"conn_count": 0,
+"conns": PackedInt32Array(),
+"editable_instances": [],
+"names": PackedStringArray("TorpedoTube", "Node2D", "script", "torpedo_scene"),
+"node_count": 1,
+"node_paths": [],
+"nodes": PackedInt32Array(-1, -1, 1, 0, -1, 2, 2, 0, 3, 1, 0),
+"variants": [ExtResource("11_yvdyb"), ExtResource("12_8vrid")],
+"version": 3
+}
+
+[sub_resource type="Resource" id="Resource_o4dgm"]
+script = ExtResource("10_jsyws")
+template = SubResource("PackedScene_hhgjf")
+position = Vector2(-20, 100)
+angle_deg = 0
+metadata/_custom_type_script = "uid://4p2f24yk28td"
+
+[sub_resource type="PackedScene" id="PackedScene_k7dr7"]
+_bundled = {
+"conn_count": 0,
+"conns": PackedInt32Array(),
+"editable_instances": [],
+"names": PackedStringArray("TorpedoTube", "Node2D", "script", "torpedo_scene"),
+"node_count": 1,
+"node_paths": [],
+"nodes": PackedInt32Array(-1, -1, 1, 0, -1, 2, 2, 0, 3, 1, 0),
+"variants": [ExtResource("11_yvdyb"), ExtResource("12_8vrid")],
+"version": 3
+}
+
+[sub_resource type="Resource" id="Resource_x0rq6"]
+script = ExtResource("10_jsyws")
+template = SubResource("PackedScene_k7dr7")
+position = Vector2(-10, -100)
+angle_deg = 0
+metadata/_custom_type_script = "uid://4p2f24yk28td"
+
+[sub_resource type="PackedScene" id="PackedScene_k8qc3"]
+_bundled = {
+"conn_count": 0,
+"conns": PackedInt32Array(),
+"editable_instances": [],
+"names": PackedStringArray("TorpedoTube", "Node2D", "script", "torpedo_scene"),
+"node_count": 1,
+"node_paths": [],
+"nodes": PackedInt32Array(-1, -1, 1, 0, -1, 2, 2, 0, 3, 1, 0),
+"variants": [ExtResource("11_yvdyb"), ExtResource("12_8vrid")],
+"version": 3
+}
+
+[sub_resource type="Resource" id="Resource_7fntf"]
+script = ExtResource("10_jsyws")
+template = SubResource("PackedScene_k8qc3")
+position = Vector2(10, 100)
+angle_deg = 0
+metadata/_custom_type_script = "uid://4p2f24yk28td"
+
+[resource]
+script = ExtResource("8_6fpsm")
+body = ExtResource("2_q0jkc")
+gunTurrets = Array[ExtResource("4_8vrid")]([SubResource("Resource_jik0k")])
+aaguns = Array[ExtResource("1_7f71a")]([])
+torpedoTubes = Array[ExtResource("10_jsyws")]([SubResource("Resource_cc4f2"), SubResource("Resource_la2gk"), SubResource("Resource_f6e5r"), SubResource("Resource_o4dgm"), SubResource("Resource_x0rq6"), SubResource("Resource_7fntf")])
+startingPlanes = Array[ExtResource("9_la2gk")]([])
+depthChargeLaunchers = Array[ExtResource("3_yvdyb")]([])
+name = "Antonio Sciesa"
+shipType = "SS"
+team = 0

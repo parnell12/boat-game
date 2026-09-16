@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://dw0wqyiikld53"]
+
+[ext_resource type="Script" uid="uid://ruca6fj8rnc0" path="res://engaging_ai.gd" id="1_d8rf1"]
+
+[node name="EngagingAI" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_d8rf1")

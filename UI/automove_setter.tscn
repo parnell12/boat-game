@@ -1,0 +1,42 @@
+[gd_scene load_steps=6 format=3 uid="uid://bovf2yb7dghlf"]
+
+[ext_resource type="Texture2D" uid="uid://be60eq5072ev0" path="res://UI/radial control butto.png" id="1_ia1j7"]
+[ext_resource type="Script" uid="uid://dib20tywbnbt7" path="res://UI/automove_setter.gd" id="2_kh4ky"]
+[ext_resource type="Texture2D" uid="uid://balniavwyqna2" path="res://UI/cancel sectoin.png" id="3_4wsoh"]
+[ext_resource type="Texture2D" uid="uid://bwdyeoxbfdd5k" path="res://UI/cancel sectoin pressed.png" id="4_h00ph"]
+[ext_resource type="BitMap" uid="uid://dblkm60kcvthc" path="res://UI/cancel sectoin map.bmp" id="5_y6vc5"]
+
+[node name="AutomoveSetter" type="TextureRect"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -576.0
+offset_top = -324.0
+offset_right = 960.0
+offset_bottom = 700.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("1_ia1j7")
+script = ExtResource("2_kh4ky")
+
+[node name="TextureButton2" type="TextureButton" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -768.0
+offset_top = -512.0
+offset_right = 768.0
+offset_bottom = 512.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_normal = ExtResource("3_4wsoh")
+texture_hover = ExtResource("4_h00ph")
+texture_click_mask = ExtResource("5_y6vc5")
+
+[connection signal="pressed" from="TextureButton2" to="." method="close"]

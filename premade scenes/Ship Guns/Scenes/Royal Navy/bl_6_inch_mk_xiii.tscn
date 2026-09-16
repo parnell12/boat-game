@@ -1,0 +1,19 @@
+[gd_scene load_steps=4 format=3 uid="uid://ddeb0d1wsnkkk"]
+
+[ext_resource type="Script" uid="uid://rjfv0mqjl8mm" path="res://gun_template.gd" id="1_bsub5"]
+[ext_resource type="Texture2D" uid="uid://dt1r1t5o2or2v" path="res://premade scenes/Ship Guns/GunAssets/BL 6 inch mx Xiii.png" id="2_3to33"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1wha6"]
+radius = 6.0
+
+[node name="GunTemplate" type="Area2D"]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_bsub5")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_1wha6")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.03, 0.03)
+texture = ExtResource("2_3to33")

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ManufacturerTechTree" load_steps=4 format=3 uid="uid://b3hth34w576k7"]
+
+[ext_resource type="Script" uid="uid://d1nysgnafmypp" path="res://tech_node.gd" id="1_emgrf"]
+[ext_resource type="Resource" uid="uid://5g01uwniku75" path="res://TechTree/Vickers-Armstrongs/Type_U_hull.tres" id="2_fpnte"]
+[ext_resource type="Script" uid="uid://bvfl143udox67" path="res://manufacturer_tech_tree.gd" id="2_t72or"]
+
+[resource]
+script = ExtResource("2_t72or")
+manufacturer_name = "Vickers-Armstrongs"
+nodes = Array[ExtResource("1_emgrf")]([ExtResource("2_fpnte")])
+metadata/_custom_type_script = "uid://bvfl143udox67"

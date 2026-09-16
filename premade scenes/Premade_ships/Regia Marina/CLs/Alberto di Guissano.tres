@@ -1,0 +1,66 @@
+[gd_resource type="Resource" script_class="ShipCharacteristics" load_steps=17 format=3 uid="uid://by7rm8xsecnl3"]
+
+[ext_resource type="Script" uid="uid://duvm0fl1erpyp" path="res://aa_gun_resource.gd" id="1_l7ge6"]
+[ext_resource type="Resource" uid="uid://cpexohkc7nn1t" path="res://premade scenes/Ship aa Guns/aa_resources/Škoda 10 cm K10 (AA config).tres" id="2_qoee8"]
+[ext_resource type="Resource" uid="uid://dwin0eieodqen" path="res://premade scenes/Ship aa Guns/aa_resources/Cannone-Mitragliera da 37 54.tres" id="3_003mt"]
+[ext_resource type="Resource" uid="uid://lqciwy83xm4j" path="res://premade scenes/Ship aa Guns/aa_resources/Breda Model 1931.tres" id="4_ou0ai"]
+[ext_resource type="Resource" uid="uid://dhgvham2yhtla" path="res://premade scenes/Ship bodies/Bodyresources/CLs/Giussano_class_CL.tres" id="5_77cl8"]
+[ext_resource type="Script" uid="uid://deiws6vdc6wc3" path="res://gun_turret.gd" id="6_8pskg"]
+[ext_resource type="Script" uid="uid://5nuriyjmhw3w" path="res://shipGunResource.gd" id="7_4jeuf"]
+[ext_resource type="Resource" uid="uid://bbnq1sqbkd3rl" path="res://premade scenes/Ship Guns/GunResources/Regia Marina/152 mm (55).tres" id="8_vws47"]
+[ext_resource type="PackedScene" uid="uid://bfkin6f5u231u" path="res://premade scenes/turret.tscn" id="9_vxwdy"]
+[ext_resource type="Script" uid="uid://b1gxbjuk8jakc" path="res://premade scenes/ship_characteristics.gd" id="10_qwin8"]
+[ext_resource type="Script" uid="uid://vxo3m1fb6bmj" path="res://PlaneCharacteristics.gd" id="11_qoee8"]
+[ext_resource type="Script" uid="uid://4p2f24yk28td" path="res://torpedo_tube_resource.gd" id="11_vgn8k"]
+
+[sub_resource type="Resource" id="Resource_541os"]
+script = ExtResource("6_8pskg")
+template = ExtResource("9_vxwdy")
+guns = Array[ExtResource("7_4jeuf")]([ExtResource("8_vws47"), ExtResource("8_vws47")])
+position = Vector2(0, -30)
+min_rotation = 60
+max_rotation = 300
+rotationChangeSpeed = 0.05
+metadata/_custom_type_script = "uid://deiws6vdc6wc3"
+
+[sub_resource type="Resource" id="Resource_5bxm0"]
+script = ExtResource("6_8pskg")
+template = ExtResource("9_vxwdy")
+guns = Array[ExtResource("7_4jeuf")]([ExtResource("8_vws47"), ExtResource("8_vws47")])
+position = Vector2(0, -45)
+min_rotation = 60
+max_rotation = 300
+rotationChangeSpeed = 0.05
+metadata/_custom_type_script = "uid://deiws6vdc6wc3"
+
+[sub_resource type="Resource" id="Resource_oecmp"]
+script = ExtResource("6_8pskg")
+template = ExtResource("9_vxwdy")
+guns = Array[ExtResource("7_4jeuf")]([ExtResource("8_vws47"), ExtResource("8_vws47")])
+position = Vector2(0, 30)
+min_rotation = -120
+max_rotation = 120
+rotationChangeSpeed = 0.05
+metadata/_custom_type_script = "uid://deiws6vdc6wc3"
+
+[sub_resource type="Resource" id="Resource_x6clq"]
+script = ExtResource("6_8pskg")
+template = ExtResource("9_vxwdy")
+guns = Array[ExtResource("7_4jeuf")]([ExtResource("8_vws47"), ExtResource("8_vws47")])
+position = Vector2(0, 45)
+min_rotation = -120
+max_rotation = 120
+rotationChangeSpeed = 0.05
+metadata/_custom_type_script = "uid://deiws6vdc6wc3"
+
+[resource]
+script = ExtResource("10_qwin8")
+body = ExtResource("5_77cl8")
+guns = Array[ExtResource("6_8pskg")]([SubResource("Resource_541os"), SubResource("Resource_5bxm0"), SubResource("Resource_oecmp"), SubResource("Resource_x6clq")])
+aaguns = Array[ExtResource("1_l7ge6")]([ExtResource("2_qoee8"), ExtResource("2_qoee8"), ExtResource("2_qoee8"), ExtResource("2_qoee8"), ExtResource("2_qoee8"), ExtResource("2_qoee8"), ExtResource("3_003mt"), ExtResource("3_003mt"), ExtResource("3_003mt"), ExtResource("3_003mt"), ExtResource("3_003mt"), ExtResource("3_003mt"), ExtResource("3_003mt"), ExtResource("3_003mt"), ExtResource("4_ou0ai"), ExtResource("4_ou0ai"), ExtResource("4_ou0ai"), ExtResource("4_ou0ai"), ExtResource("4_ou0ai"), ExtResource("4_ou0ai"), ExtResource("4_ou0ai"), ExtResource("4_ou0ai")])
+torpedoTubes = Array[ExtResource("11_vgn8k")]([])
+startingPlanes = Array[ExtResource("11_qoee8")]([])
+name = "Alberto di Guissano"
+shipType = "CL"
+team = 0
+metadata/_custom_type_script = "uid://b1gxbjuk8jakc"

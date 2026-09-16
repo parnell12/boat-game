@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Plane_Characteristics" load_steps=4 format=3 uid="uid://b7ebd1cpg21rn"]
+
+[ext_resource type="Script" uid="uid://vxo3m1fb6bmj" path="res://PlaneCharacteristics.gd" id="1_5ogdl"]
+[ext_resource type="PackedScene" uid="uid://3uj8w4whpwib" path="res://premade scenes/Plane bodies/swordfish.tscn" id="2_rxtef"]
+[ext_resource type="PackedScene" uid="uid://b5k0xwkt7fpgs" path="res://torpedo.tscn" id="3_l6r63"]
+
+[resource]
+script = ExtResource("1_5ogdl")
+template = ExtResource("2_rxtef")
+weapons = Array[PackedScene]([ExtResource("3_l6r63")])
+metadata/_custom_type_script = "uid://vxo3m1fb6bmj"

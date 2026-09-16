@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="Gun_resource" load_steps=4 format=3 uid="uid://c4t3jyc68wxhw"]
+
+[ext_resource type="Script" uid="uid://5nuriyjmhw3w" path="res://shipGunResource.gd" id="1_rsi7m"]
+[ext_resource type="Resource" uid="uid://c8pnlqax8257g" path="res://premade scenes/Ship Gun Shells/ShellResources/6inch.tres" id="2_h46jd"]
+[ext_resource type="PackedScene" uid="uid://bprwikoygvvfi" path="res://premade scenes/Ship Guns/Scenes/Regia Marina/120mm 50 Ansaldo.tscn" id="3_6f2vd"]
+
+[resource]
+script = ExtResource("1_rsi7m")
+template = ExtResource("3_6f2vd")
+maxElevation = 35
+elevationSpeed = 0.02
+muzzleVeloity = 755.0
+loadTime = 8.0
+shell = ExtResource("2_h46jd")
+powervalue = 0.0
+metadata/_custom_type_script = "uid://5nuriyjmhw3w"

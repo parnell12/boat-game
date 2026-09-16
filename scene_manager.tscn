@@ -1,0 +1,8 @@
+[gd_scene load_steps=3 format=3 uid="uid://1pujqk3oiaqf"]
+
+[ext_resource type="Script" uid="uid://ybc8yyh7ilfp" path="res://Battle_start_manager.gd" id="1_jo5df"]
+[ext_resource type="PackedScene" uid="uid://ddr158b2h7m37" path="res://battle_start_splash.tscn" id="2_a4gjy"]
+
+[node name="SceneManager" type="Node"]
+script = ExtResource("1_jo5df")
+battleStartUI = ExtResource("2_a4gjy")

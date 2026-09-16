@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3 uid="uid://3uj8w4whpwib"]
+
+[ext_resource type="PackedScene" uid="uid://ccmxlrda6di1u" path="res://premade scenes/Plane bodies/plane_template.tscn" id="1_xl8ow"]
+
+[node name="Swordfish" instance=ExtResource("1_xl8ow")]
+rotation = 1.5708
+
+[node name="Sprite2D" parent="." index="1"]
+scale = Vector2(0.05, 0.05)

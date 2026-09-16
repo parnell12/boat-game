@@ -1,0 +1,50 @@
+[gd_scene load_steps=7 format=3 uid="uid://c3a5r6s3m7oob"]
+
+[ext_resource type="Script" uid="uid://chhiothcl5kt2" path="res://basic_mil_fleet.gd" id="1_kgsao"]
+[ext_resource type="Texture2D" uid="uid://nsf8yyrt6qds" path="res://Strat_textures/dummy fleet sprite.png" id="2_byiqt"]
+
+[sub_resource type="Gradient" id="Gradient_kgsao"]
+interpolation_mode = 2
+offsets = PackedFloat32Array(0, 0.55873, 1)
+colors = PackedColorArray(1, 1, 1, 0, 0.192157, 0.780392, 0.0313726, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_0d4ab"]
+gradient = SubResource("Gradient_kgsao")
+fill_from = Vector2(0, 0.498576)
+fill_to = Vector2(1, 0.487179)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_mnbwn"]
+radius = 2.0
+height = 6.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_kgsao"]
+
+[node name="BasicMilFleet" type="Node2D"]
+script = ExtResource("1_kgsao")
+
+[node name="selectiongraphic" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(0, -1.5)
+scale = Vector2(0.46875, 0.453125)
+texture = SubResource("GradientTexture2D_0d4ab")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0, 2.38419e-07)
+scale = Vector2(0.0186584, 0.0246801)
+texture = ExtResource("2_byiqt")
+
+[node name="ClickArea" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ClickArea"]
+shape = SubResource("CapsuleShape2D_mnbwn")
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="."]
+
+[node name="EnterFightArea" type="Area2D" parent="."]
+collision_layer = 512
+collision_mask = 512
+input_pickable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EnterFightArea"]
+shape = SubResource("CircleShape2D_kgsao")
+debug_color = Color(0.487196, 0.404234, 0.263548, 0.42)

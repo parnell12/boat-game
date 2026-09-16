@@ -1,0 +1,60 @@
+[gd_resource type="Resource" script_class="ShipCharacteristics" load_steps=15 format=3 uid="uid://iyfkepwjo748"]
+
+[ext_resource type="Script" uid="uid://duvm0fl1erpyp" path="res://aa_gun_resource.gd" id="1_20f8m"]
+[ext_resource type="Resource" uid="uid://b7mtxlw4denqv" path="res://premade scenes/Ship bodies/Bodyresources/CLs/Leander_class_CL.tres" id="2_tde6x"]
+[ext_resource type="Script" uid="uid://deiws6vdc6wc3" path="res://gun_turret.gd" id="3_sxfu1"]
+[ext_resource type="Script" uid="uid://dmglhvv3rojp1" path="res://depthcharge_launcher_res.gd" id="3_tde6x"]
+[ext_resource type="Script" uid="uid://b1gxbjuk8jakc" path="res://premade scenes/ship_characteristics.gd" id="4_tc2em"]
+[ext_resource type="Script" uid="uid://daoexbdri68tn" path="res://SquadronRes.gd" id="5_74clq"]
+[ext_resource type="Script" uid="uid://5nuriyjmhw3w" path="res://shipGunResource.gd" id="5_jheq2"]
+[ext_resource type="Resource" uid="uid://bh0jny76dqp0b" path="res://premade scenes/Ship Guns/GunResources/Royal Navy/BL_6Inch_mk_xxiii.tres" id="6_24rdv"]
+[ext_resource type="Script" uid="uid://4p2f24yk28td" path="res://torpedo_tube_resource.gd" id="7_sxfu1"]
+[ext_resource type="PackedScene" uid="uid://bfkin6f5u231u" path="res://premade scenes/turret.tscn" id="7_tewyn"]
+
+[sub_resource type="Resource" id="Resource_74clq"]
+script = ExtResource("3_sxfu1")
+template = ExtResource("7_tewyn")
+guns = Array[ExtResource("5_jheq2")]([ExtResource("6_24rdv"), ExtResource("6_24rdv")])
+position = Vector2(0, 35)
+min_rotation = -130
+max_rotation = 130
+rotationChangeSpeed = 10.0
+
+[sub_resource type="Resource" id="Resource_jheq2"]
+script = ExtResource("3_sxfu1")
+template = ExtResource("7_tewyn")
+guns = Array[ExtResource("5_jheq2")]([ExtResource("6_24rdv"), ExtResource("6_24rdv")])
+position = Vector2(0, 70)
+min_rotation = -130
+max_rotation = 130
+rotationChangeSpeed = 10.0
+
+[sub_resource type="Resource" id="Resource_24rdv"]
+script = ExtResource("3_sxfu1")
+template = ExtResource("7_tewyn")
+guns = Array[ExtResource("5_jheq2")]([ExtResource("6_24rdv"), ExtResource("6_24rdv")])
+position = Vector2(0, -35)
+min_rotation = 130
+max_rotation = -130
+rotationChangeSpeed = 10.0
+
+[sub_resource type="Resource" id="Resource_tewyn"]
+script = ExtResource("3_sxfu1")
+template = ExtResource("7_tewyn")
+guns = Array[ExtResource("5_jheq2")]([ExtResource("6_24rdv"), ExtResource("6_24rdv")])
+position = Vector2(0, -70)
+min_rotation = 130
+max_rotation = -130
+rotationChangeSpeed = 10.0
+
+[resource]
+script = ExtResource("4_tc2em")
+body = ExtResource("2_tde6x")
+gunTurrets = Array[ExtResource("3_sxfu1")]([SubResource("Resource_74clq"), SubResource("Resource_jheq2"), SubResource("Resource_24rdv"), SubResource("Resource_tewyn")])
+aaguns = Array[ExtResource("1_20f8m")]([])
+torpedoTubes = Array[ExtResource("7_sxfu1")]([])
+startingPlanes = Array[ExtResource("5_74clq")]([])
+depthChargeLaunchers = Array[ExtResource("3_tde6x")]([])
+name = "Leander"
+shipType = "CL"
+team = 1

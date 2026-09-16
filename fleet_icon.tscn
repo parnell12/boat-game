@@ -1,0 +1,43 @@
+[gd_scene load_steps=2 format=3 uid="uid://d4kci6d3so80r"]
+
+[ext_resource type="Script" uid="uid://bjo8wn0dc2mfa" path="res://fleet_icon.gd" id="1_o0pn1"]
+
+[node name="Fleet Button" type="Button"]
+custom_minimum_size = Vector2(125, 0)
+offset_top = 639.0
+offset_right = 1152.0
+offset_bottom = 647.0
+size_flags_horizontal = 4
+size_flags_vertical = 3
+script = ExtResource("1_o0pn1")
+
+[node name="FleetIcon" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="FleetImage" type="TextureRect" parent="FleetIcon"]
+layout_mode = 2
+expand_mode = 5
+
+[node name="FleetName" type="RichTextLabel" parent="FleetIcon"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+size_flags_stretch_ratio = 1.5
+mouse_filter = 2
+theme_override_font_sizes/normal_font_size = 30
+text = "1st Fleet"
+vertical_alignment = 2
+
+[node name="FleetAdmiral" type="RichTextLabel" parent="FleetIcon"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+mouse_filter = 2
+text = "     Admiral CSCY"
+
+[connection signal="pressed" from="." to="." method="_on_pressed"]

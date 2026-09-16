@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ship_body_res" load_steps=3 format=3 uid="uid://bs7cdh6l6og04"]
+
+[ext_resource type="Script" uid="uid://bg7hrojp26x0e" path="res://ShipBodyRes.gd" id="1_poyqa"]
+[ext_resource type="PackedScene" uid="uid://b512glcxt6rfi" path="res://premade scenes/Ship bodies/DDs/Soldati_class_DD.tscn" id="2_poyqa"]
+
+[resource]
+script = ExtResource("1_poyqa")
+maxSpeed = 17
+maxPower = 360
+hull_drag_forward = 15
+hull_drag_side = 35
+rudder_effectiveness = 0.1
+align_strength = 3.0
+angular_damping_coeff = 10.0
+template = ExtResource("2_poyqa")
+length = 105
+metadata/_custom_type_script = "uid://bg7hrojp26x0e"

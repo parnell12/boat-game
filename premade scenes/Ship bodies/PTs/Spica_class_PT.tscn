@@ -1,0 +1,20 @@
+[gd_scene load_steps=4 format=3 uid="uid://cyl5tvmn0vfce"]
+
+[ext_resource type="PackedScene" uid="uid://bk5fmbi8mv50v" path="res://premade scenes/Ship bodies/ShipTemplate.tscn" id="1_mxmk8"]
+[ext_resource type="Texture2D" uid="uid://bcyhehu51a017" path="res://premade scenes/Ship bodies/BodyAssets/Spica_class_PT.png" id="2_e7bu7"]
+[ext_resource type="Script" uid="uid://2yapk3e1c0io" path="res://ai_captain.gd" id="2_f1lg7"]
+
+[node name="ShipTemplate" node_paths=PackedStringArray("selection_sprites") instance=ExtResource("1_mxmk8")]
+mass = 1.0
+script = ExtResource("2_f1lg7")
+selection_sprites = []
+ShipSimpleDrawing = null
+shipSideDrawing = null
+
+[node name="MainSprite" parent="." index="0"]
+rotation = 1.5708
+scale = Vector2(0.15, 0.15)
+texture = ExtResource("2_e7bu7")
+
+[node name="CollisionShape2D" parent="." index="6"]
+position = Vector2(0, 0)

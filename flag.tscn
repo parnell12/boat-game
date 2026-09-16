@@ -1,0 +1,175 @@
+[gd_scene load_steps=12 format=3 uid="uid://bdafwyxaqih3h"]
+
+[ext_resource type="Texture2D" uid="uid://bfn8mfyftowur" path="res://plane button.png" id="1_l1sgl"]
+[ext_resource type="Script" uid="uid://dhdrj4aw11pm" path="res://flag.gd" id="1_rssqg"]
+[ext_resource type="Script" uid="uid://dsracni288u0x" path="res://setactivity.gd" id="2_ts4f7"]
+[ext_resource type="Texture2D" uid="uid://dfscyq3wa1s7h" path="res://Plane +icon.png" id="3_v7xjy"]
+[ext_resource type="Texture2D" uid="uid://ro7gw4h4nfcc" path="res://Plane -icon.png" id="4_pcbnv"]
+[ext_resource type="Texture2D" uid="uid://c347aivjd44ay" path="res://plane group +button.png" id="5_pcbnv"]
+[ext_resource type="Texture2D" uid="uid://d13a7lhjcym42" path="res://plane group -button.png" id="5_v7xjy"]
+
+[sub_resource type="Gradient" id="Gradient_amn8n"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_ukulb"]
+gradient = SubResource("Gradient_amn8n")
+
+[sub_resource type="Gradient" id="Gradient_1gre2"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_l1sgl"]
+gradient = SubResource("Gradient_1gre2")
+
+[node name="Flag" type="VBoxContainer" node_paths=PackedStringArray("shipName", "shipClass", "shipImg", "shipFlag")]
+offset_right = 120.0
+offset_bottom = 125.0
+scale = Vector2(0.6, 0.6)
+size_flags_horizontal = 0
+size_flags_vertical = 0
+theme_override_constants/separation = 0
+script = ExtResource("1_rssqg")
+shipName = NodePath("HBoxContainer2/Name")
+shipClass = NodePath("HBoxContainer2/Class")
+shipImg = NodePath("HBoxContainer2/HBoxContainer/Ship Picture")
+shipFlag = NodePath("HBoxContainer2/HBoxContainer/National Flag")
+
+[node name="HBoxContainer2" type="VBoxContainer" parent="."]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_constants/separation = 0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HBoxContainer2"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Ship Picture" type="TextureRect" parent="HBoxContainer2/HBoxContainer"]
+custom_minimum_size = Vector2(90, 30)
+layout_mode = 2
+texture = SubResource("GradientTexture2D_ukulb")
+expand_mode = 2
+
+[node name="National Flag" type="TextureRect" parent="HBoxContainer2/HBoxContainer"]
+layout_mode = 2
+texture = SubResource("GradientTexture2D_l1sgl")
+expand_mode = 2
+
+[node name="Name" type="RichTextLabel" parent="HBoxContainer2"]
+custom_minimum_size = Vector2(0, 25)
+layout_mode = 2
+text = "Sample name"
+autowrap_mode = 2
+
+[node name="Class" type="RichTextLabel" parent="HBoxContainer2"]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 12
+text = "Sample text"
+tab_size = 3
+justification_flags = 162
+
+[node name="PlaneToolContainer" type="HBoxContainer" parent="."]
+layout_mode = 2
+
+[node name="All planes" type="TextureButton" parent="PlaneToolContainer"]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+texture_normal = ExtResource("1_l1sgl")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="BoxContainer" type="VBoxContainer" parent="PlaneToolContainer"]
+visible = false
+layout_mode = 2
+script = ExtResource("2_ts4f7")
+
+[node name="Planes" type="HBoxContainer" parent="PlaneToolContainer/BoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 2
+alignment = 1
+
+[node name="All planes2" type="TextureButton" parent="PlaneToolContainer/BoxContainer/Planes"]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 6
+texture_normal = ExtResource("3_v7xjy")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="All planes3" type="TextureButton" parent="PlaneToolContainer/BoxContainer/Planes"]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 6
+texture_normal = ExtResource("3_v7xjy")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="All planes4" type="TextureButton" parent="PlaneToolContainer/BoxContainer/Planes"]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 6
+texture_normal = ExtResource("3_v7xjy")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Planes2" type="HBoxContainer" parent="PlaneToolContainer/BoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 2
+alignment = 1
+
+[node name="All planes2" type="TextureButton" parent="PlaneToolContainer/BoxContainer/Planes2"]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 6
+texture_normal = ExtResource("4_pcbnv")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="All planes3" type="TextureButton" parent="PlaneToolContainer/BoxContainer/Planes2"]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 6
+texture_normal = ExtResource("4_pcbnv")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="All planes4" type="TextureButton" parent="PlaneToolContainer/BoxContainer/Planes2"]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 6
+texture_normal = ExtResource("4_pcbnv")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Planes3" type="HBoxContainer" parent="PlaneToolContainer/BoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 6
+alignment = 1
+
+[node name="All planes2" type="TextureButton" parent="PlaneToolContainer/BoxContainer/Planes3"]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 6
+texture_normal = ExtResource("5_pcbnv")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="All planes3" type="TextureButton" parent="PlaneToolContainer/BoxContainer/Planes3"]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 6
+texture_normal = ExtResource("5_v7xjy")
+ignore_texture_size = true
+stretch_mode = 0
+
+[connection signal="pressed" from="PlaneToolContainer/All planes" to="PlaneToolContainer/BoxContainer" method="toggleActivity"]

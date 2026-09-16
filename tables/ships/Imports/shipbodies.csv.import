@@ -1,0 +1,15 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://c1q6j4a20k7jk"
+valid=false
+
+[deps]
+
+source_file="res://tables/ships/Imports/shipbodies.csv"
+
+[params]
+
+compress=true
+delimiter=0

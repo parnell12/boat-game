@@ -1,0 +1,17 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://dgohkhyfosjr5"
+
+[deps]
+
+files=["res://tables/ships/Imports/ship_hardpoints.ship.translation", "res://tables/ships/Imports/ship_hardpoints.hardpoint.translation", "res://tables/ships/Imports/ship_hardpoints.type.translation", "res://tables/ships/Imports/ship_hardpoints.pos.translation", "res://tables/ships/Imports/ship_hardpoints.pos.translation", "res://tables/ships/Imports/ship_hardpoints.min.translation", "res://tables/ships/Imports/ship_hardpoints.max.translation", "res://tables/ships/Imports/ship_hardpoints.gun.translation", "res://tables/ships/Imports/ship_hardpoints.gun.translation", "res://tables/ships/Imports/ship_hardpoints.gun.translation", "res://tables/ships/Imports/ship_hardpoints.gun.translation", "res://tables/ships/Imports/ship_hardpoints.aa.translation", "res://tables/ships/Imports/ship_hardpoints.torpedo.translation", "res://tables/ships/Imports/ship_hardpoints.plane.translation", "res://tables/ships/Imports/ship_hardpoints.depthcharge.translation", "res://tables/ships/Imports/ship_hardpoints.extra.translation"]
+
+source_file="res://tables/ships/Imports/ship_hardpoints.csv"
+dest_files=["res://tables/ships/Imports/ship_hardpoints.ship.translation", "res://tables/ships/Imports/ship_hardpoints.hardpoint.translation", "res://tables/ships/Imports/ship_hardpoints.type.translation", "res://tables/ships/Imports/ship_hardpoints.pos.translation", "res://tables/ships/Imports/ship_hardpoints.pos.translation", "res://tables/ships/Imports/ship_hardpoints.min.translation", "res://tables/ships/Imports/ship_hardpoints.max.translation", "res://tables/ships/Imports/ship_hardpoints.gun.translation", "res://tables/ships/Imports/ship_hardpoints.gun.translation", "res://tables/ships/Imports/ship_hardpoints.gun.translation", "res://tables/ships/Imports/ship_hardpoints.gun.translation", "res://tables/ships/Imports/ship_hardpoints.aa.translation", "res://tables/ships/Imports/ship_hardpoints.torpedo.translation", "res://tables/ships/Imports/ship_hardpoints.plane.translation", "res://tables/ships/Imports/ship_hardpoints.depthcharge.translation", "res://tables/ships/Imports/ship_hardpoints.extra.translation"]
+
+[params]
+
+compress=true
+delimiter=0

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ship_body_res" load_steps=3 format=3 uid="uid://dip00ek5ce0md"]
+
+[ext_resource type="Script" uid="uid://bg7hrojp26x0e" path="res://ShipBodyRes.gd" id="1_v500v"]
+[ext_resource type="PackedScene" uid="uid://bk5fmbi8mv50v" path="res://premade scenes/Ship bodies/ShipTemplate.tscn" id="2_srkj5"]
+
+[resource]
+script = ExtResource("1_v500v")
+maxSpeed = 16
+maxPower = 541
+hull_drag_forward = 33
+hull_drag_side = 338
+rudder_effectiveness = 1.0
+align_strength = 0.0117647
+angular_damping_coeff = 6.25e-05
+template = ExtResource("2_srkj5")
+length = 170
+mass = 11.0

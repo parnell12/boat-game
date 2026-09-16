@@ -1,0 +1,163 @@
+[gd_scene load_steps=4 format=3 uid="uid://bwhhr1c27tuo4"]
+
+[ext_resource type="Script" uid="uid://bwc38bvvg2apt" path="res://tools/hardpoint_editor.gd" id="1_hke8x"]
+[ext_resource type="Script" uid="uid://cwk20ttotkai4" path="res://tools/sub_viewport_container.gd" id="2_j5y7j"]
+[ext_resource type="Script" uid="uid://cdatogrxc3qpc" path="res://tools/selection_overlay.gd" id="2_kcwft"]
+
+[node name="HardpointEditor" type="Control" node_paths=PackedStringArray("ship_viewport_container", "ship_viewport", "ship_root", "ship_sprite", "hardpoint_container", "selection_overlay", "property_panel", "field_pos_x", "field_pos_y", "field_min_rot", "field_max_rot", "field_extra", "status_label", "btn_add_turret", "btn_add_aa", "btn_add_torpedo", "btn_add_plane", "btn_select", "btn_delete", "btn_save", "btn_load_ship")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -3.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+script = ExtResource("1_hke8x")
+ship_viewport_container = NodePath("SubViewportContainer")
+ship_viewport = NodePath("SubViewportContainer/SubViewport")
+ship_root = NodePath("SubViewportContainer/SubViewport/Node2D")
+ship_sprite = NodePath("SubViewportContainer/SubViewport/Node2D/ShipSprite")
+hardpoint_container = NodePath("SubViewportContainer/SubViewport/Node2D/HardPointContainer")
+selection_overlay = NodePath("SubViewportContainer/SubViewport/selectionOverlay")
+property_panel = NodePath("VBoxContainer")
+field_pos_x = NodePath("VBoxContainer/Xpos")
+field_pos_y = NodePath("VBoxContainer/YPos")
+field_min_rot = NodePath("VBoxContainer/MinRot")
+field_max_rot = NodePath("VBoxContainer/MaxRot")
+field_extra = NodePath("VBoxContainer/SpinBox")
+status_label = NodePath("VBoxContainer/Label")
+btn_add_turret = NodePath("ToolBar/add turret")
+btn_add_aa = NodePath("ToolBar/add aa")
+btn_add_torpedo = NodePath("ToolBar/add torpedo tube")
+btn_add_plane = NodePath("ToolBar/add plane position")
+btn_select = NodePath("ToolBar/select")
+btn_delete = NodePath("ToolBar/delete")
+btn_save = NodePath("ToolBar/Save")
+btn_load_ship = NodePath("ToolBar/OptionButton")
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.868
+anchor_bottom = 0.926
+offset_right = -0.33197
+offset_bottom = -1.04797
+grow_horizontal = 2
+grow_vertical = 2
+mouse_target = true
+script = ExtResource("2_j5y7j")
+
+[node name="SubViewport" type="SubViewport" parent="SubViewportContainer"]
+handle_input_locally = false
+physics_object_picking = true
+physics_object_picking_sort = true
+size = Vector2i(1500, 1500)
+render_target_update_mode = 4
+
+[node name="Node2D" type="Node2D" parent="SubViewportContainer/SubViewport"]
+
+[node name="ShipSprite" type="Sprite2D" parent="SubViewportContainer/SubViewport/Node2D"]
+
+[node name="HardPointContainer" type="Node2D" parent="SubViewportContainer/SubViewport/Node2D"]
+
+[node name="selectionOverlay" type="Node2D" parent="SubViewportContainer/SubViewport"]
+z_index = 2
+script = ExtResource("2_kcwft")
+
+[node name="ToolBar" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -52.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 0
+
+[node name="OptionButton" type="Button" parent="ToolBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Load Ship"
+
+[node name="add turret" type="Button" parent="ToolBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Add Turret"
+
+[node name="add aa" type="Button" parent="ToolBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Add AA source"
+
+[node name="add torpedo tube" type="Button" parent="ToolBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Add Torpedo Tube"
+
+[node name="add plane position" type="Button" parent="ToolBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Add Plane Position"
+
+[node name="select" type="Button" parent="ToolBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+toggle_mode = true
+text = "Select/Move"
+
+[node name="delete" type="Button" parent="ToolBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Delete"
+
+[node name="reset view" type="Button" parent="ToolBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Reset View"
+
+[node name="Save" type="Button" parent="ToolBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Save"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 0.897
+offset_left = -92.0
+offset_bottom = -0.255981
+grow_horizontal = 0
+grow_vertical = 2
+
+[node name="Type" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+
+[node name="Xpos" type="SpinBox" parent="VBoxContainer"]
+layout_mode = 2
+min_value = -10000.0
+max_value = 10000.0
+
+[node name="YPos" type="SpinBox" parent="VBoxContainer"]
+layout_mode = 2
+min_value = -10000.0
+max_value = 10000.0
+
+[node name="MinRot" type="SpinBox" parent="VBoxContainer"]
+layout_mode = 2
+min_value = -180.0
+max_value = 180.0
+
+[node name="MaxRot" type="SpinBox" parent="VBoxContainer"]
+layout_mode = 2
+min_value = -180.0
+max_value = 180.0
+
+[node name="SpinBox" type="LineEdit" parent="VBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer"]
+layout_mode = 2
