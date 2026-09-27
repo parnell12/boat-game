@@ -33,6 +33,7 @@ func accept_order(order: FleetOrder):
 	current_order = order
 	orderRecieved.emit(order.type)
 	_on_new_order()
+	print(order.type)
 
 # Called when a new order is accepted
 func _on_new_order() -> void:
@@ -221,6 +222,7 @@ func _update_escort(_delta: float) -> void:
 
 func _update_move(_delta: float) -> void:
 	#change to setup
+	print("moving")
 	_move_towards(current_order.position)
 
 func _update_patrol(_delta: float) -> void:

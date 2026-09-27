@@ -218,6 +218,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 		# RIGHT BUTTON released
 		elif event.button_index == MOUSE_BUTTON_RIGHT:
+			
 			# Only proceed if fleets selected (same as before)
 			if selectedFleets.size() > 0:
 				match nextMouse:
@@ -260,7 +261,7 @@ func _unhandled_input(event: InputEvent) -> void:
 					_:
 						# --- SMART CONTEXTUAL RIGHT CLICK ---
 						var ctx = _get_context_target(mouse_press_pos)
-
+						print(ctx)
 						match ctx.type:
 							"enemy":
 								for fleet in selectedFleets:
@@ -280,6 +281,7 @@ func _unhandled_input(event: InputEvent) -> void:
 							"none":
 								# FALL BACK TO ORIGINAL MOVE/PATROL LOGIC
 								if drag_started:
+									
 									var end_pos = get_pos.call()
 									if path_points.size() > 2 and end_pos.distance_to(path_points[0]) < CLOSE_THRESHOLD:
 										var avg := Vector2()
@@ -522,8 +524,10 @@ func _get_context_target(pos: Vector2):
 			return {"type": "ally", "target": area.get_parent()}
 
 		# Friendly ports (Area2D)
-		if area.get_node("Military Dockyard") in myPorts:
-			print("reparing at ", area)
-			return {"type": "port", "target": area.get_node("Military Dockyard")}
+		if area is Merchant_Port:
+			var mil_dock = area.get_node_or_null("Military Dockyard")
+			if mil_dock and mil_dock in myPorts:
+				print("repairing at ", mil_dock)
+				return {"type": "port", "target": mil_dock}
 
 	return {"type": "none", "target": null}

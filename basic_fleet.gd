@@ -36,7 +36,7 @@ func _ready() -> void:
 
 	# Make sure to not await during _ready.
 	actor_setup.call_deferred()
-	speed = 19999
+	max_speed = 19999
 	for existingship in shipsIncluded:
 		if existingship.maxSpeed*2.88<max_speed*2.88: #m/s to px per in game second
 			max_speed = existingship.maxSpeed
@@ -53,18 +53,23 @@ func actor_setup():
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta: float) -> void:
 	if navigation_agent.is_navigation_finished():
+		speed = 0.0
+		heading = Vector2.ZERO
 		if set_destination():
-			speed =0.0
-			heading = Vector2.ZERO
-			return	
+			return
+		return
+
 	var current_agent_position: Vector2 = global_position
 	var next_path_position: Vector2 = navigation_agent.get_next_path_position()
 	var movement_direction: Vector2 = current_agent_position.direction_to(next_path_position)
-	position += movement_direction * max_speed * delta *1440/2000 #speed is in m/s. one px is 2km, 1 game second is 1440 seconds
-	# Rotate the sprite to face movement direction
+	var effective_speed = max_speed * 1440.0 / 2000.0   # px per in-game second, same scaling as movement below
+
+	position += movement_direction * effective_speed * delta
 	if movement_direction.length() > 0.01:
 		ship_sprite.rotation = movement_direction.angle()
 	heading = movement_direction
+	speed = effective_speed
+	
 
 func set_destination():
 	return false
@@ -83,7 +88,7 @@ func spawnInStrategic():
 func addShip(ship: Node2D):
 	shipsIncluded.append(ship)
 	ship.fleet = self
-	speed = 19999
+	max_speed	 = 19999
 	for existingship in shipsIncluded:
 		if existingship.maxSpeed*2.88<max_speed*2.88: #m/s to px per in game second
 			max_speed = existingship.maxSpeed
@@ -91,7 +96,7 @@ func addShip(ship: Node2D):
 	
 func removeShip(ship: Node2D):
 	shipsIncluded.erase(ship)
-	speed = 19999
+	max_speed = 19999
 	for existingship in shipsIncluded:
 		if existingship.maxSpeed*2.88<max_speed*2.88: #m/s to px per in game second
 			max_speed = existingship.maxSpeed
