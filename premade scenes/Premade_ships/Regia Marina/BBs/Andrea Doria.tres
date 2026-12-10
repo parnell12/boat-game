@@ -1,0 +1,96 @@
+[gd_resource type="Resource" script_class="ShipCharacteristics" load_steps=19 format=3 uid="uid://dvgwv8c38w2eg"]
+
+[ext_resource type="Script" uid="uid://duvm0fl1erpyp" path="res://aa_gun_resource.gd" id="1_irr6p"]
+[ext_resource type="Resource" uid="uid://cbd5dunb1u0ie" path="res://premade scenes/Ship bodies/Bodyresources/BBs/Andrea_Doria_class_BB.tres" id="2_rbd2a"]
+[ext_resource type="Script" uid="uid://deiws6vdc6wc3" path="res://gun_turret.gd" id="3_kndpa"]
+[ext_resource type="Script" uid="uid://dmglhvv3rojp1" path="res://depthcharge_launcher_res.gd" id="3_odn7n"]
+[ext_resource type="Script" uid="uid://5nuriyjmhw3w" path="res://shipGunResource.gd" id="4_74a0x"]
+[ext_resource type="Resource" uid="uid://c0qeiwxuiij56" path="res://premade scenes/Ship Guns/GunResources/Regia Marina/Cannone da 135 45 OTO 1937.tres" id="5_bhoxw"]
+[ext_resource type="PackedScene" uid="uid://bfkin6f5u231u" path="res://premade scenes/turret.tscn" id="6_r6ohu"]
+[ext_resource type="Script" uid="uid://b1gxbjuk8jakc" path="res://premade scenes/ship_characteristics.gd" id="7_vogrw"]
+[ext_resource type="Script" uid="uid://daoexbdri68tn" path="res://SquadronRes.gd" id="8_sw56d"]
+[ext_resource type="Script" uid="uid://4p2f24yk28td" path="res://torpedo_tube_resource.gd" id="10_vfmpe"]
+
+[sub_resource type="Resource" id="Resource_odn7n"]
+script = ExtResource("3_kndpa")
+template = ExtResource("6_r6ohu")
+guns = Array[ExtResource("4_74a0x")]([ExtResource("5_bhoxw"), ExtResource("5_bhoxw")])
+position = Vector2(-529.197, 4.9978)
+min_rotation = 48
+max_rotation = -40
+rotationChangeSpeed = 10.0
+
+[sub_resource type="Resource" id="Resource_vfmpe"]
+script = ExtResource("3_kndpa")
+template = ExtResource("6_r6ohu")
+guns = Array[ExtResource("4_74a0x")]([ExtResource("5_bhoxw"), ExtResource("5_bhoxw"), ExtResource("5_bhoxw")])
+position = Vector2(-406.685, -0.83606)
+min_rotation = 69
+max_rotation = -59
+rotationChangeSpeed = 10.0
+
+[sub_resource type="Resource" id="Resource_0icgg"]
+script = ExtResource("3_kndpa")
+template = ExtResource("6_r6ohu")
+guns = Array[ExtResource("4_74a0x")]([ExtResource("5_bhoxw"), ExtResource("5_bhoxw"), ExtResource("5_bhoxw")])
+position = Vector2(248.504, 5.57773)
+min_rotation = -127
+max_rotation = 127
+rotationChangeSpeed = 10.0
+
+[sub_resource type="Resource" id="Resource_21dpj"]
+script = ExtResource("3_kndpa")
+template = ExtResource("6_r6ohu")
+guns = Array[ExtResource("4_74a0x")]([ExtResource("5_bhoxw"), ExtResource("5_bhoxw")])
+position = Vector2(360.473, 3.53937)
+min_rotation = -145
+max_rotation = 133
+rotationChangeSpeed = 10.0
+
+[sub_resource type="Resource" id="Resource_r2485"]
+script = ExtResource("3_kndpa")
+template = ExtResource("6_r6ohu")
+guns = Array[ExtResource("4_74a0x")]([ExtResource("5_bhoxw"), ExtResource("5_bhoxw"), ExtResource("5_bhoxw")])
+position = Vector2(172.329, 70.6293)
+min_rotation = -6
+max_rotation = 123
+rotationChangeSpeed = 10.0
+
+[sub_resource type="Resource" id="Resource_5ut05"]
+script = ExtResource("3_kndpa")
+template = ExtResource("6_r6ohu")
+guns = Array[ExtResource("4_74a0x")]([ExtResource("5_bhoxw"), ExtResource("5_bhoxw"), ExtResource("5_bhoxw")])
+position = Vector2(96.4888, 90.3104)
+min_rotation = -29
+max_rotation = -175
+rotationChangeSpeed = 10.0
+
+[sub_resource type="Resource" id="Resource_iatku"]
+script = ExtResource("3_kndpa")
+template = ExtResource("6_r6ohu")
+guns = Array[ExtResource("4_74a0x")]([ExtResource("5_bhoxw"), ExtResource("5_bhoxw"), ExtResource("5_bhoxw")])
+position = Vector2(96.4888, -82.5107)
+min_rotation = 180
+max_rotation = 45
+rotationChangeSpeed = 10.0
+
+[sub_resource type="Resource" id="Resource_1folg"]
+script = ExtResource("3_kndpa")
+template = ExtResource("6_r6ohu")
+guns = Array[ExtResource("4_74a0x")]([ExtResource("5_bhoxw"), ExtResource("5_bhoxw"), ExtResource("5_bhoxw")])
+position = Vector2(167.954, -60.6335)
+min_rotation = -126
+max_rotation = 3
+rotationChangeSpeed = 10.0
+
+[resource]
+script = ExtResource("7_vogrw")
+body = ExtResource("2_rbd2a")
+gunTurrets = Array[ExtResource("3_kndpa")]([SubResource("Resource_odn7n"), SubResource("Resource_vfmpe"), SubResource("Resource_0icgg"), SubResource("Resource_21dpj"), SubResource("Resource_r2485"), SubResource("Resource_5ut05"), SubResource("Resource_iatku"), SubResource("Resource_1folg")])
+aaguns = Array[ExtResource("1_irr6p")]([])
+torpedoTubes = Array[ExtResource("10_vfmpe")]([])
+startingPlanes = Array[ExtResource("8_sw56d")]([])
+depthChargeLaunchers = Array[ExtResource("3_odn7n")]([])
+name = "Andrea Doria"
+shipType = "BB"
+team = 0

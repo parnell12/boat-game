@@ -1,0 +1,189 @@
+[gd_scene load_steps=24 format=3 uid="uid://cyd0vcwv5pc0b"]
+
+[ext_resource type="Script" uid="uid://d4d44118f8xcy" path="res://BattleManager.gd" id="1_1u76d"]
+[ext_resource type="Shader" uid="uid://c601ri28118uy" path="res://fog.gdshader" id="2_8n4bb"]
+[ext_resource type="PackedScene" uid="uid://dudfa7u084mjo" path="res://ai_fleet_commander.tscn" id="3_ks08g"]
+[ext_resource type="Script" uid="uid://m3cfxigpd5au" path="res://battle_camera.gd" id="4_sflmd"]
+[ext_resource type="Script" uid="uid://bgu18ja2eko55" path="res://ship_flag_manager.gd" id="5_n8a8r"]
+[ext_resource type="Texture2D" uid="uid://63mygxfv20oo" path="res://duca d'aosta side.png" id="5_pfdgg"]
+[ext_resource type="PackedScene" uid="uid://bdafwyxaqih3h" path="res://flag.tscn" id="6_bo8s1"]
+[ext_resource type="Texture2D" uid="uid://ro7gw4h4nfcc" path="res://Plane -icon.png" id="7_dvttb"]
+[ext_resource type="Script" uid="uid://7cfsc0xaelwq" path="res://fog_of_war_manager.gd" id="7_mgovn"]
+[ext_resource type="PackedScene" uid="uid://bovf2yb7dghlf" path="res://UI/automove_setter.tscn" id="8_8n4bb"]
+[ext_resource type="PackedScene" uid="uid://lv7lie3h4xnx" path="res://BigCloudFog.tscn" id="8_npxts"]
+[ext_resource type="Script" uid="uid://dsitc7mln0538" path="res://uiManager.gd" id="9_pfdgg"]
+[ext_resource type="PackedScene" uid="uid://65snq36vobl2" path="res://simpleUI.tscn" id="10_dvttb"]
+[ext_resource type="Script" uid="uid://dic8str3dcuw6" path="res://SelectedUI.gd" id="10_pfdgg"]
+[ext_resource type="Script" uid="uid://c6ug1p0ikj38l" path="res://player_manager.gd" id="11_wysa5"]
+[ext_resource type="Script" uid="uid://d2amfnxboa0qb" path="res://wake_manager.gd" id="13_ks08g"]
+[ext_resource type="Texture2D" uid="uid://bx5xf4rbkuttp" path="res://53_sea water foam texture-seamless.jpg" id="14_sflmd"]
+[ext_resource type="PackedScene" uid="uid://c4u33syj455gy" path="res://group_select_node.tscn" id="17_dvttb"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_iy80q"]
+shader = ExtResource("2_8n4bb")
+shader_parameter/holeCenters = PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/holeRadii = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/holeEdge = 0.0
+shader_parameter/holeCount = 0
+shader_parameter/speed = 10.0
+shader_parameter/base_color = Color(0, 0.411765, 0.580392, 0.933333)
+shader_parameter/location_fade = 1.155
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_ulvbj"]
+noise_type = 4
+seed = 1
+frequency = 0.0519
+fractal_type = 2
+fractal_lacunarity = 3.34
+fractal_gain = 0.9
+fractal_weighted_strength = 0.02
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_1b3dl"]
+width = 5000
+height = 5000
+seamless = true
+noise = SubResource("FastNoiseLite_ulvbj")
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_sflmd"]
+noise_type = 3
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_n8a8r"]
+noise = SubResource("FastNoiseLite_sflmd")
+
+[node name="BattleSceneManager" type="Node2D"]
+script = ExtResource("1_1u76d")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+offset_right = 5000.0
+offset_bottom = 5000.0
+scale = Vector2(30, 30)
+color = Color(0.279576, 0.388689, 1, 1)
+
+[node name="Sea" type="TextureRect" parent="."]
+texture_repeat = 2
+material = SubResource("ShaderMaterial_iy80q")
+offset_right = 512.0
+offset_bottom = 512.0
+scale = Vector2(31.3929, 30.0877)
+texture = SubResource("NoiseTexture2D_1b3dl")
+stretch_mode = 1
+
+[node name="BattleCamera" type="Camera2D" parent="."]
+script = ExtResource("4_sflmd")
+
+[node name="UI" type="CanvasLayer" parent="." node_paths=PackedStringArray("Player", "liveSelectedUI")]
+layer = 2
+script = ExtResource("9_pfdgg")
+Player = NodePath("../PlayerManager")
+liveSelectedUI = NodePath("SelectedUI")
+
+[node name="Control" type="Control" parent="UI"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="UI/Control"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 0.1
+grow_horizontal = 2
+size_flags_horizontal = 4
+alignment = 1
+
+[node name="Control2" type="Control" parent="UI/Control/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Timescale" type="TabBar" parent="UI/Control/HBoxContainer"]
+layout_direction = 2
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.2
+current_tab = 0
+tab_count = 3
+
+[node name="Ships" type="TextureButton" parent="UI/Control/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.75
+toggle_mode = true
+button_pressed = true
+texture_normal = ExtResource("5_pfdgg")
+texture_pressed = ExtResource("5_pfdgg")
+ignore_texture_size = true
+stretch_mode = 4
+
+[node name="Planes" type="TextureButton" parent="UI/Control/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.25
+toggle_mode = true
+button_pressed = true
+texture_normal = ExtResource("7_dvttb")
+texture_pressed = ExtResource("7_dvttb")
+ignore_texture_size = true
+stretch_mode = 4
+
+[node name="Control" type="Control" parent="UI/Control/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="SelectedUI" parent="UI" instance=ExtResource("10_dvttb")]
+visible = false
+script = ExtResource("10_pfdgg")
+
+[node name="FogManager" type="Node" parent="."]
+script = ExtResource("7_mgovn")
+
+[node name="Fog" parent="FogManager" instance=ExtResource("8_npxts")]
+offset_right = 5000.0
+offset_bottom = 5000.0
+scale = Vector2(50, 50)
+
+[node name="ui in world" type="CanvasLayer" parent="."]
+
+[node name="ShipFlagManager" type="Control" parent="ui in world"]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("5_n8a8r")
+flagTemplate = ExtResource("6_bo8s1")
+
+[node name="AIFleetCommander" parent="." node_paths=PackedStringArray("BattleManager") instance=ExtResource("3_ks08g")]
+BattleManager = NodePath("..")
+
+[node name="PlayerManager" type="Node2D" parent="." node_paths=PackedStringArray("BattleManager")]
+script = ExtResource("11_wysa5")
+group_select_Node = ExtResource("17_dvttb")
+followEscortButton = ExtResource("8_8n4bb")
+BattleManager = NodePath("..")
+team = 1
+
+[node name="LinePreview" type="Line2D" parent="PlayerManager"]
+
+[node name="WakeManager" type="Node2D" parent="."]
+visible = false
+script = ExtResource("13_ks08g")
+foam_texture = ExtResource("14_sflmd")
+noise_texture = SubResource("NoiseTexture2D_n8a8r")
+shader_brightness = 0.6
+segment_spacing = 50.0
+max_points = 360
+ttl = 30.0
+base_width = 200.0
+speed_width_factor = 0.5
+resample_threshold = 600
+
+[connection signal="start" from="." to="FogManager" method="setup"]
+[connection signal="start" from="." to="ui in world/ShipFlagManager" method="setup"]
+[connection signal="start" from="." to="AIFleetCommander" method="setup"]
+[connection signal="start" from="." to="PlayerManager" method="setup"]
+[connection signal="tab_changed" from="UI/Control/HBoxContainer/Timescale" to="." method="_on_timescale_tab_changed"]
+[connection signal="toggled" from="UI/Control/HBoxContainer/Ships" to="PlayerManager" method="_on_ships_toggled"]
+[connection signal="toggled" from="UI/Control/HBoxContainer/Planes" to="PlayerManager" method="_on_planes_toggled"]
+
+[editable path="UI/SelectedUI"]

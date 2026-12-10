@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="aa_gun_resource" load_steps=4 format=3 uid="uid://cpexohkc7nn1t"]
+
+[ext_resource type="Script" uid="uid://duvm0fl1erpyp" path="res://aa_gun_resource.gd" id="1_l2hpk"]
+[ext_resource type="PackedScene" uid="uid://cmacp2aowa165" path="res://premade scenes/AA Shells/aa_shell.tscn" id="2_ty7de"]
+[ext_resource type="PackedScene" uid="uid://cjwjy612ntuko" path="res://premade scenes/Ship aa Guns/aa_gun.tscn" id="3_rq14q"]
+
+[resource]
+script = ExtResource("1_l2hpk")
+template = ExtResource("3_rq14q")
+effective_range = 2000
+max_range = 6000
+rate_of_fire = 7.0
+damage = 15
+accuracy = 0.1
+shell = ExtResource("2_ty7de")
+metadata/_custom_type_script = "uid://duvm0fl1erpyp"

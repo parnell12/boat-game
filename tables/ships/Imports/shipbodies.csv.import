@@ -1,0 +1,17 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://c1q6j4a20k7jk"
+
+[deps]
+
+files=["res://tables/ships/Imports/shipbodies.maxSpeed.translation", "res://tables/ships/Imports/shipbodies.maxPower.translation", "res://tables/ships/Imports/shipbodies.hull.translation", "res://tables/ships/Imports/shipbodies.hull.translation", "res://tables/ships/Imports/shipbodies.rudder.translation", "res://tables/ships/Imports/shipbodies.align.translation", "res://tables/ships/Imports/shipbodies.angular.translation", "res://tables/ships/Imports/shipbodies.template.translation", "res://tables/ships/Imports/shipbodies.length.translation", "res://tables/ships/Imports/shipbodies.mass.translation", "res://tables/ships/Imports/shipbodies.turning radius (m).translation", "res://tables/ships/Imports/shipbodies.main.translation", "res://tables/ships/Imports/shipbodies.side.translation"]
+
+source_file="res://tables/ships/Imports/shipbodies.csv"
+dest_files=["res://tables/ships/Imports/shipbodies.maxSpeed.translation", "res://tables/ships/Imports/shipbodies.maxPower.translation", "res://tables/ships/Imports/shipbodies.hull.translation", "res://tables/ships/Imports/shipbodies.hull.translation", "res://tables/ships/Imports/shipbodies.rudder.translation", "res://tables/ships/Imports/shipbodies.align.translation", "res://tables/ships/Imports/shipbodies.angular.translation", "res://tables/ships/Imports/shipbodies.template.translation", "res://tables/ships/Imports/shipbodies.length.translation", "res://tables/ships/Imports/shipbodies.mass.translation", "res://tables/ships/Imports/shipbodies.turning radius (m).translation", "res://tables/ships/Imports/shipbodies.main.translation", "res://tables/ships/Imports/shipbodies.side.translation"]
+
+[params]
+
+compress=true
+delimiter=0

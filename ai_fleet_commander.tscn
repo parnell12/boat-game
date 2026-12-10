@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://dudfa7u084mjo"]
+
+[ext_resource type="Script" uid="uid://djmgsslhobx4o" path="res://ai_fleet_commander.gd" id="1_crqcj"]
+
+[node name="AIFleetCommander" type="Node2D"]
+script = ExtResource("1_crqcj")

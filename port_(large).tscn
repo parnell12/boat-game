@@ -1,0 +1,50 @@
+[gd_scene load_steps=7 format=3 uid="uid://cre6rfne82c0j"]
+
+[ext_resource type="Texture2D" uid="uid://ghyc372gws71" path="res://anchor.png" id="1_6nqlv"]
+[ext_resource type="Script" uid="uid://dpmxve1km7gms" path="res://port_(large).gd" id="1_q3eql"]
+[ext_resource type="Shader" uid="uid://cauhmgcoah7tk" path="res://port_fill.gdshader" id="2_s6t2w"]
+[ext_resource type="Script" uid="uid://c0xgifdhialj5" path="res://military_dockyard.gd" id="3_q3eql"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yesqh"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_bim1y"]
+shader = ExtResource("2_s6t2w")
+shader_parameter/fill_amount = 1.0
+shader_parameter/col_full = Color(0, 1, 0, 1)
+shader_parameter/col_mid = Color(1, 1, 0, 1)
+shader_parameter/col_low = Color(1, 0, 0, 1)
+
+[node name="Port (Large)" type="Area2D"]
+script = ExtResource("1_q3eql")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_yesqh")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+z_index = 10
+material = SubResource("ShaderMaterial_bim1y")
+scale = Vector2(0.09, 0.09)
+texture = ExtResource("1_6nqlv")
+
+[node name="Military Dockyard" type="Node2D" parent="." node_paths=PackedStringArray("flag_box")]
+script = ExtResource("3_q3eql")
+numBerths = 10
+flag_box = NodePath("ScrollContainer")
+
+[node name="ScrollContainer" type="ScrollContainer" parent="Military Dockyard"]
+custom_minimum_size = Vector2(160, 40)
+offset_left = 3.0
+offset_top = -49.0
+offset_right = 163.0
+offset_bottom = -9.0
+mouse_filter = 0
+mouse_force_pass_scroll_events = false
+
+[node name="DebugLabel" type="Label" parent="."]
+visible = false
+z_index = 10
+offset_left = 13.0
+offset_top = -35.0
+offset_right = 79.0
+offset_bottom = 38.0
+theme_override_font_sizes/font_size = 5

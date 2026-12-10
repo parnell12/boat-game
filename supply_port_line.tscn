@@ -1,0 +1,30 @@
+[gd_scene load_steps=2 format=3 uid="uid://c171cfg2r48k6"]
+
+[ext_resource type="Script" uid="uid://pepocww3sb3u" path="res://supply_port_line.gd" id="1_cfcqf"]
+
+[node name="SupplyPortLine" type="Panel" node_paths=PackedStringArray("portname", "supply", "supplyUse")]
+custom_minimum_size = Vector2(0, 30)
+script = ExtResource("1_cfcqf")
+portname = NodePath("HBoxContainer/RichTextLabel")
+supply = NodePath("HBoxContainer/RichTextLabel2")
+supplyUse = NodePath("HBoxContainer/RichTextLabel3")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="RichTextLabel3" type="RichTextLabel" parent="HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3

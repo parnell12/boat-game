@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://dhjff5bgbg5o3"]
+
+[ext_resource type="Script" uid="uid://bo2vd6uqf1x2q" path="res://land_army.gd" id="1_sxhnq"]
+
+[node name="LandArmy" type="Node2D"]
+script = ExtResource("1_sxhnq")

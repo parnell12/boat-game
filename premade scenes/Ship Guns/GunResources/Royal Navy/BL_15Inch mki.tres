@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="Gun_resource" load_steps=4 format=3 uid="uid://drk1eg0fxw8d6"]
+
+[ext_resource type="Script" uid="uid://5nuriyjmhw3w" path="res://shipGunResource.gd" id="1_5uk7r"]
+[ext_resource type="Resource" uid="uid://b3tdpoi2pis6q" path="res://premade scenes/Ship Gun Shells/ShellResources/15inch.tres" id="2_4qe16"]
+[ext_resource type="PackedScene" uid="uid://c05x2eoodo16h" path="res://premade scenes/Ship Guns/Scenes/Royal Navy/bl_15_inch_mk_i_naval_gun.tscn" id="3_7v1wu"]
+
+[resource]
+script = ExtResource("1_5uk7r")
+template = ExtResource("3_7v1wu")
+maxElevation = 30
+elevationSpeed = 0.1
+muzzleVeloity = 775.0
+loadTime = 30.0
+shell = ExtResource("2_4qe16")
+powervalue = 2.0
+metadata/_custom_type_script = "uid://5nuriyjmhw3w"

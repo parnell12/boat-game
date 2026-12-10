@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ship_body_res" load_steps=3 format=3 uid="uid://cuekudrumseqb"]
+
+[ext_resource type="Script" uid="uid://bg7hrojp26x0e" path="res://ShipBodyRes.gd" id="1_du03w"]
+[ext_resource type="PackedScene" uid="uid://m0s2ke2k1qyw" path="res://premade scenes/Ship bodies/BBs/Conte_Di_Cavour_class_BB.tscn" id="2_du03w"]
+
+[resource]
+script = ExtResource("1_du03w")
+maxSpeed = 14
+maxPower = 560
+hull_drag_forward = 50
+hull_drag_side = 200
+rudder_effectiveness = 2.0
+align_strength = 3.0
+angular_damping_coeff = 10.0
+template = ExtResource("2_du03w")
+length = 190
+metadata/_custom_type_script = "uid://bg7hrojp26x0e"

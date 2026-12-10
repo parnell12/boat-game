@@ -1,0 +1,20 @@
+[gd_scene load_steps=4 format=3 uid="uid://bjdfptfv6gqiv"]
+
+[ext_resource type="Script" uid="uid://rjfv0mqjl8mm" path="res://gun_template.gd" id="1_dcmtq"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1wha6"]
+radius = 6.0
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_f57yi"]
+
+[node name="GunTemplate" type="Area2D"]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_dcmtq")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_1wha6")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(10.642, 10)
+texture = SubResource("PlaceholderTexture2D_f57yi")

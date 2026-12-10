@@ -1,0 +1,27 @@
+[gd_scene load_steps=5 format=3 uid="uid://l6880anjongp"]
+
+[ext_resource type="Script" uid="uid://ocrxtdrm2unj" path="res://shell.gd" id="1_6fuaf"]
+[ext_resource type="Texture2D" uid="uid://b4iulkv8813he" path="res://shellimg.png" id="2_kpe10"]
+[ext_resource type="PackedScene" uid="uid://dkcri4rhnmcy4" path="res://ship_hit_explosion.tscn" id="2_velw7"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_et3vo"]
+radius = 14.0357
+
+[node name="Shell" type="Area2D" node_paths=PackedStringArray("line2d")]
+collision_mask = 17
+script = ExtResource("1_6fuaf")
+explosion = ExtResource("2_velw7")
+line2d = NodePath("Line2D")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0.5, -0.5)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("2_kpe10")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_et3vo")
+
+[node name="Line2D" type="Line2D" parent="."]
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_shape_entered" from="." to="." method="_on_body_shape_entered"]

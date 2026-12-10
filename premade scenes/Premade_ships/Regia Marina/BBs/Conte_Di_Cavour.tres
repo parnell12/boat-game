@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="ShipCharacteristics" load_steps=10 format=3 uid="uid://cstg8cdbtp8hl"]
+
+[ext_resource type="Script" uid="uid://duvm0fl1erpyp" path="res://aa_gun_resource.gd" id="1_baij3"]
+[ext_resource type="Resource" uid="uid://cpexohkc7nn1t" path="res://premade scenes/Ship aa Guns/aa_resources/Škoda 10 cm K10 (AA config).tres" id="2_baij3"]
+[ext_resource type="Resource" uid="uid://dwin0eieodqen" path="res://premade scenes/Ship aa Guns/aa_resources/Cannone-Mitragliera da 37 54.tres" id="3_87h3v"]
+[ext_resource type="Resource" uid="uid://lqciwy83xm4j" path="res://premade scenes/Ship aa Guns/aa_resources/Breda Model 1931.tres" id="4_61y7f"]
+[ext_resource type="Resource" uid="uid://cuekudrumseqb" path="res://premade scenes/Ship bodies/Bodyresources/BBs/Conte_di_Cavour_class_BB.tres" id="5_l0tgd"]
+[ext_resource type="Script" uid="uid://deiws6vdc6wc3" path="res://gun_turret.gd" id="6_jnyxc"]
+[ext_resource type="Script" uid="uid://daoexbdri68tn" path="res://SquadronRes.gd" id="8_hk1h7"]
+[ext_resource type="Script" uid="uid://b1gxbjuk8jakc" path="res://premade scenes/ship_characteristics.gd" id="11_dh77f"]
+[ext_resource type="Script" uid="uid://4p2f24yk28td" path="res://torpedo_tube_resource.gd" id="12_j81bp"]
+
+[resource]
+script = ExtResource("11_dh77f")
+body = ExtResource("5_l0tgd")
+gunTurrets = Array[ExtResource("6_jnyxc")]([])
+aaguns = Array[ExtResource("1_baij3")]([ExtResource("2_baij3"), ExtResource("2_baij3"), ExtResource("2_baij3"), ExtResource("2_baij3"), ExtResource("2_baij3"), ExtResource("2_baij3"), ExtResource("2_baij3"), ExtResource("2_baij3"), ExtResource("3_87h3v"), ExtResource("3_87h3v"), ExtResource("3_87h3v"), ExtResource("3_87h3v"), ExtResource("3_87h3v"), ExtResource("3_87h3v"), ExtResource("3_87h3v"), ExtResource("3_87h3v"), ExtResource("3_87h3v"), ExtResource("3_87h3v"), ExtResource("3_87h3v"), ExtResource("3_87h3v"), ExtResource("4_61y7f"), ExtResource("4_61y7f"), ExtResource("4_61y7f"), ExtResource("4_61y7f"), ExtResource("4_61y7f"), ExtResource("4_61y7f"), ExtResource("4_61y7f"), ExtResource("4_61y7f"), ExtResource("4_61y7f"), ExtResource("4_61y7f"), ExtResource("4_61y7f"), ExtResource("4_61y7f")])
+torpedoTubes = Array[ExtResource("12_j81bp")]([])
+startingPlanes = Array[ExtResource("8_hk1h7")]([])
+name = "Conte Di Cavour"
+shipType = "BB"
+team = 0
+metadata/_custom_type_script = "uid://b1gxbjuk8jakc"

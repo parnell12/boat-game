@@ -1,0 +1,1840 @@
+[gd_scene load_steps=30 format=3 uid="uid://dadgg3gk5mir2"]
+
+[ext_resource type="Script" uid="uid://c74iinm8uxtir" path="res://UI/strategic_ui_main.gd" id="1_25dqc"]
+[ext_resource type="Theme" uid="uid://dqpijvfesg5ol" path="res://UI/Themes/admiralty_theme.tres" id="1_pd4ft"]
+[ext_resource type="PackedScene" uid="uid://diean74xj1xjn" path="res://UI/fleet_roster_line.tscn" id="2_ga8fv"]
+[ext_resource type="Texture2D" uid="uid://b586kq7i4xpxt" path="res://UI/hamburger menu.png" id="5_25dqc"]
+[ext_resource type="Texture2D" uid="uid://d1gypdm7dowj8" path="res://Naval_ensign_of_the_United_Kingdom.svg.png" id="5_uduc7"]
+[ext_resource type="PackedScene" uid="uid://cm3rni7mvchwr" path="res://supply_fleet_panel.tscn" id="7_vq46t"]
+[ext_resource type="PackedScene" uid="uid://c171cfg2r48k6" path="res://supply_port_line.tscn" id="8_bsaua"]
+[ext_resource type="Script" uid="uid://c85o528ydxpuw" path="res://UI/navy_command_panel.gd" id="9_24yw6"]
+[ext_resource type="Script" uid="uid://c34ku1a1ssmoo" path="res://UI/tech_tree_ui.gd" id="10_ihd88"]
+[ext_resource type="Script" uid="uid://vne61d8fvxmd" path="res://UI/oil_bar.gd" id="13_u0xsr"]
+
+[sub_resource type="Gradient" id="Gradient_uduc7"]
+offsets = PackedFloat32Array(0, 0.240602, 0.729323, 1)
+colors = PackedColorArray(0.273873, 0.273873, 0.273873, 1, 0.314157, 0.314157, 0.314157, 1, 0.348059, 0.348059, 0.348059, 1, 0.212306, 0.212305, 0.212305, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_oj8gl"]
+gradient = SubResource("Gradient_uduc7")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ihd88"]
+bg_color = Color(0.0885599, 0.0885599, 0.0885599, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_disabled"]
+content_margin_left = 12.0
+content_margin_top = 4.0
+content_margin_right = 12.0
+content_margin_bottom = 4.0
+bg_color = Color(0, 0, 0, 0)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.215686, 0.258824, 0.305882, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_hover"]
+content_margin_left = 12.0
+content_margin_top = 4.0
+content_margin_right = 12.0
+content_margin_bottom = 4.0
+bg_color = Color(0.788235, 0.635294, 0.298039, 0.15)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.878431, 0.752941, 0.427451, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_normal"]
+content_margin_left = 12.0
+content_margin_top = 4.0
+content_margin_right = 12.0
+content_margin_bottom = 4.0
+bg_color = Color(0, 0, 0, 0)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.788235, 0.635294, 0.298039, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_pressed"]
+content_margin_left = 12.0
+content_margin_top = 4.0
+content_margin_right = 12.0
+content_margin_bottom = 4.0
+bg_color = Color(0.788235, 0.635294, 0.298039, 0.3)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.788235, 0.635294, 0.298039, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_separator"]
+color = Color(0.215686, 0.258824, 0.305882, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_header"]
+bg_color = Color(0.078431, 0.101961, 0.12549, 1)
+border_width_bottom = 2
+border_color = Color(0.788235, 0.635294, 0.298039, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+bg_color = Color(0.109804, 0.145098, 0.188235, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.215686, 0.258824, 0.305882, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_progress_bg"]
+bg_color = Color(0.078431, 0.101961, 0.12549, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_progress_fill"]
+bg_color = Color(0.788235, 0.635294, 0.298039, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_row"]
+content_margin_left = 10.0
+content_margin_top = 8.0
+content_margin_right = 10.0
+content_margin_bottom = 8.0
+bg_color = Color(0.137255, 0.180392, 0.227451, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.215686, 0.258824, 0.305882, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_scroll_bg"]
+bg_color = Color(0, 0, 0, 0)
+
+[sub_resource type="Theme" id="Theme_u0xsr"]
+default_font_size = 16
+Button/colors/font_color = Color(0.788235, 0.635294, 0.298039, 1)
+Button/colors/font_disabled_color = Color(0.423529, 0.462745, 0.501961, 1)
+Button/colors/font_hover_color = Color(0.878431, 0.752941, 0.427451, 1)
+Button/colors/font_pressed_color = Color(0.788235, 0.635294, 0.298039, 1)
+Button/font_sizes/font_size = 16
+Button/styles/disabled = SubResource("StyleBoxFlat_btn_disabled")
+Button/styles/hover = SubResource("StyleBoxFlat_btn_hover")
+Button/styles/normal = SubResource("StyleBoxFlat_btn_normal")
+Button/styles/pressed = SubResource("StyleBoxFlat_btn_pressed")
+DangerLabel/base_type = &"Label"
+DangerLabel/colors/font_color = Color(0.772549, 0.415686, 0.352941, 1)
+DangerLabel/font_sizes/font_size = 14
+HSeparator/styles/separator = SubResource("StyleBoxLine_separator")
+HeaderLabel/base_type = &"Label"
+HeaderLabel/colors/font_color = Color(0.905882, 0.890196, 0.847059, 1)
+HeaderLabel/font_sizes/font_size = 20
+HeaderPanel/base_type = &"PanelContainer"
+HeaderPanel/styles/panel = SubResource("StyleBoxFlat_header")
+Label/colors/font_color = Color(0.905882, 0.890196, 0.847059, 1)
+Label/font_sizes/font_size = 20
+MutedLabel/base_type = &"Label"
+MutedLabel/colors/font_color = Color(0.658824, 0.690196, 0.721569, 1)
+MutedLabel/font_sizes/font_size = 14
+Panel/styles/panel = SubResource("StyleBoxFlat_panel")
+PanelContainer/styles/panel = SubResource("StyleBoxFlat_panel")
+PointsLabel/base_type = &"Label"
+PointsLabel/colors/font_color = Color(0.788235, 0.635294, 0.298039, 1)
+PointsLabel/font_sizes/font_size = 20
+ProgressBar/styles/background = SubResource("StyleBoxFlat_progress_bg")
+ProgressBar/styles/fill = SubResource("StyleBoxFlat_progress_fill")
+RowPanel/base_type = &"PanelContainer"
+RowPanel/styles/panel = SubResource("StyleBoxFlat_row")
+ScrollContainer/styles/panel = SubResource("StyleBoxFlat_scroll_bg")
+SectionLabel/base_type = &"Label"
+SectionLabel/colors/font_color = Color(0.423529, 0.462745, 0.501961, 1)
+SectionLabel/font_sizes/font_size = 15
+SuccessLabel/base_type = &"Label"
+SuccessLabel/colors/font_color = Color(0.498039, 0.682353, 0.435294, 1)
+SuccessLabel/font_sizes/font_size = 14
+
+[sub_resource type="Gradient" id="Gradient_ga8fv"]
+colors = PackedColorArray(0.162066, 0.162066, 0.162066, 1, 0.28485, 0.28485, 0.28485, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_25dqc"]
+gradient = SubResource("Gradient_ga8fv")
+
+[sub_resource type="Gradient" id="Gradient_oj8gl"]
+colors = PackedColorArray(0, 0, 0, 0, 1, 1, 0.419608, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_vq46t"]
+gradient = SubResource("Gradient_oj8gl")
+fill_from = Vector2(0.437126, 0)
+fill_to = Vector2(0.580838, 1)
+
+[node name="Control" type="Control" node_paths=PackedStringArray("fleet_roster_list", "detection_roster_list")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1.0
+offset_right = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("1_pd4ft")
+script = ExtResource("1_25dqc")
+fleet_roster_list = NodePath("VBoxContainer/Workspace/LeftSlot/AllFleets/ScrollContainer/MarginContainer/VBoxContainer")
+detection_roster_list = NodePath("VBoxContainer/Workspace/LeftSlot/AllFleets/ScrollContainer/MarginContainer/VBoxContainer/Basic Info Panel/VBoxContainer")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TopBar" type="NinePatchRect" parent="VBoxContainer"]
+custom_minimum_size = Vector2(0, 130)
+layout_mode = 2
+size_flags_vertical = 0
+texture = SubResource("GradientTexture1D_oj8gl")
+region_rect = Rect2(0, 0, 256, 1)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/TopBar"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/TopBar/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 0
+theme_override_constants/margin_bottom = 5
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/TopBar/VBoxContainer/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Panel" type="Panel" parent="VBoxContainer/TopBar/VBoxContainer/MarginContainer/HBoxContainer"]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.0
+
+[node name="PanelContainer" type="PanelContainer" parent="VBoxContainer/TopBar/VBoxContainer/MarginContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/TopBar/VBoxContainer/MarginContainer/HBoxContainer/PanelContainer"]
+layout_mode = 2
+
+[node name="Button6" type="Button" parent="VBoxContainer/TopBar/VBoxContainer/MarginContainer/HBoxContainer/PanelContainer/HBoxContainer"]
+layout_mode = 2
+theme = ExtResource("1_pd4ft")
+toggle_mode = true
+text = "Technology"
+
+[node name="Button5" type="Button" parent="VBoxContainer/TopBar/VBoxContainer/MarginContainer/HBoxContainer/PanelContainer/HBoxContainer"]
+layout_mode = 2
+theme = ExtResource("1_pd4ft")
+text = "Intel/Recon"
+
+[node name="Button2" type="Button" parent="VBoxContainer/TopBar/VBoxContainer/MarginContainer/HBoxContainer/PanelContainer/HBoxContainer"]
+layout_mode = 2
+text = "Supply"
+
+[node name="Button4" type="Button" parent="VBoxContainer/TopBar/VBoxContainer/MarginContainer/HBoxContainer/PanelContainer/HBoxContainer"]
+layout_mode = 2
+text = "Enemies"
+
+[node name="Button" type="Button" parent="VBoxContainer/TopBar/VBoxContainer/MarginContainer/HBoxContainer/PanelContainer/HBoxContainer"]
+layout_mode = 2
+toggle_mode = true
+text = "Fleets"
+
+[node name="Button3" type="Button" parent="VBoxContainer/TopBar/VBoxContainer/MarginContainer/HBoxContainer/PanelContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_stretch_ratio = 0.4
+text = "Navy Command"
+
+[node name="HSeparator" type="HSeparator" parent="VBoxContainer/TopBar/VBoxContainer/MarginContainer/HBoxContainer"]
+layout_direction = 2
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="SpeedButton" type="Button" parent="VBoxContainer/TopBar/VBoxContainer/MarginContainer/HBoxContainer"]
+custom_minimum_size = Vector2(30, 0)
+layout_mode = 2
+size_flags_vertical = 4
+text = ">>"
+
+[node name="Time" type="RichTextLabel" parent="VBoxContainer/TopBar/VBoxContainer/MarginContainer/HBoxContainer"]
+custom_minimum_size = Vector2(50, 30)
+layout_mode = 2
+size_flags_vertical = 4
+text = "16:00"
+
+[node name="Date" type="RichTextLabel" parent="VBoxContainer/TopBar/VBoxContainer/MarginContainer/HBoxContainer"]
+custom_minimum_size = Vector2(50, 20)
+layout_mode = 2
+size_flags_vertical = 4
+text = "7 Mar 1940"
+fit_content = true
+autowrap_mode = 0
+
+[node name="Button4" type="Button" parent="VBoxContainer/TopBar/VBoxContainer/MarginContainer/HBoxContainer"]
+custom_minimum_size = Vector2(50, 20)
+layout_mode = 2
+size_flags_horizontal = 8
+icon = ExtResource("5_25dqc")
+flat = true
+icon_alignment = 1
+expand_icon = true
+
+[node name="Panel4" type="Panel" parent="VBoxContainer/TopBar/VBoxContainer/MarginContainer/HBoxContainer"]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.0
+
+[node name="OilBar" type="NinePatchRect" parent="VBoxContainer/TopBar/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+script = ExtResource("13_u0xsr")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/TopBar/VBoxContainer/OilBar"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+grow_horizontal = 2
+
+[node name="ReferenceRect" type="ReferenceRect" parent="VBoxContainer/TopBar/VBoxContainer/OilBar/HBoxContainer"]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+
+[node name="FuelBar" type="ProgressBar" parent="VBoxContainer/TopBar/VBoxContainer/OilBar/HBoxContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 90.0
+theme_override_styles/fill = SubResource("StyleBoxFlat_ihd88")
+
+[node name="RateLabel" type="Label" parent="VBoxContainer/TopBar/VBoxContainer/OilBar/HBoxContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+
+[node name="EtaLabel" type="Label" parent="VBoxContainer/TopBar/VBoxContainer/OilBar/HBoxContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+
+[node name="NavyCommand" type="Panel" parent="VBoxContainer" node_paths=PackedStringArray("points_label", "close_button")]
+visible = false
+self_modulate = Color(0.6, 0.6, 0.913725, 0.835294)
+layout_mode = 2
+size_flags_vertical = 3
+theme = SubResource("Theme_u0xsr")
+script = ExtResource("9_24yw6")
+points_label = NodePath("MarginContainer/Root/Header/RichTextLabel2")
+close_button = NodePath("MarginContainer/Root/Header/CloseButton")
+
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/NavyCommand"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 25
+theme_override_constants/margin_top = 25
+theme_override_constants/margin_right = 25
+theme_override_constants/margin_bottom = 25
+
+[node name="Root" type="VBoxContainer" parent="VBoxContainer/NavyCommand/MarginContainer"]
+layout_mode = 2
+
+[node name="Header" type="HBoxContainer" parent="VBoxContainer/NavyCommand/MarginContainer/Root"]
+layout_mode = 2
+
+[node name="RichTextLabel" type="Label" parent="VBoxContainer/NavyCommand/MarginContainer/Root/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = SubResource("Theme_u0xsr")
+text = "Navy Command"
+
+[node name="RichTextLabel2" type="Label" parent="VBoxContainer/NavyCommand/MarginContainer/Root/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Points: 0"
+
+[node name="CloseButton" type="Button" parent="VBoxContainer/NavyCommand/MarginContainer/Root/Header"]
+layout_mode = 2
+text = "X"
+
+[node name="HSplitContainer" type="HSplitContainer" parent="VBoxContainer/NavyCommand/MarginContainer/Root"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="LeftPane" type="VBoxContainer" parent="VBoxContainer/NavyCommand/MarginContainer/Root/HSplitContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="RichTextLabel" type="RichTextLabel" parent="VBoxContainer/NavyCommand/MarginContainer/Root/HSplitContainer/LeftPane"]
+layout_mode = 2
+text = "Current Objectives"
+fit_content = true
+
+[node name="ScrollContainer" type="ScrollContainer" parent="VBoxContainer/NavyCommand/MarginContainer/Root/HSplitContainer/LeftPane"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ObjectivesList" type="VBoxContainer" parent="VBoxContainer/NavyCommand/MarginContainer/Root/HSplitContainer/LeftPane/ScrollContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="VBoxContainer/NavyCommand/MarginContainer/Root/HSplitContainer/LeftPane"]
+layout_mode = 2
+text = "History"
+fit_content = true
+
+[node name="ScrollContainer2" type="ScrollContainer" parent="VBoxContainer/NavyCommand/MarginContainer/Root/HSplitContainer/LeftPane"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="HistoryList" type="VBoxContainer" parent="VBoxContainer/NavyCommand/MarginContainer/Root/HSplitContainer/LeftPane/ScrollContainer2"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="RightPane" type="VBoxContainer" parent="VBoxContainer/NavyCommand/MarginContainer/Root/HSplitContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="RichTextLabel" type="RichTextLabel" parent="VBoxContainer/NavyCommand/MarginContainer/Root/HSplitContainer/RightPane"]
+layout_mode = 2
+fit_content = true
+
+[node name="ReinforcementsList" type="VBoxContainer" parent="VBoxContainer/NavyCommand/MarginContainer/Root/HSplitContainer/RightPane"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="VBoxContainer/NavyCommand/MarginContainer/Root/HSplitContainer/RightPane"]
+layout_mode = 2
+fit_content = true
+
+[node name="BenefitsList" type="VBoxContainer" parent="VBoxContainer/NavyCommand/MarginContainer/Root/HSplitContainer/RightPane"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="TechTree" type="Control" parent="VBoxContainer"]
+visible = false
+z_index = 100
+layout_mode = 2
+size_flags_vertical = 3
+script = ExtResource("10_ihd88")
+
+[node name="Workspace" type="HBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="LeftSlot" type="PanelContainer" parent="VBoxContainer/Workspace"]
+layout_mode = 2
+size_flags_horizontal = 0
+
+[node name="AllFleets" type="NinePatchRect" parent="VBoxContainer/Workspace/LeftSlot"]
+visible = false
+custom_minimum_size = Vector2(300, 200)
+layout_direction = 2
+layout_mode = 2
+mouse_filter = 0
+texture = SubResource("GradientTexture1D_25dqc")
+metadata/_edit_use_anchors_ = true
+
+[node name="ScrollContainer" type="ScrollContainer" parent="VBoxContainer/Workspace/LeftSlot/AllFleets"]
+custom_minimum_size = Vector2(300, 0)
+layout_direction = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+horizontal_scroll_mode = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/Workspace/LeftSlot/AllFleets/ScrollContainer"]
+custom_minimum_size = Vector2(0, 300)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/Workspace/LeftSlot/AllFleets/ScrollContainer/MarginContainer"]
+custom_minimum_size = Vector2(0, 300)
+layout_direction = 2
+layout_mode = 2
+
+[node name="Basic Info Panel" type="PanelContainer" parent="VBoxContainer/Workspace/LeftSlot/AllFleets/ScrollContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 2
+size_flags_stretch_ratio = 0.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/Workspace/LeftSlot/AllFleets/ScrollContainer/MarginContainer/VBoxContainer/Basic Info Panel"]
+layout_direction = 3
+layout_mode = 2
+size_flags_vertical = 0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/Workspace/LeftSlot/AllFleets/ScrollContainer/MarginContainer/VBoxContainer/Basic Info Panel/VBoxContainer"]
+layout_direction = 2
+layout_mode = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="VBoxContainer/Workspace/LeftSlot/AllFleets/ScrollContainer/MarginContainer/VBoxContainer/Basic Info Panel/VBoxContainer/HBoxContainer"]
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Fleets"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TextureButton" type="TextureButton" parent="VBoxContainer/Workspace/LeftSlot/AllFleets/ScrollContainer/MarginContainer/VBoxContainer/Basic Info Panel/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.4
+texture_normal = ExtResource("5_uduc7")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Control" type="Control" parent="VBoxContainer/Workspace/LeftSlot/AllFleets/ScrollContainer/MarginContainer/VBoxContainer/Basic Info Panel/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+
+[node name="AllDetection" type="NinePatchRect" parent="VBoxContainer/Workspace/LeftSlot"]
+visible = false
+custom_minimum_size = Vector2(300, 200)
+layout_direction = 2
+layout_mode = 2
+mouse_filter = 0
+texture = SubResource("GradientTexture1D_25dqc")
+metadata/_edit_use_anchors_ = true
+
+[node name="ScrollContainer" type="ScrollContainer" parent="VBoxContainer/Workspace/LeftSlot/AllDetection"]
+custom_minimum_size = Vector2(300, 0)
+layout_direction = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+horizontal_scroll_mode = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/Workspace/LeftSlot/AllDetection/ScrollContainer"]
+custom_minimum_size = Vector2(0, 300)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/Workspace/LeftSlot/AllDetection/ScrollContainer/MarginContainer"]
+custom_minimum_size = Vector2(0, 300)
+layout_direction = 2
+layout_mode = 2
+
+[node name="Basic Info Panel" type="PanelContainer" parent="VBoxContainer/Workspace/LeftSlot/AllDetection/ScrollContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 2
+size_flags_stretch_ratio = 0.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/Workspace/LeftSlot/AllDetection/ScrollContainer/MarginContainer/VBoxContainer/Basic Info Panel"]
+layout_direction = 3
+layout_mode = 2
+size_flags_vertical = 0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/Workspace/LeftSlot/AllDetection/ScrollContainer/MarginContainer/VBoxContainer/Basic Info Panel/VBoxContainer"]
+layout_direction = 2
+layout_mode = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="VBoxContainer/Workspace/LeftSlot/AllDetection/ScrollContainer/MarginContainer/VBoxContainer/Basic Info Panel/VBoxContainer/HBoxContainer"]
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Enemies Detected"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TextureButton" type="TextureButton" parent="VBoxContainer/Workspace/LeftSlot/AllDetection/ScrollContainer/MarginContainer/VBoxContainer/Basic Info Panel/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.4
+texture_normal = ExtResource("5_uduc7")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Control" type="Control" parent="VBoxContainer/Workspace/LeftSlot/AllDetection/ScrollContainer/MarginContainer/VBoxContainer/Basic Info Panel/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+
+[node name="AllSupply" type="NinePatchRect" parent="VBoxContainer/Workspace/LeftSlot"]
+visible = false
+custom_minimum_size = Vector2(300, 200)
+layout_direction = 2
+layout_mode = 2
+mouse_filter = 0
+texture = SubResource("GradientTexture1D_25dqc")
+metadata/_edit_use_anchors_ = true
+
+[node name="ScrollContainer" type="ScrollContainer" parent="VBoxContainer/Workspace/LeftSlot/AllSupply"]
+custom_minimum_size = Vector2(300, 0)
+layout_direction = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+horizontal_scroll_mode = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/Workspace/LeftSlot/AllSupply/ScrollContainer"]
+custom_minimum_size = Vector2(0, 300)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/Workspace/LeftSlot/AllSupply/ScrollContainer/MarginContainer"]
+custom_minimum_size = Vector2(0, 300)
+layout_direction = 2
+layout_mode = 2
+
+[node name="Basic Info Panel" type="PanelContainer" parent="VBoxContainer/Workspace/LeftSlot/AllSupply/ScrollContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 2
+size_flags_stretch_ratio = 0.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/Workspace/LeftSlot/AllSupply/ScrollContainer/MarginContainer/VBoxContainer/Basic Info Panel"]
+layout_direction = 3
+layout_mode = 2
+size_flags_vertical = 0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/Workspace/LeftSlot/AllSupply/ScrollContainer/MarginContainer/VBoxContainer/Basic Info Panel/VBoxContainer"]
+layout_direction = 2
+layout_mode = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="VBoxContainer/Workspace/LeftSlot/AllSupply/ScrollContainer/MarginContainer/VBoxContainer/Basic Info Panel/VBoxContainer/HBoxContainer"]
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Supply "
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TextureButton" type="TextureButton" parent="VBoxContainer/Workspace/LeftSlot/AllSupply/ScrollContainer/MarginContainer/VBoxContainer/Basic Info Panel/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.4
+texture_normal = ExtResource("5_uduc7")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Control" type="Control" parent="VBoxContainer/Workspace/LeftSlot/AllSupply/ScrollContainer/MarginContainer/VBoxContainer/Basic Info Panel/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+
+[node name="fleetlinescontainer" type="VBoxContainer" parent="VBoxContainer/Workspace/LeftSlot/AllSupply/ScrollContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="VBoxContainer/Workspace/LeftSlot/AllSupply/ScrollContainer/MarginContainer/VBoxContainer/fleetlinescontainer"]
+custom_minimum_size = Vector2(0, 25)
+layout_mode = 2
+text = "Convoys"
+
+[node name="Supply Fleet Panel" parent="VBoxContainer/Workspace/LeftSlot/AllSupply/ScrollContainer/MarginContainer/VBoxContainer/fleetlinescontainer" instance=ExtResource("7_vq46t")]
+layout_mode = 2
+
+[node name="portlinescontainer" type="VBoxContainer" parent="VBoxContainer/Workspace/LeftSlot/AllSupply/ScrollContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="VBoxContainer/Workspace/LeftSlot/AllSupply/ScrollContainer/MarginContainer/VBoxContainer/portlinescontainer"]
+custom_minimum_size = Vector2(0, 25)
+layout_mode = 2
+text = "Ports"
+
+[node name="SupplyPortLine" parent="VBoxContainer/Workspace/LeftSlot/AllSupply/ScrollContainer/MarginContainer/VBoxContainer/portlinescontainer" instance=ExtResource("8_bsaua")]
+layout_mode = 2
+
+[node name="Spacer" type="Control" parent="VBoxContainer/Workspace"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="RightSlot" type="PanelContainer" parent="VBoxContainer/Workspace"]
+layout_mode = 2
+size_flags_horizontal = 10
+
+[node name="SelectedFleet" type="NinePatchRect" parent="VBoxContainer/Workspace/RightSlot"]
+visible = false
+custom_minimum_size = Vector2(200, 300)
+layout_direction = 3
+layout_mode = 2
+mouse_filter = 0
+texture = SubResource("GradientTexture1D_25dqc")
+metadata/_edit_use_anchors_ = true
+
+[node name="ScrollContainer" type="ScrollContainer" parent="VBoxContainer/Workspace/RightSlot/SelectedFleet"]
+layout_direction = 2
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0
+anchor_top = 0.002
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -199.0
+offset_top = 0.0279999
+offset_right = -3.0
+offset_bottom = -2.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+mouse_force_pass_scroll_events = false
+horizontal_scroll_mode = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/Workspace/RightSlot/SelectedFleet/ScrollContainer"]
+custom_minimum_size = Vector2(0, 300)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/Workspace/RightSlot/SelectedFleet/ScrollContainer/MarginContainer"]
+custom_minimum_size = Vector2(0, 300)
+layout_direction = 2
+layout_mode = 2
+
+[node name="Basic_Info_Panel" type="PanelContainer" parent="VBoxContainer/Workspace/RightSlot/SelectedFleet/ScrollContainer/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 150)
+layout_mode = 2
+size_flags_vertical = 2
+size_flags_stretch_ratio = 0.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/Workspace/RightSlot/SelectedFleet/ScrollContainer/MarginContainer/VBoxContainer/Basic_Info_Panel"]
+layout_direction = 3
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/Workspace/RightSlot/SelectedFleet/ScrollContainer/MarginContainer/VBoxContainer/Basic_Info_Panel/VBoxContainer"]
+layout_direction = 2
+layout_mode = 2
+
+[node name="FleetName" type="RichTextLabel" parent="VBoxContainer/Workspace/RightSlot/SelectedFleet/ScrollContainer/MarginContainer/VBoxContainer/Basic_Info_Panel/VBoxContainer/HBoxContainer"]
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Fleet name"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="FleetIcon" type="TextureButton" parent="VBoxContainer/Workspace/RightSlot/SelectedFleet/ScrollContainer/MarginContainer/VBoxContainer/Basic_Info_Panel/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.4
+texture_normal = ExtResource("5_uduc7")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Control" type="Control" parent="VBoxContainer/Workspace/RightSlot/SelectedFleet/ScrollContainer/MarginContainer/VBoxContainer/Basic_Info_Panel/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/Workspace/RightSlot/SelectedFleet/ScrollContainer/MarginContainer/VBoxContainer/Basic_Info_Panel/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_right = 10
+
+[node name="ScrollContainer" type="ScrollContainer" parent="VBoxContainer/Workspace/RightSlot/SelectedFleet/ScrollContainer/MarginContainer/VBoxContainer/Basic_Info_Panel/VBoxContainer/MarginContainer"]
+layout_direction = 2
+layout_mode = 2
+
+[node name="Roster" type="GridContainer" parent="VBoxContainer/Workspace/RightSlot/SelectedFleet/ScrollContainer/MarginContainer/VBoxContainer/Basic_Info_Panel/VBoxContainer/MarginContainer/ScrollContainer"]
+layout_direction = 2
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+columns = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/Workspace/RightSlot/SelectedFleet/ScrollContainer/MarginContainer/VBoxContainer/Basic_Info_Panel/VBoxContainer/MarginContainer/ScrollContainer/Roster"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ClassLabel" type="RichTextLabel" parent="VBoxContainer/Workspace/RightSlot/SelectedFleet/ScrollContainer/MarginContainer/VBoxContainer/Basic_Info_Panel/VBoxContainer/MarginContainer/ScrollContainer/Roster/HBoxContainer"]
+custom_minimum_size = Vector2(0, 15)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_font_sizes/normal_font_size = 10
+text = "2x CV"
+
+[node name="SelectedCount" type="Label" parent="VBoxContainer/Workspace/RightSlot/SelectedFleet/ScrollContainer/MarginContainer/VBoxContainer/Basic_Info_Panel/VBoxContainer/MarginContainer/ScrollContainer/Roster/HBoxContainer"]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_font_sizes/font_size = 10
+text = "6/6"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/Workspace/RightSlot/SelectedFleet/ScrollContainer/MarginContainer/VBoxContainer/Basic_Info_Panel/VBoxContainer/MarginContainer/ScrollContainer/Roster/HBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="UpButton" type="Button" parent="VBoxContainer/Workspace/RightSlot/SelectedFleet/ScrollContainer/MarginContainer/VBoxContainer/Basic_Info_Panel/VBoxContainer/MarginContainer/ScrollContainer/Roster/HBoxContainer/VBoxContainer"]
+visible = false
+layout_mode = 2
+theme_override_constants/outline_size = 0
+theme_override_constants/h_separation = 0
+theme_override_constants/icon_max_width = 0
+theme_override_constants/align_to_largest_stylebox = 0
+theme_override_constants/line_spacing = 0
+theme_override_font_sizes/font_size = 10
+text = "^"
+
+[node name="DownButton" type="Button" parent="VBoxContainer/Workspace/RightSlot/SelectedFleet/ScrollContainer/MarginContainer/VBoxContainer/Basic_Info_Panel/VBoxContainer/MarginContainer/ScrollContainer/Roster/HBoxContainer/VBoxContainer"]
+visible = false
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+text = "▽"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="VBoxContainer/Workspace/RightSlot/SelectedFleet/ScrollContainer/MarginContainer/VBoxContainer/Basic_Info_Panel/VBoxContainer/MarginContainer/ScrollContainer/Roster"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ClassLabel" type="RichTextLabel" parent="VBoxContainer/Workspace/RightSlot/SelectedFleet/ScrollContainer/MarginContainer/VBoxContainer/Basic_Info_Panel/VBoxContainer/MarginContainer/ScrollContainer/Roster/HBoxContainer2"]
+custom_minimum_size = Vector2(0, 15)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_font_sizes/normal_font_size = 10
+text = "2x CV"
+
+[node name="SelectedCount" type="Label" parent="VBoxContainer/Workspace/RightSlot/SelectedFleet/ScrollContainer/MarginContainer/VBoxContainer/Basic_Info_Panel/VBoxContainer/MarginContainer/ScrollContainer/Roster/HBoxContainer2"]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_font_sizes/font_size = 10
+text = "6/6"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/Workspace/RightSlot/SelectedFleet/ScrollContainer/MarginContainer/VBoxContainer/Basic_Info_Panel/VBoxContainer/MarginContainer/ScrollContainer/Roster/HBoxContainer2"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="UpButton" type="Button" parent="VBoxContainer/Workspace/RightSlot/SelectedFleet/ScrollContainer/MarginContainer/VBoxContainer/Basic_Info_Panel/VBoxContainer/MarginContainer/ScrollContainer/Roster/HBoxContainer2/VBoxContainer"]
+visible = false
+layout_mode = 2
+theme_override_constants/outline_size = 0
+theme_override_constants/h_separation = 0
+theme_override_constants/icon_max_width = 0
+theme_override_constants/align_to_largest_stylebox = 0
+theme_override_constants/line_spacing = 0
+theme_override_font_sizes/font_size = 10
+text = "^"
+
+[node name="DownButton" type="Button" parent="VBoxContainer/Workspace/RightSlot/SelectedFleet/ScrollContainer/MarginContainer/VBoxContainer/Basic_Info_Panel/VBoxContainer/MarginContainer/ScrollContainer/Roster/HBoxContainer2/VBoxContainer"]
+visible = false
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+text = "▽"
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="VBoxContainer/Workspace/RightSlot/SelectedFleet/ScrollContainer/MarginContainer/VBoxContainer/Basic_Info_Panel/VBoxContainer/MarginContainer/ScrollContainer/Roster"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ClassLabel" type="RichTextLabel" parent="VBoxContainer/Workspace/RightSlot/SelectedFleet/ScrollContainer/MarginContainer/VBoxContainer/Basic_Info_Panel/VBoxContainer/MarginContainer/ScrollContainer/Roster/HBoxContainer3"]
+custom_minimum_size = Vector2(0, 15)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_font_sizes/normal_font_size = 10
+text = "2x CV"
+
+[node name="SelectedCount" type="Label" parent="VBoxContainer/Workspace/RightSlot/SelectedFleet/ScrollContainer/MarginContainer/VBoxContainer/Basic_Info_Panel/VBoxContainer/MarginContainer/ScrollContainer/Roster/HBoxContainer3"]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_font_sizes/font_size = 10
+text = "6/6"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/Workspace/RightSlot/SelectedFleet/ScrollContainer/MarginContainer/VBoxContainer/Basic_Info_Panel/VBoxContainer/MarginContainer/ScrollContainer/Roster/HBoxContainer3"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="UpButton" type="Button" parent="VBoxContainer/Workspace/RightSlot/SelectedFleet/ScrollContainer/MarginContainer/VBoxContainer/Basic_Info_Panel/VBoxContainer/MarginContainer/ScrollContainer/Roster/HBoxContainer3/VBoxContainer"]
+visible = false
+layout_mode = 2
+theme_override_constants/outline_size = 0
+theme_override_constants/h_separation = 0
+theme_override_constants/icon_max_width = 0
+theme_override_constants/align_to_largest_stylebox = 0
+theme_override_constants/line_spacing = 0
+theme_override_font_sizes/font_size = 10
+text = "^"
+
+[node name="DownButton" type="Button" parent="VBoxContainer/Workspace/RightSlot/SelectedFleet/ScrollContainer/MarginContainer/VBoxContainer/Basic_Info_Panel/VBoxContainer/MarginContainer/ScrollContainer/Roster/HBoxContainer3/VBoxContainer"]
+visible = false
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+text = "▽"
+
+[node name="HBoxContainer4" type="HBoxContainer" parent="VBoxContainer/Workspace/RightSlot/SelectedFleet/ScrollContainer/MarginContainer/VBoxContainer/Basic_Info_Panel/VBoxContainer/MarginContainer/ScrollContainer/Roster"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ClassLabel" type="RichTextLabel" parent="VBoxContainer/Workspace/RightSlot/SelectedFleet/ScrollContainer/MarginContainer/VBoxContainer/Basic_Info_Panel/VBoxContainer/MarginContainer/ScrollContainer/Roster/HBoxContainer4"]
+custom_minimum_size = Vector2(0, 15)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_font_sizes/normal_font_size = 10
+text = "2x CV"
+
+[node name="SelectedCount" type="Label" parent="VBoxContainer/Workspace/RightSlot/SelectedFleet/ScrollContainer/MarginContainer/VBoxContainer/Basic_Info_Panel/VBoxContainer/MarginContainer/ScrollContainer/Roster/HBoxContainer4"]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_font_sizes/font_size = 10
+text = "6/6"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/Workspace/RightSlot/SelectedFleet/ScrollContainer/MarginContainer/VBoxContainer/Basic_Info_Panel/VBoxContainer/MarginContainer/ScrollContainer/Roster/HBoxContainer4"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="UpButton" type="Button" parent="VBoxContainer/Workspace/RightSlot/SelectedFleet/ScrollContainer/MarginContainer/VBoxContainer/Basic_Info_Panel/VBoxContainer/MarginContainer/ScrollContainer/Roster/HBoxContainer4/VBoxContainer"]
+visible = false
+layout_mode = 2
+theme_override_constants/outline_size = 0
+theme_override_constants/h_separation = 0
+theme_override_constants/icon_max_width = 0
+theme_override_constants/align_to_largest_stylebox = 0
+theme_override_constants/line_spacing = 0
+theme_override_font_sizes/font_size = 10
+text = "^"
+
+[node name="DownButton" type="Button" parent="VBoxContainer/Workspace/RightSlot/SelectedFleet/ScrollContainer/MarginContainer/VBoxContainer/Basic_Info_Panel/VBoxContainer/MarginContainer/ScrollContainer/Roster/HBoxContainer4/VBoxContainer"]
+visible = false
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+text = "▽"
+
+[node name="HBoxContainer5" type="HBoxContainer" parent="VBoxContainer/Workspace/RightSlot/SelectedFleet/ScrollContainer/MarginContainer/VBoxContainer/Basic_Info_Panel/VBoxContainer/MarginContainer/ScrollContainer/Roster"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ClassLabel" type="RichTextLabel" parent="VBoxContainer/Workspace/RightSlot/SelectedFleet/ScrollContainer/MarginContainer/VBoxContainer/Basic_Info_Panel/VBoxContainer/MarginContainer/ScrollContainer/Roster/HBoxContainer5"]
+custom_minimum_size = Vector2(0, 15)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_font_sizes/normal_font_size = 10
+text = "2x CV"
+
+[node name="SelectedCount" type="Label" parent="VBoxContainer/Workspace/RightSlot/SelectedFleet/ScrollContainer/MarginContainer/VBoxContainer/Basic_Info_Panel/VBoxContainer/MarginContainer/ScrollContainer/Roster/HBoxContainer5"]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_font_sizes/font_size = 10
+text = "6/6"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/Workspace/RightSlot/SelectedFleet/ScrollContainer/MarginContainer/VBoxContainer/Basic_Info_Panel/VBoxContainer/MarginContainer/ScrollContainer/Roster/HBoxContainer5"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="UpButton" type="Button" parent="VBoxContainer/Workspace/RightSlot/SelectedFleet/ScrollContainer/MarginContainer/VBoxContainer/Basic_Info_Panel/VBoxContainer/MarginContainer/ScrollContainer/Roster/HBoxContainer5/VBoxContainer"]
+visible = false
+layout_mode = 2
+theme_override_constants/outline_size = 0
+theme_override_constants/h_separation = 0
+theme_override_constants/icon_max_width = 0
+theme_override_constants/align_to_largest_stylebox = 0
+theme_override_constants/line_spacing = 0
+theme_override_font_sizes/font_size = 10
+text = "^"
+
+[node name="DownButton" type="Button" parent="VBoxContainer/Workspace/RightSlot/SelectedFleet/ScrollContainer/MarginContainer/VBoxContainer/Basic_Info_Panel/VBoxContainer/MarginContainer/ScrollContainer/Roster/HBoxContainer5/VBoxContainer"]
+visible = false
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+text = "▽"
+
+[node name="HBoxContainer6" type="HBoxContainer" parent="VBoxContainer/Workspace/RightSlot/SelectedFleet/ScrollContainer/MarginContainer/VBoxContainer/Basic_Info_Panel/VBoxContainer/MarginContainer/ScrollContainer/Roster"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ClassLabel" type="RichTextLabel" parent="VBoxContainer/Workspace/RightSlot/SelectedFleet/ScrollContainer/MarginContainer/VBoxContainer/Basic_Info_Panel/VBoxContainer/MarginContainer/ScrollContainer/Roster/HBoxContainer6"]
+custom_minimum_size = Vector2(0, 15)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_font_sizes/normal_font_size = 10
+text = "2x CV"
+
+[node name="SelectedCount" type="Label" parent="VBoxContainer/Workspace/RightSlot/SelectedFleet/ScrollContainer/MarginContainer/VBoxContainer/Basic_Info_Panel/VBoxContainer/MarginContainer/ScrollContainer/Roster/HBoxContainer6"]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_font_sizes/font_size = 10
+text = "6/6"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/Workspace/RightSlot/SelectedFleet/ScrollContainer/MarginContainer/VBoxContainer/Basic_Info_Panel/VBoxContainer/MarginContainer/ScrollContainer/Roster/HBoxContainer6"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="UpButton" type="Button" parent="VBoxContainer/Workspace/RightSlot/SelectedFleet/ScrollContainer/MarginContainer/VBoxContainer/Basic_Info_Panel/VBoxContainer/MarginContainer/ScrollContainer/Roster/HBoxContainer6/VBoxContainer"]
+visible = false
+layout_mode = 2
+theme_override_constants/outline_size = 0
+theme_override_constants/h_separation = 0
+theme_override_constants/icon_max_width = 0
+theme_override_constants/align_to_largest_stylebox = 0
+theme_override_constants/line_spacing = 0
+theme_override_font_sizes/font_size = 10
+text = "^"
+
+[node name="DownButton" type="Button" parent="VBoxContainer/Workspace/RightSlot/SelectedFleet/ScrollContainer/MarginContainer/VBoxContainer/Basic_Info_Panel/VBoxContainer/MarginContainer/ScrollContainer/Roster/HBoxContainer6/VBoxContainer"]
+visible = false
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+text = "▽"
+
+[node name="HBoxContainer7" type="HBoxContainer" parent="VBoxContainer/Workspace/RightSlot/SelectedFleet/ScrollContainer/MarginContainer/VBoxContainer/Basic_Info_Panel/VBoxContainer/MarginContainer/ScrollContainer/Roster"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ClassLabel" type="RichTextLabel" parent="VBoxContainer/Workspace/RightSlot/SelectedFleet/ScrollContainer/MarginContainer/VBoxContainer/Basic_Info_Panel/VBoxContainer/MarginContainer/ScrollContainer/Roster/HBoxContainer7"]
+custom_minimum_size = Vector2(0, 15)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_font_sizes/normal_font_size = 10
+text = "2x CV"
+
+[node name="SelectedCount" type="Label" parent="VBoxContainer/Workspace/RightSlot/SelectedFleet/ScrollContainer/MarginContainer/VBoxContainer/Basic_Info_Panel/VBoxContainer/MarginContainer/ScrollContainer/Roster/HBoxContainer7"]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_font_sizes/font_size = 10
+text = "6/6"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/Workspace/RightSlot/SelectedFleet/ScrollContainer/MarginContainer/VBoxContainer/Basic_Info_Panel/VBoxContainer/MarginContainer/ScrollContainer/Roster/HBoxContainer7"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="UpButton" type="Button" parent="VBoxContainer/Workspace/RightSlot/SelectedFleet/ScrollContainer/MarginContainer/VBoxContainer/Basic_Info_Panel/VBoxContainer/MarginContainer/ScrollContainer/Roster/HBoxContainer7/VBoxContainer"]
+visible = false
+layout_mode = 2
+theme_override_constants/outline_size = 0
+theme_override_constants/h_separation = 0
+theme_override_constants/icon_max_width = 0
+theme_override_constants/align_to_largest_stylebox = 0
+theme_override_constants/line_spacing = 0
+theme_override_font_sizes/font_size = 10
+text = "^"
+
+[node name="DownButton" type="Button" parent="VBoxContainer/Workspace/RightSlot/SelectedFleet/ScrollContainer/MarginContainer/VBoxContainer/Basic_Info_Panel/VBoxContainer/MarginContainer/ScrollContainer/Roster/HBoxContainer7/VBoxContainer"]
+visible = false
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+text = "▽"
+
+[node name="HBoxContainer8" type="HBoxContainer" parent="VBoxContainer/Workspace/RightSlot/SelectedFleet/ScrollContainer/MarginContainer/VBoxContainer/Basic_Info_Panel/VBoxContainer/MarginContainer/ScrollContainer/Roster"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ClassLabel" type="RichTextLabel" parent="VBoxContainer/Workspace/RightSlot/SelectedFleet/ScrollContainer/MarginContainer/VBoxContainer/Basic_Info_Panel/VBoxContainer/MarginContainer/ScrollContainer/Roster/HBoxContainer8"]
+custom_minimum_size = Vector2(0, 15)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_font_sizes/normal_font_size = 10
+text = "2x CV"
+
+[node name="SelectedCount" type="Label" parent="VBoxContainer/Workspace/RightSlot/SelectedFleet/ScrollContainer/MarginContainer/VBoxContainer/Basic_Info_Panel/VBoxContainer/MarginContainer/ScrollContainer/Roster/HBoxContainer8"]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_font_sizes/font_size = 10
+text = "6/6"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/Workspace/RightSlot/SelectedFleet/ScrollContainer/MarginContainer/VBoxContainer/Basic_Info_Panel/VBoxContainer/MarginContainer/ScrollContainer/Roster/HBoxContainer8"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="UpButton" type="Button" parent="VBoxContainer/Workspace/RightSlot/SelectedFleet/ScrollContainer/MarginContainer/VBoxContainer/Basic_Info_Panel/VBoxContainer/MarginContainer/ScrollContainer/Roster/HBoxContainer8/VBoxContainer"]
+visible = false
+layout_mode = 2
+theme_override_constants/outline_size = 0
+theme_override_constants/h_separation = 0
+theme_override_constants/icon_max_width = 0
+theme_override_constants/align_to_largest_stylebox = 0
+theme_override_constants/line_spacing = 0
+theme_override_font_sizes/font_size = 10
+text = "^"
+
+[node name="DownButton" type="Button" parent="VBoxContainer/Workspace/RightSlot/SelectedFleet/ScrollContainer/MarginContainer/VBoxContainer/Basic_Info_Panel/VBoxContainer/MarginContainer/ScrollContainer/Roster/HBoxContainer8/VBoxContainer"]
+visible = false
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+text = "▽"
+
+[node name="HBoxContainer9" type="HBoxContainer" parent="VBoxContainer/Workspace/RightSlot/SelectedFleet/ScrollContainer/MarginContainer/VBoxContainer/Basic_Info_Panel/VBoxContainer/MarginContainer/ScrollContainer/Roster"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ClassLabel" type="RichTextLabel" parent="VBoxContainer/Workspace/RightSlot/SelectedFleet/ScrollContainer/MarginContainer/VBoxContainer/Basic_Info_Panel/VBoxContainer/MarginContainer/ScrollContainer/Roster/HBoxContainer9"]
+custom_minimum_size = Vector2(0, 15)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_font_sizes/normal_font_size = 10
+text = "2x CV"
+
+[node name="SelectedCount" type="Label" parent="VBoxContainer/Workspace/RightSlot/SelectedFleet/ScrollContainer/MarginContainer/VBoxContainer/Basic_Info_Panel/VBoxContainer/MarginContainer/ScrollContainer/Roster/HBoxContainer9"]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_font_sizes/font_size = 10
+text = "6/6"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/Workspace/RightSlot/SelectedFleet/ScrollContainer/MarginContainer/VBoxContainer/Basic_Info_Panel/VBoxContainer/MarginContainer/ScrollContainer/Roster/HBoxContainer9"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="UpButton" type="Button" parent="VBoxContainer/Workspace/RightSlot/SelectedFleet/ScrollContainer/MarginContainer/VBoxContainer/Basic_Info_Panel/VBoxContainer/MarginContainer/ScrollContainer/Roster/HBoxContainer9/VBoxContainer"]
+visible = false
+layout_mode = 2
+theme_override_constants/outline_size = 0
+theme_override_constants/h_separation = 0
+theme_override_constants/icon_max_width = 0
+theme_override_constants/align_to_largest_stylebox = 0
+theme_override_constants/line_spacing = 0
+theme_override_font_sizes/font_size = 10
+text = "^"
+
+[node name="DownButton" type="Button" parent="VBoxContainer/Workspace/RightSlot/SelectedFleet/ScrollContainer/MarginContainer/VBoxContainer/Basic_Info_Panel/VBoxContainer/MarginContainer/ScrollContainer/Roster/HBoxContainer9/VBoxContainer"]
+visible = false
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+text = "▽"
+
+[node name="HBoxContainer10" type="HBoxContainer" parent="VBoxContainer/Workspace/RightSlot/SelectedFleet/ScrollContainer/MarginContainer/VBoxContainer/Basic_Info_Panel/VBoxContainer/MarginContainer/ScrollContainer/Roster"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ClassLabel" type="RichTextLabel" parent="VBoxContainer/Workspace/RightSlot/SelectedFleet/ScrollContainer/MarginContainer/VBoxContainer/Basic_Info_Panel/VBoxContainer/MarginContainer/ScrollContainer/Roster/HBoxContainer10"]
+custom_minimum_size = Vector2(0, 15)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_font_sizes/normal_font_size = 10
+text = "2x CV"
+
+[node name="SelectedCount" type="Label" parent="VBoxContainer/Workspace/RightSlot/SelectedFleet/ScrollContainer/MarginContainer/VBoxContainer/Basic_Info_Panel/VBoxContainer/MarginContainer/ScrollContainer/Roster/HBoxContainer10"]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_font_sizes/font_size = 10
+text = "6/6"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/Workspace/RightSlot/SelectedFleet/ScrollContainer/MarginContainer/VBoxContainer/Basic_Info_Panel/VBoxContainer/MarginContainer/ScrollContainer/Roster/HBoxContainer10"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="UpButton" type="Button" parent="VBoxContainer/Workspace/RightSlot/SelectedFleet/ScrollContainer/MarginContainer/VBoxContainer/Basic_Info_Panel/VBoxContainer/MarginContainer/ScrollContainer/Roster/HBoxContainer10/VBoxContainer"]
+visible = false
+layout_mode = 2
+theme_override_constants/outline_size = 0
+theme_override_constants/h_separation = 0
+theme_override_constants/icon_max_width = 0
+theme_override_constants/align_to_largest_stylebox = 0
+theme_override_constants/line_spacing = 0
+theme_override_font_sizes/font_size = 10
+text = "^"
+
+[node name="DownButton" type="Button" parent="VBoxContainer/Workspace/RightSlot/SelectedFleet/ScrollContainer/MarginContainer/VBoxContainer/Basic_Info_Panel/VBoxContainer/MarginContainer/ScrollContainer/Roster/HBoxContainer10/VBoxContainer"]
+visible = false
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+text = "▽"
+
+[node name="HBoxContainer11" type="HBoxContainer" parent="VBoxContainer/Workspace/RightSlot/SelectedFleet/ScrollContainer/MarginContainer/VBoxContainer/Basic_Info_Panel/VBoxContainer/MarginContainer/ScrollContainer/Roster"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ClassLabel" type="RichTextLabel" parent="VBoxContainer/Workspace/RightSlot/SelectedFleet/ScrollContainer/MarginContainer/VBoxContainer/Basic_Info_Panel/VBoxContainer/MarginContainer/ScrollContainer/Roster/HBoxContainer11"]
+custom_minimum_size = Vector2(0, 15)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_font_sizes/normal_font_size = 10
+text = "2x CV"
+
+[node name="SelectedCount" type="Label" parent="VBoxContainer/Workspace/RightSlot/SelectedFleet/ScrollContainer/MarginContainer/VBoxContainer/Basic_Info_Panel/VBoxContainer/MarginContainer/ScrollContainer/Roster/HBoxContainer11"]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_font_sizes/font_size = 10
+text = "6/6"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/Workspace/RightSlot/SelectedFleet/ScrollContainer/MarginContainer/VBoxContainer/Basic_Info_Panel/VBoxContainer/MarginContainer/ScrollContainer/Roster/HBoxContainer11"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="UpButton" type="Button" parent="VBoxContainer/Workspace/RightSlot/SelectedFleet/ScrollContainer/MarginContainer/VBoxContainer/Basic_Info_Panel/VBoxContainer/MarginContainer/ScrollContainer/Roster/HBoxContainer11/VBoxContainer"]
+visible = false
+layout_mode = 2
+theme_override_constants/outline_size = 0
+theme_override_constants/h_separation = 0
+theme_override_constants/icon_max_width = 0
+theme_override_constants/align_to_largest_stylebox = 0
+theme_override_constants/line_spacing = 0
+theme_override_font_sizes/font_size = 10
+text = "^"
+
+[node name="DownButton" type="Button" parent="VBoxContainer/Workspace/RightSlot/SelectedFleet/ScrollContainer/MarginContainer/VBoxContainer/Basic_Info_Panel/VBoxContainer/MarginContainer/ScrollContainer/Roster/HBoxContainer11/VBoxContainer"]
+visible = false
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+text = "▽"
+
+[node name="HBoxContainer12" type="HBoxContainer" parent="VBoxContainer/Workspace/RightSlot/SelectedFleet/ScrollContainer/MarginContainer/VBoxContainer/Basic_Info_Panel/VBoxContainer/MarginContainer/ScrollContainer/Roster"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ClassLabel" type="RichTextLabel" parent="VBoxContainer/Workspace/RightSlot/SelectedFleet/ScrollContainer/MarginContainer/VBoxContainer/Basic_Info_Panel/VBoxContainer/MarginContainer/ScrollContainer/Roster/HBoxContainer12"]
+custom_minimum_size = Vector2(0, 15)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_font_sizes/normal_font_size = 10
+text = "2x CV"
+
+[node name="SelectedCount" type="Label" parent="VBoxContainer/Workspace/RightSlot/SelectedFleet/ScrollContainer/MarginContainer/VBoxContainer/Basic_Info_Panel/VBoxContainer/MarginContainer/ScrollContainer/Roster/HBoxContainer12"]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_font_sizes/font_size = 10
+text = "6/6"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/Workspace/RightSlot/SelectedFleet/ScrollContainer/MarginContainer/VBoxContainer/Basic_Info_Panel/VBoxContainer/MarginContainer/ScrollContainer/Roster/HBoxContainer12"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="UpButton" type="Button" parent="VBoxContainer/Workspace/RightSlot/SelectedFleet/ScrollContainer/MarginContainer/VBoxContainer/Basic_Info_Panel/VBoxContainer/MarginContainer/ScrollContainer/Roster/HBoxContainer12/VBoxContainer"]
+visible = false
+layout_mode = 2
+theme_override_constants/outline_size = 0
+theme_override_constants/h_separation = 0
+theme_override_constants/icon_max_width = 0
+theme_override_constants/align_to_largest_stylebox = 0
+theme_override_constants/line_spacing = 0
+theme_override_font_sizes/font_size = 10
+text = "^"
+
+[node name="DownButton" type="Button" parent="VBoxContainer/Workspace/RightSlot/SelectedFleet/ScrollContainer/MarginContainer/VBoxContainer/Basic_Info_Panel/VBoxContainer/MarginContainer/ScrollContainer/Roster/HBoxContainer12/VBoxContainer"]
+visible = false
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+text = "▽"
+
+[node name="Current_Order_Panel" type="PanelContainer" parent="VBoxContainer/Workspace/RightSlot/SelectedFleet/ScrollContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/Workspace/RightSlot/SelectedFleet/ScrollContainer/MarginContainer/VBoxContainer/Current_Order_Panel"]
+layout_mode = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="VBoxContainer/Workspace/RightSlot/SelectedFleet/ScrollContainer/MarginContainer/VBoxContainer/Current_Order_Panel/VBoxContainer"]
+custom_minimum_size = Vector2(0, 25)
+layout_mode = 2
+size_flags_vertical = 3
+text = "Order"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="VBoxContainer/Workspace/RightSlot/SelectedFleet/ScrollContainer/MarginContainer/VBoxContainer/Current_Order_Panel/VBoxContainer"]
+layout_mode = 2
+
+[node name="Control" type="Control" parent="VBoxContainer/Workspace/RightSlot/SelectedFleet/ScrollContainer/MarginContainer/VBoxContainer/Current_Order_Panel/VBoxContainer/HBoxContainer2"]
+layout_mode = 2
+
+[node name="Order" type="OptionButton" parent="VBoxContainer/Workspace/RightSlot/SelectedFleet/ScrollContainer/MarginContainer/VBoxContainer/Current_Order_Panel/VBoxContainer/HBoxContainer2"]
+layout_mode = 2
+size_flags_horizontal = 3
+button_mask = 5
+selected = 0
+allow_reselect = true
+item_count = 8
+popup/item_0/text = "Hold"
+popup/item_0/id = 0
+popup/item_1/text = "Move To"
+popup/item_1/id = 1
+popup/item_2/text = "Escort"
+popup/item_2/id = 2
+popup/item_3/text = "Patrol"
+popup/item_3/id = 3
+popup/item_4/text = "Raid Region"
+popup/item_4/id = 4
+popup/item_5/text = "Repair"
+popup/item_5/id = 5
+popup/item_6/text = "Attack"
+popup/item_6/id = 6
+popup/item_7/text = "Merge"
+popup/item_7/id = 9
+
+[node name="PendingIndicator" type="TextureRect" parent="VBoxContainer/Workspace/RightSlot/SelectedFleet/ScrollContainer/MarginContainer/VBoxContainer/Current_Order_Panel/VBoxContainer/HBoxContainer2/Order"]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.993
+anchor_bottom = 0.99
+offset_top = 21.083
+offset_right = 0.00799561
+offset_bottom = 54.393
+scale = Vector2(1, 0.15)
+texture = SubResource("GradientTexture2D_vq46t")
+
+[node name="ReferenceRect" type="ReferenceRect" parent="VBoxContainer/Workspace/RightSlot/SelectedFleet/ScrollContainer/MarginContainer/VBoxContainer/Current_Order_Panel/VBoxContainer/HBoxContainer2"]
+custom_minimum_size = Vector2(25, 25)
+layout_mode = 2
+editor_only = false
+
+[node name="Control2" type="Control" parent="VBoxContainer/Workspace/RightSlot/SelectedFleet/ScrollContainer/MarginContainer/VBoxContainer/Current_Order_Panel/VBoxContainer/HBoxContainer2"]
+layout_mode = 2
+
+[node name="Control3" type="Control" parent="VBoxContainer/Workspace/RightSlot/SelectedFleet/ScrollContainer/MarginContainer/VBoxContainer/Current_Order_Panel/VBoxContainer/HBoxContainer2"]
+layout_mode = 2
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="VBoxContainer/Workspace/RightSlot/SelectedFleet/ScrollContainer/MarginContainer/VBoxContainer/Current_Order_Panel/VBoxContainer"]
+layout_mode = 2
+
+[node name="Control2" type="Control" parent="VBoxContainer/Workspace/RightSlot/SelectedFleet/ScrollContainer/MarginContainer/VBoxContainer/Current_Order_Panel/VBoxContainer/HBoxContainer3"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ReferenceRect" type="ReferenceRect" parent="VBoxContainer/Workspace/RightSlot/SelectedFleet/ScrollContainer/MarginContainer/VBoxContainer/Current_Order_Panel/VBoxContainer/HBoxContainer3"]
+custom_minimum_size = Vector2(50, 25)
+layout_mode = 2
+editor_only = false
+
+[node name="Control3" type="Control" parent="VBoxContainer/Workspace/RightSlot/SelectedFleet/ScrollContainer/MarginContainer/VBoxContainer/Current_Order_Panel/VBoxContainer/HBoxContainer3"]
+layout_mode = 2
+
+[node name="ReferenceRect2" type="ReferenceRect" parent="VBoxContainer/Workspace/RightSlot/SelectedFleet/ScrollContainer/MarginContainer/VBoxContainer/Current_Order_Panel/VBoxContainer/HBoxContainer3"]
+custom_minimum_size = Vector2(50, 25)
+layout_mode = 2
+editor_only = false
+
+[node name="Control4" type="Control" parent="VBoxContainer/Workspace/RightSlot/SelectedFleet/ScrollContainer/MarginContainer/VBoxContainer/Current_Order_Panel/VBoxContainer/HBoxContainer3"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Control5" type="Control" parent="VBoxContainer/Workspace/RightSlot/SelectedFleet/ScrollContainer/MarginContainer/VBoxContainer/Current_Order_Panel/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Standing Orders" type="PanelContainer" parent="VBoxContainer/Workspace/RightSlot/SelectedFleet/ScrollContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/Workspace/RightSlot/SelectedFleet/ScrollContainer/MarginContainer/VBoxContainer/Standing Orders"]
+layout_mode = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="VBoxContainer/Workspace/RightSlot/SelectedFleet/ScrollContainer/MarginContainer/VBoxContainer/Standing Orders/VBoxContainer"]
+custom_minimum_size = Vector2(0, 25)
+layout_mode = 2
+text = "Standing Orders"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/Workspace/RightSlot/SelectedFleet/ScrollContainer/MarginContainer/VBoxContainer/Standing Orders/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="ReferenceRect" type="ReferenceRect" parent="VBoxContainer/Workspace/RightSlot/SelectedFleet/ScrollContainer/MarginContainer/VBoxContainer/Standing Orders/VBoxContainer/HBoxContainer"]
+custom_minimum_size = Vector2(25, 25)
+layout_mode = 2
+
+[node name="ReferenceRect2" type="ReferenceRect" parent="VBoxContainer/Workspace/RightSlot/SelectedFleet/ScrollContainer/MarginContainer/VBoxContainer/Standing Orders/VBoxContainer/HBoxContainer"]
+custom_minimum_size = Vector2(25, 25)
+layout_mode = 2
+
+[node name="ReferenceRect4" type="ReferenceRect" parent="VBoxContainer/Workspace/RightSlot/SelectedFleet/ScrollContainer/MarginContainer/VBoxContainer/Standing Orders/VBoxContainer/HBoxContainer"]
+custom_minimum_size = Vector2(25, 25)
+layout_mode = 2
+
+[node name="ReferenceRect3" type="ReferenceRect" parent="VBoxContainer/Workspace/RightSlot/SelectedFleet/ScrollContainer/MarginContainer/VBoxContainer/Standing Orders/VBoxContainer/HBoxContainer"]
+custom_minimum_size = Vector2(25, 25)
+layout_mode = 2
+
+[node name="Control3" type="Control" parent="VBoxContainer/Workspace/RightSlot/SelectedFleet/ScrollContainer/MarginContainer/VBoxContainer/Standing Orders/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Ships" type="PanelContainer" parent="VBoxContainer/Workspace/RightSlot/SelectedFleet/ScrollContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="ShipsContainer" type="VBoxContainer" parent="VBoxContainer/Workspace/RightSlot/SelectedFleet/ScrollContainer/MarginContainer/VBoxContainer/Ships"]
+layout_mode = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="VBoxContainer/Workspace/RightSlot/SelectedFleet/ScrollContainer/MarginContainer/VBoxContainer/Ships/ShipsContainer"]
+custom_minimum_size = Vector2(0, 25)
+layout_mode = 2
+text = "Ships
+"
+
+[node name="Control3" type="Control" parent="VBoxContainer/Workspace/RightSlot/SelectedFleet/ScrollContainer/MarginContainer/VBoxContainer/Ships/ShipsContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="SplitOff" type="Button" parent="VBoxContainer/Workspace/RightSlot/SelectedFleet"]
+visible = false
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 21.0
+offset_top = 310.832
+offset_right = 90.0
+offset_bottom = -139.168
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_font_sizes/font_size = 9
+text = "Split off 
+selected ships"
+
+[node name="SelectedPort" type="NinePatchRect" parent="VBoxContainer/Workspace/RightSlot"]
+visible = false
+custom_minimum_size = Vector2(200.15, 300)
+layout_direction = 3
+layout_mode = 2
+texture = SubResource("GradientTexture1D_25dqc")
+metadata/_edit_use_anchors_ = true
+
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/Workspace/RightSlot/SelectedPort"]
+custom_minimum_size = Vector2(0, 300)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/Workspace/RightSlot/SelectedPort/MarginContainer"]
+custom_minimum_size = Vector2(0, 300)
+layout_direction = 2
+layout_mode = 2
+
+[node name="Panel" type="Panel" parent="VBoxContainer/Workspace/RightSlot/SelectedPort/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+size_flags_vertical = 2
+size_flags_stretch_ratio = 0.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/Workspace/RightSlot/SelectedPort/MarginContainer/VBoxContainer/Panel"]
+layout_direction = 3
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = -16.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/Workspace/RightSlot/SelectedPort/MarginContainer/VBoxContainer/Panel/VBoxContainer"]
+layout_direction = 2
+layout_mode = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="VBoxContainer/Workspace/RightSlot/SelectedPort/MarginContainer/VBoxContainer/Panel/VBoxContainer/HBoxContainer"]
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "PORT NAME"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TextureButton" type="TextureButton" parent="VBoxContainer/Workspace/RightSlot/SelectedPort/MarginContainer/VBoxContainer/Panel/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.4
+texture_normal = ExtResource("5_uduc7")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Control" type="Control" parent="VBoxContainer/Workspace/RightSlot/SelectedPort/MarginContainer/VBoxContainer/Panel/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/Workspace/RightSlot/SelectedPort/MarginContainer/VBoxContainer/Panel/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_right = 10
+
+[node name="SupplySettings" type="HBoxContainer" parent="VBoxContainer/Workspace/RightSlot/SelectedPort/MarginContainer/VBoxContainer/Panel/VBoxContainer/MarginContainer"]
+layout_direction = 3
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 20
+
+[node name="TextureRect" type="OptionButton" parent="VBoxContainer/Workspace/RightSlot/SelectedPort/MarginContainer/VBoxContainer/Panel/VBoxContainer/MarginContainer/SupplySettings"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 10
+selected = 0
+item_count = 3
+popup/item_0/text = "Free Shipping"
+popup/item_0/id = 0
+popup/item_1/text = "Convoys Only"
+popup/item_1/id = 1
+popup/item_2/text = "No Convoys"
+popup/item_2/id = 2
+
+[node name="ReferenceRect" type="ReferenceRect" parent="VBoxContainer/Workspace/RightSlot/SelectedPort/MarginContainer/VBoxContainer/Panel/VBoxContainer/MarginContainer/SupplySettings"]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="fleetsScroller" type="ScrollContainer" parent="VBoxContainer/Workspace/RightSlot/SelectedPort/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 150)
+layout_direction = 2
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 20.0
+vertical_scroll_mode = 2
+
+[node name="fleetsContainer" type="VBoxContainer" parent="VBoxContainer/Workspace/RightSlot/SelectedPort/MarginContainer/VBoxContainer/fleetsScroller"]
+layout_direction = 2
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Example Fleet3" parent="VBoxContainer/Workspace/RightSlot/SelectedPort/MarginContainer/VBoxContainer/fleetsScroller/fleetsContainer" instance=ExtResource("2_ga8fv")]
+layout_mode = 2
+
+[node name="SelectedDetection" type="NinePatchRect" parent="VBoxContainer/Workspace/RightSlot"]
+visible = false
+custom_minimum_size = Vector2(200, 300)
+layout_direction = 3
+layout_mode = 2
+mouse_filter = 0
+texture = SubResource("GradientTexture1D_25dqc")
+metadata/_edit_use_anchors_ = true
+
+[node name="ScrollContainer" type="ScrollContainer" parent="VBoxContainer/Workspace/RightSlot/SelectedDetection"]
+layout_direction = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+horizontal_scroll_mode = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/Workspace/RightSlot/SelectedDetection/ScrollContainer"]
+custom_minimum_size = Vector2(0, 300)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/Workspace/RightSlot/SelectedDetection/ScrollContainer/MarginContainer"]
+custom_minimum_size = Vector2(0, 300)
+layout_direction = 2
+layout_mode = 2
+
+[node name="Basic_Info_Panel" type="PanelContainer" parent="VBoxContainer/Workspace/RightSlot/SelectedDetection/ScrollContainer/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 150)
+layout_mode = 2
+size_flags_vertical = 2
+size_flags_stretch_ratio = 0.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/Workspace/RightSlot/SelectedDetection/ScrollContainer/MarginContainer/VBoxContainer/Basic_Info_Panel"]
+layout_direction = 3
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/Workspace/RightSlot/SelectedDetection/ScrollContainer/MarginContainer/VBoxContainer/Basic_Info_Panel/VBoxContainer"]
+layout_direction = 2
+layout_mode = 2
+
+[node name="FleetName" type="RichTextLabel" parent="VBoxContainer/Workspace/RightSlot/SelectedDetection/ScrollContainer/MarginContainer/VBoxContainer/Basic_Info_Panel/VBoxContainer/HBoxContainer"]
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Fleet name"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="FleetIcon" type="TextureButton" parent="VBoxContainer/Workspace/RightSlot/SelectedDetection/ScrollContainer/MarginContainer/VBoxContainer/Basic_Info_Panel/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.4
+texture_normal = ExtResource("5_uduc7")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Control" type="Control" parent="VBoxContainer/Workspace/RightSlot/SelectedDetection/ScrollContainer/MarginContainer/VBoxContainer/Basic_Info_Panel/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/Workspace/RightSlot/SelectedDetection/ScrollContainer/MarginContainer/VBoxContainer/Basic_Info_Panel/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_right = 10
+
+[node name="ScrollContainer" type="ScrollContainer" parent="VBoxContainer/Workspace/RightSlot/SelectedDetection/ScrollContainer/MarginContainer/VBoxContainer/Basic_Info_Panel/VBoxContainer/MarginContainer"]
+layout_direction = 2
+layout_mode = 2
+
+[node name="Roster" type="GridContainer" parent="VBoxContainer/Workspace/RightSlot/SelectedDetection/ScrollContainer/MarginContainer/VBoxContainer/Basic_Info_Panel/VBoxContainer/MarginContainer/ScrollContainer"]
+layout_direction = 2
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+columns = 2
+
+[node name="CVs" type="RichTextLabel" parent="VBoxContainer/Workspace/RightSlot/SelectedDetection/ScrollContainer/MarginContainer/VBoxContainer/Basic_Info_Panel/VBoxContainer/MarginContainer/ScrollContainer/Roster"]
+custom_minimum_size = Vector2(0, 15)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+theme_override_font_sizes/normal_font_size = 10
+text = "1x CV"
+
+[node name="CVs2" type="RichTextLabel" parent="VBoxContainer/Workspace/RightSlot/SelectedDetection/ScrollContainer/MarginContainer/VBoxContainer/Basic_Info_Panel/VBoxContainer/MarginContainer/ScrollContainer/Roster"]
+custom_minimum_size = Vector2(0, 15)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+theme_override_font_sizes/normal_font_size = 10
+text = "1x BB"
+
+[node name="CVs3" type="RichTextLabel" parent="VBoxContainer/Workspace/RightSlot/SelectedDetection/ScrollContainer/MarginContainer/VBoxContainer/Basic_Info_Panel/VBoxContainer/MarginContainer/ScrollContainer/Roster"]
+custom_minimum_size = Vector2(0, 15)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+theme_override_font_sizes/normal_font_size = 10
+text = "1x BC"
+
+[node name="CVs4" type="RichTextLabel" parent="VBoxContainer/Workspace/RightSlot/SelectedDetection/ScrollContainer/MarginContainer/VBoxContainer/Basic_Info_Panel/VBoxContainer/MarginContainer/ScrollContainer/Roster"]
+custom_minimum_size = Vector2(0, 15)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+theme_override_font_sizes/normal_font_size = 10
+text = "1x CA"
+
+[node name="CVs5" type="RichTextLabel" parent="VBoxContainer/Workspace/RightSlot/SelectedDetection/ScrollContainer/MarginContainer/VBoxContainer/Basic_Info_Panel/VBoxContainer/MarginContainer/ScrollContainer/Roster"]
+custom_minimum_size = Vector2(0, 15)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+theme_override_font_sizes/normal_font_size = 10
+text = "1x CL"
+
+[node name="CVs6" type="RichTextLabel" parent="VBoxContainer/Workspace/RightSlot/SelectedDetection/ScrollContainer/MarginContainer/VBoxContainer/Basic_Info_Panel/VBoxContainer/MarginContainer/ScrollContainer/Roster"]
+custom_minimum_size = Vector2(0, 15)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+theme_override_font_sizes/normal_font_size = 10
+text = "1x DD"
+
+[node name="CVs7" type="RichTextLabel" parent="VBoxContainer/Workspace/RightSlot/SelectedDetection/ScrollContainer/MarginContainer/VBoxContainer/Basic_Info_Panel/VBoxContainer/MarginContainer/ScrollContainer/Roster"]
+custom_minimum_size = Vector2(0, 15)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+theme_override_font_sizes/normal_font_size = 10
+text = "1x PT"
+
+[node name="CVs8" type="RichTextLabel" parent="VBoxContainer/Workspace/RightSlot/SelectedDetection/ScrollContainer/MarginContainer/VBoxContainer/Basic_Info_Panel/VBoxContainer/MarginContainer/ScrollContainer/Roster"]
+custom_minimum_size = Vector2(0, 15)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+theme_override_font_sizes/normal_font_size = 10
+text = "1x SS"
+
+[node name="Ships" type="PanelContainer" parent="VBoxContainer/Workspace/RightSlot/SelectedDetection/ScrollContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="ShipsContainer" type="VBoxContainer" parent="VBoxContainer/Workspace/RightSlot/SelectedDetection/ScrollContainer/MarginContainer/VBoxContainer/Ships"]
+layout_mode = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="VBoxContainer/Workspace/RightSlot/SelectedDetection/ScrollContainer/MarginContainer/VBoxContainer/Ships/ShipsContainer"]
+custom_minimum_size = Vector2(0, 25)
+layout_mode = 2
+text = "Ships
+"
+
+[node name="Control3" type="Control" parent="VBoxContainer/Workspace/RightSlot/SelectedDetection/ScrollContainer/MarginContainer/VBoxContainer/Ships/ShipsContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="SplitOff" type="Button" parent="VBoxContainer/Workspace/RightSlot/SelectedDetection"]
+visible = false
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 21.0
+offset_top = 310.832
+offset_right = 90.0
+offset_bottom = -139.168
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_font_sizes/font_size = 9
+text = "Split off 
+selected ships"
+
+[node name="Intel_Recon" type="NinePatchRect" parent="VBoxContainer/Workspace/RightSlot"]
+visible = false
+custom_minimum_size = Vector2(200, 300)
+layout_direction = 3
+layout_mode = 2
+mouse_filter = 0
+texture = SubResource("GradientTexture1D_25dqc")
+metadata/_edit_use_anchors_ = true
+
+[node name="ScrollContainer" type="ScrollContainer" parent="VBoxContainer/Workspace/RightSlot/Intel_Recon"]
+layout_direction = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+horizontal_scroll_mode = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/Workspace/RightSlot/Intel_Recon/ScrollContainer"]
+custom_minimum_size = Vector2(0, 300)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/Workspace/RightSlot/Intel_Recon/ScrollContainer/MarginContainer"]
+custom_minimum_size = Vector2(0, 300)
+layout_direction = 2
+layout_mode = 2
+
+[node name="Intel_panel" type="PanelContainer" parent="VBoxContainer/Workspace/RightSlot/Intel_Recon/ScrollContainer/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 75)
+layout_mode = 2
+size_flags_vertical = 2
+size_flags_stretch_ratio = 0.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/Workspace/RightSlot/Intel_Recon/ScrollContainer/MarginContainer/VBoxContainer/Intel_panel"]
+layout_direction = 3
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/Workspace/RightSlot/Intel_Recon/ScrollContainer/MarginContainer/VBoxContainer/Intel_panel/VBoxContainer"]
+layout_direction = 2
+layout_mode = 2
+
+[node name="FleetName" type="RichTextLabel" parent="VBoxContainer/Workspace/RightSlot/Intel_Recon/ScrollContainer/MarginContainer/VBoxContainer/Intel_panel/VBoxContainer/HBoxContainer"]
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Intel"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="FleetIcon" type="TextureButton" parent="VBoxContainer/Workspace/RightSlot/Intel_Recon/ScrollContainer/MarginContainer/VBoxContainer/Intel_panel/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.4
+texture_normal = ExtResource("5_uduc7")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Control" type="Control" parent="VBoxContainer/Workspace/RightSlot/Intel_Recon/ScrollContainer/MarginContainer/VBoxContainer/Intel_panel/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+
+[node name="Aerial_recon_panel" type="PanelContainer" parent="VBoxContainer/Workspace/RightSlot/Intel_Recon/ScrollContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/Workspace/RightSlot/Intel_Recon/ScrollContainer/MarginContainer/VBoxContainer/Aerial_recon_panel"]
+layout_mode = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="VBoxContainer/Workspace/RightSlot/Intel_Recon/ScrollContainer/MarginContainer/VBoxContainer/Aerial_recon_panel/VBoxContainer"]
+custom_minimum_size = Vector2(0, 25)
+layout_mode = 2
+size_flags_vertical = 3
+text = "Aerial Recon"
+
+[node name="Control5" type="Control" parent="VBoxContainer/Workspace/RightSlot/Intel_Recon/ScrollContainer/MarginContainer/VBoxContainer/Aerial_recon_panel/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="New Flight Button" type="Button" parent="VBoxContainer/Workspace/RightSlot/Intel_Recon/ScrollContainer/MarginContainer/VBoxContainer/Aerial_recon_panel/VBoxContainer"]
+custom_minimum_size = Vector2(50, 30)
+layout_direction = 3
+layout_mode = 2
+toggle_mode = true
+text = "New Recon Flight"
+
+[connection signal="toggled" from="VBoxContainer/TopBar/VBoxContainer/MarginContainer/HBoxContainer/PanelContainer/HBoxContainer/Button6" to="." method="set_tech_ui_visible"]
+[connection signal="pressed" from="VBoxContainer/TopBar/VBoxContainer/MarginContainer/HBoxContainer/PanelContainer/HBoxContainer/Button5" to="." method="toggle_intel_ui"]
+[connection signal="pressed" from="VBoxContainer/TopBar/VBoxContainer/MarginContainer/HBoxContainer/PanelContainer/HBoxContainer/Button2" to="." method="open_close_supply_panel"]
+[connection signal="pressed" from="VBoxContainer/TopBar/VBoxContainer/MarginContainer/HBoxContainer/PanelContainer/HBoxContainer/Button4" to="." method="toggleDetectionPanel"]
+[connection signal="toggled" from="VBoxContainer/TopBar/VBoxContainer/MarginContainer/HBoxContainer/PanelContainer/HBoxContainer/Button" to="." method="set_all_fleets_visible"]
+[connection signal="pressed" from="VBoxContainer/TopBar/VBoxContainer/MarginContainer/HBoxContainer/PanelContainer/HBoxContainer/Button3" to="." method="toggle_high_command_ui"]
+[connection signal="pressed" from="VBoxContainer/TopBar/VBoxContainer/MarginContainer/HBoxContainer/SpeedButton" to="." method="_on_SpeedButton_pressed"]
+[connection signal="item_selected" from="VBoxContainer/Workspace/RightSlot/SelectedFleet/ScrollContainer/MarginContainer/VBoxContainer/Current_Order_Panel/VBoxContainer/HBoxContainer2/Order" to="." method="try_order_change"]
+[connection signal="pressed" from="VBoxContainer/Workspace/RightSlot/SelectedFleet/SplitOff" to="." method="_on_split_off"]
+[connection signal="pressed" from="VBoxContainer/Workspace/RightSlot/SelectedDetection/SplitOff" to="." method="_on_split_off"]
+[connection signal="toggled" from="VBoxContainer/Workspace/RightSlot/Intel_Recon/ScrollContainer/MarginContainer/VBoxContainer/Aerial_recon_panel/VBoxContainer/New Flight Button" to="." method="_on_new_recon_flight"]

@@ -1,0 +1,281 @@
+[gd_scene load_steps=30 format=3 uid="uid://b70xkib2jnc5s"]
+
+[ext_resource type="Script" uid="uid://b1bpnwttu5nid" path="res://ship_template.gd" id="1_pd4nr"]
+[ext_resource type="Texture2D" uid="uid://dqpkpn1ha5a16" path="res://premade scenes/Ship bodies/BodyAssets/eagle side.png" id="3_awp0x"]
+[ext_resource type="PackedScene" uid="uid://cbv8csrrcb3ga" path="res://flight_deck.tscn" id="4_50iys"]
+[ext_resource type="Texture2D" uid="uid://dq48phifb0co4" path="res://premade scenes/Ship bodies/BodyAssets/eagle.png" id="4_q3n0h"]
+[ext_resource type="Script" uid="uid://h7u3mawh0tmv" path="res://addons/Arrow2D/Arrow2D.gd" id="5_pmq67"]
+[ext_resource type="Script" uid="uid://vxo3m1fb6bmj" path="res://PlaneCharacteristics.gd" id="5_w2n7g"]
+[ext_resource type="Resource" uid="uid://b7ebd1cpg21rn" path="res://premade scenes/Plane bodies/PlaneBodyResources/Swordfish-Torpedo.tres" id="6_vcbjx"]
+
+[sub_resource type="Curve2D" id="Curve2D_50iys"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 12, 80, 0, 0, 0, 0, 6, 86, 0, 0, 0, 0, 6, 133)
+}
+point_count = 3
+
+[sub_resource type="Curve2D" id="Curve2D_w2n7g"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -13, 67, 0, 0, 0, 0, 1, 78, 0, 0, 0, 0, 4, 131)
+}
+point_count = 3
+
+[sub_resource type="Curve2D" id="Curve2D_vcbjx"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 17, 61, 0, 0, 0, 0, 2, 75, 0, 0, 0, 0, 4, 127)
+}
+point_count = 3
+
+[sub_resource type="Curve2D" id="Curve2D_1b2ab"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -14, 47, 0, 0, 0, 0, -1, 57, 0, 0, 0, 0, 1, 124)
+}
+point_count = 3
+
+[sub_resource type="Curve2D" id="Curve2D_dkf5q"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 16, 47, 0, 0, 0, 0, 2, 61, 0, 0, 0, 0, 4, 133)
+}
+point_count = 3
+
+[sub_resource type="Curve2D" id="Curve2D_g0151"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -14, 32, 0, 0, 0, 0, 0, 44, 0, 0, 0, 0, 6, 128)
+}
+point_count = 3
+
+[sub_resource type="Curve2D" id="Curve2D_uxl4m"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 16, 33, 0, 0, 0, 0, -2, 57, 0, 0, 0, 0, 6, 129)
+}
+point_count = 3
+
+[sub_resource type="Curve2D" id="Curve2D_kjxy4"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -10, 18, 0, 0, 0, 0, 3, 33, 0, 0, 0, 0, 5, 129)
+}
+point_count = 3
+
+[sub_resource type="Curve2D" id="Curve2D_ksufc"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 14, 13, 0, 0, 0, 0, 4, 22, 0, 0, 0, 0, 5, 82, 0, 0, 0, 0, 7, 129)
+}
+point_count = 4
+
+[sub_resource type="Curve2D" id="Curve2D_bafpd"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -9, -4, 0, 0, 0, 0, 2, 14, 0, 0, 0, 0, 4, 122)
+}
+point_count = 3
+
+[sub_resource type="Curve2D" id="Curve2D_ny0hm"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 15, -16, 0, 0, 0, 0, 2, 12, 0, 0, 0, 0, 5, 121)
+}
+point_count = 3
+
+[sub_resource type="Curve2D" id="Curve2D_bfbvq"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -15, -23, 0, 0, 0, 0, 2, -3, 0, 0, 0, 0, 7, 126)
+}
+point_count = 3
+
+[sub_resource type="Curve2D" id="Curve2D_g4rjo"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 13, -34, 0, 0, 0, 0, 3, -16, 0, 0, 0, 0, 4, 123)
+}
+point_count = 3
+
+[sub_resource type="Curve2D" id="Curve2D_7ktvy"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -7, -45, 0, 0, 0, 0, 3, -5, 0, 0, 0, 0, 5, 116)
+}
+point_count = 3
+
+[sub_resource type="Curve2D" id="Curve2D_73wd1"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 11, -56, 0, 0, 0, 0, 0, -5, 0, 0, 0, 0, 3, 121)
+}
+point_count = 3
+
+[sub_resource type="Curve2D" id="Curve2D_5tkbh"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -7, -67, 0, 0, 0, 0, 2, -44, 0, 0, 0, 0, 5, 125)
+}
+point_count = 3
+
+[sub_resource type="Curve2D" id="Curve2D_focpt"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 9, -73, 0, 0, 0, 0, 3, -56, 0, 0, 0, 0, 5, 124)
+}
+point_count = 3
+
+[sub_resource type="Gradient" id="Gradient_ii8tt"]
+offsets = PackedFloat32Array(0, 0.558333, 1)
+colors = PackedColorArray(1, 1, 1, 0, 0.207843, 0.670588, 0.286275, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_5fe4w"]
+gradient = SubResource("Gradient_ii8tt")
+fill_from = Vector2(1, 1)
+fill_to = Vector2(0, 0)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_10pn0"]
+radius = 22625.5
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jtd2c"]
+size = Vector2(56, 288)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_blw4y"]
+size = Vector2(262, 464)
+
+[node name="ShipTemplate" type="RigidBody2D" node_paths=PackedStringArray("selection_sprites")]
+position = Vector2(118, 276)
+input_pickable = true
+mass = 21.0
+gravity_scale = 0.0
+script = ExtResource("1_pd4nr")
+selection_sprites = [NodePath("Selection"), NodePath("Selection2")]
+maxSpeed = 12
+maxPower = 210
+hull_drag_forward = 50
+hull_drag_side = 200
+rudder_effectiveness = 2.0
+align_strength = 3.0
+angular_damping_coeff = 10.0
+length = 200.0
+ShipSimpleDrawing = ExtResource("4_q3n0h")
+shipClass = "CV"
+shipSideDrawing = ExtResource("3_awp0x")
+
+[node name="FlightDeck" parent="." instance=ExtResource("4_50iys")]
+plane_resources = Array[ExtResource("5_w2n7g")]([ExtResource("6_vcbjx"), ExtResource("6_vcbjx"), ExtResource("6_vcbjx"), ExtResource("6_vcbjx"), ExtResource("6_vcbjx")])
+
+[node name="Path2D2" type="Path2D" parent="FlightDeck"]
+z_index = 4
+curve = SubResource("Curve2D_50iys")
+
+[node name="Path2D3" type="Path2D" parent="FlightDeck"]
+z_index = 4
+curve = SubResource("Curve2D_w2n7g")
+
+[node name="Path2D4" type="Path2D" parent="FlightDeck"]
+z_index = 4
+curve = SubResource("Curve2D_vcbjx")
+
+[node name="Path2D5" type="Path2D" parent="FlightDeck"]
+z_index = 4
+curve = SubResource("Curve2D_1b2ab")
+
+[node name="Path2D6" type="Path2D" parent="FlightDeck"]
+z_index = 4
+curve = SubResource("Curve2D_dkf5q")
+
+[node name="Path2D7" type="Path2D" parent="FlightDeck"]
+z_index = 4
+curve = SubResource("Curve2D_g0151")
+
+[node name="Path2D8" type="Path2D" parent="FlightDeck"]
+z_index = 4
+curve = SubResource("Curve2D_uxl4m")
+
+[node name="Path2D9" type="Path2D" parent="FlightDeck"]
+z_index = 4
+curve = SubResource("Curve2D_kjxy4")
+
+[node name="Path2D10" type="Path2D" parent="FlightDeck"]
+z_index = 4
+curve = SubResource("Curve2D_ksufc")
+
+[node name="Path2D11" type="Path2D" parent="FlightDeck"]
+z_index = 4
+curve = SubResource("Curve2D_bafpd")
+
+[node name="Path2D12" type="Path2D" parent="FlightDeck"]
+z_index = 4
+curve = SubResource("Curve2D_ny0hm")
+
+[node name="Path2D13" type="Path2D" parent="FlightDeck"]
+z_index = 4
+curve = SubResource("Curve2D_bfbvq")
+
+[node name="Path2D14" type="Path2D" parent="FlightDeck"]
+z_index = 4
+curve = SubResource("Curve2D_g4rjo")
+
+[node name="Path2D15" type="Path2D" parent="FlightDeck"]
+z_index = 4
+curve = SubResource("Curve2D_7ktvy")
+
+[node name="Path2D16" type="Path2D" parent="FlightDeck"]
+z_index = 4
+curve = SubResource("Curve2D_73wd1")
+
+[node name="Path2D17" type="Path2D" parent="FlightDeck"]
+z_index = 4
+curve = SubResource("Curve2D_5tkbh")
+
+[node name="Path2D18" type="Path2D" parent="FlightDeck"]
+z_index = 4
+curve = SubResource("Curve2D_focpt")
+
+[node name="MainSprite" type="Sprite2D" parent="."]
+z_index = 1
+rotation = 1.5708
+scale = Vector2(0.35, 0.35)
+texture = ExtResource("4_q3n0h")
+flip_v = true
+
+[node name="MoveTargetArrow" type="Node2D" parent="."]
+visible = false
+script = ExtResource("5_pmq67")
+width = 8
+end_offset = 5.0
+max_length = 400.0
+metadata/_custom_type_script = "uid://h7u3mawh0tmv"
+
+[node name="Selection" type="Sprite2D" parent="."]
+visible = false
+scale = Vector2(4, 4)
+texture = SubResource("GradientTexture2D_5fe4w")
+
+[node name="Selection2" type="Sprite2D" parent="."]
+visible = false
+scale = Vector2(4, 4)
+texture = SubResource("GradientTexture2D_5fe4w")
+
+[node name="FiringRangeZone" type="Area2D" parent="."]
+visible = false
+collision_layer = 0
+input_pickable = false
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FiringRangeZone"]
+shape = SubResource("CircleShape2D_10pn0")
+
+[node name="AAFiringRangeZone" type="Area2D" parent="."]
+visible = false
+collision_layer = 0
+input_pickable = false
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AAFiringRangeZone"]
+shape = SubResource("CircleShape2D_10pn0")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 1)
+shape = SubResource("RectangleShape2D_jtd2c")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(-4, 6)
+shape = SubResource("RectangleShape2D_blw4y")
+
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]
+[connection signal="body_entered" from="FiringRangeZone" to="." method="_on_firing_range_zone_body_entered"]
+[connection signal="body_exited" from="FiringRangeZone" to="." method="_on_firing_range_zone_body_exited"]
+[connection signal="area_entered" from="AAFiringRangeZone" to="." method="_on_aa_firing_range_zone_area_entered"]
+[connection signal="area_exited" from="AAFiringRangeZone" to="." method="_on_aa_firing_range_zone_area_exited"]
+[connection signal="mouse_entered" from="Area2D" to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="Area2D" to="." method="_on_mouse_exited"]

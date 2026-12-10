@@ -1,0 +1,8 @@
+[gd_scene load_steps=3 format=3 uid="uid://cbv8csrrcb3ga"]
+
+[ext_resource type="Script" uid="uid://bppj66av8j7s0" path="res://filght_deck.gd" id="1_dnwp4"]
+[ext_resource type="PackedScene" uid="uid://df1pi1c28v3w5" path="res://plane_squadron_coordinator.tscn" id="2_35qhl"]
+
+[node name="FlightDeck" type="Node2D"]
+script = ExtResource("1_dnwp4")
+squadron_coordinator_template = ExtResource("2_35qhl")

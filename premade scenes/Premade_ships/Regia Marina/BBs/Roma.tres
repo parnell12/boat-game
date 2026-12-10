@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="ShipCharacteristics" load_steps=10 format=3 uid="uid://cxrmy7mktsdhf"]
+
+[ext_resource type="Script" uid="uid://duvm0fl1erpyp" path="res://aa_gun_resource.gd" id="1_oim0y"]
+[ext_resource type="Resource" uid="uid://bbywfgjnsaohf" path="res://premade scenes/Ship aa Guns/aa_resources/Cannone da 90 50 Ansaldo.tres" id="2_ja30p"]
+[ext_resource type="Resource" uid="uid://dwin0eieodqen" path="res://premade scenes/Ship aa Guns/aa_resources/Cannone-Mitragliera da 37 54.tres" id="3_71ql2"]
+[ext_resource type="Resource" uid="uid://boik8aov8udpa" path="res://premade scenes/Ship aa Guns/aa_resources/Breda 20 65 mod 35.tres" id="4_dd85g"]
+[ext_resource type="Resource" uid="uid://cyie7apewd3wj" path="res://premade scenes/Ship bodies/Bodyresources/BBs/Littorio_class_BB.tres" id="5_px7sy"]
+[ext_resource type="Script" uid="uid://deiws6vdc6wc3" path="res://gun_turret.gd" id="6_80c4r"]
+[ext_resource type="Script" uid="uid://daoexbdri68tn" path="res://SquadronRes.gd" id="8_hm8nj"]
+[ext_resource type="Script" uid="uid://b1gxbjuk8jakc" path="res://premade scenes/ship_characteristics.gd" id="11_4o2c4"]
+[ext_resource type="Script" uid="uid://4p2f24yk28td" path="res://torpedo_tube_resource.gd" id="12_i8hj4"]
+
+[resource]
+script = ExtResource("11_4o2c4")
+body = ExtResource("5_px7sy")
+gunTurrets = Array[ExtResource("6_80c4r")]([])
+aaguns = Array[ExtResource("1_oim0y")]([ExtResource("2_ja30p"), ExtResource("2_ja30p"), ExtResource("2_ja30p"), ExtResource("2_ja30p"), ExtResource("2_ja30p"), ExtResource("2_ja30p"), ExtResource("2_ja30p"), ExtResource("2_ja30p"), ExtResource("2_ja30p"), ExtResource("2_ja30p"), ExtResource("2_ja30p"), ExtResource("2_ja30p"), ExtResource("3_71ql2"), ExtResource("3_71ql2"), ExtResource("3_71ql2"), ExtResource("3_71ql2"), ExtResource("3_71ql2"), ExtResource("3_71ql2"), ExtResource("3_71ql2"), ExtResource("3_71ql2"), ExtResource("3_71ql2"), ExtResource("3_71ql2"), ExtResource("3_71ql2"), ExtResource("3_71ql2"), ExtResource("3_71ql2"), ExtResource("3_71ql2"), ExtResource("3_71ql2"), ExtResource("3_71ql2"), ExtResource("3_71ql2"), ExtResource("3_71ql2"), ExtResource("3_71ql2"), ExtResource("3_71ql2"), ExtResource("4_dd85g"), ExtResource("4_dd85g"), ExtResource("4_dd85g"), ExtResource("4_dd85g"), ExtResource("4_dd85g"), ExtResource("4_dd85g"), ExtResource("4_dd85g"), ExtResource("4_dd85g"), ExtResource("4_dd85g"), ExtResource("4_dd85g"), ExtResource("4_dd85g"), ExtResource("4_dd85g"), ExtResource("4_dd85g"), ExtResource("4_dd85g"), ExtResource("4_dd85g"), ExtResource("4_dd85g"), ExtResource("4_dd85g"), ExtResource("4_dd85g"), ExtResource("4_dd85g"), ExtResource("4_dd85g")])
+torpedoTubes = Array[ExtResource("12_i8hj4")]([])
+startingPlanes = Array[ExtResource("8_hm8nj")]([])
+name = "Roma"
+shipType = "BB"
+team = 0
+metadata/_custom_type_script = "uid://b1gxbjuk8jakc"

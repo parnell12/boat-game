@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ship_body_res" load_steps=3 format=3 uid="uid://bcjb6n07nfyoh"]
+
+[ext_resource type="Script" uid="uid://bg7hrojp26x0e" path="res://ShipBodyRes.gd" id="1_iftmw"]
+[ext_resource type="PackedScene" uid="uid://bk5fmbi8mv50v" path="res://premade scenes/Ship bodies/ShipTemplate.tscn" id="2_m6e7l"]
+
+[resource]
+script = ExtResource("1_iftmw")
+maxSpeed = 14
+maxPower = 142
+hull_drag_forward = 10
+hull_drag_side = 101
+rudder_effectiveness = 1.0
+align_strength = 0.0235294
+angular_damping_coeff = 0.000285714
+template = ExtResource("2_m6e7l")
+length = 85
+mass = 1.0

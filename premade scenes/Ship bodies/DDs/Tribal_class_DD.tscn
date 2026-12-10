@@ -1,0 +1,29 @@
+[gd_scene load_steps=4 format=3 uid="uid://bjj260ah828mn"]
+
+[ext_resource type="PackedScene" uid="uid://bk5fmbi8mv50v" path="res://premade scenes/Ship bodies/ShipTemplate.tscn" id="1_ucbca"]
+[ext_resource type="Texture2D" uid="uid://b7pgqiwi2f2qb" path="res://premade scenes/Ship bodies/BodyAssets/TribalclassDD.png" id="2_chp10"]
+[ext_resource type="Texture2D" uid="uid://o1t5npxlvf4p" path="res://premade scenes/Ship bodies/BodyAssets/TribalclassDDside.jpg" id="3_h7kk8"]
+
+[node name="ShipTemplate" instance=ExtResource("1_ucbca")]
+mass = 2.5
+ShipSimpleDrawing = ExtResource("2_chp10")
+shipClass = "DD"
+shipSideDrawing = ExtResource("3_h7kk8")
+
+[node name="MainSprite" parent="." index="0"]
+rotation = 1.5708
+scale = Vector2(0.15, 0.15)
+texture = ExtResource("2_chp10")
+
+[node name="FiringRangeZone" parent="." index="2"]
+visible = true
+
+[node name="AAFiringRangeZone" parent="." index="3"]
+visible = true
+
+[node name="CollisionShape2D" parent="." index="4"]
+visible = true
+position = Vector2(1, 1)
+
+[node name="Area2D" parent="." index="5"]
+visible = true

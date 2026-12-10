@@ -1,0 +1,67 @@
+[gd_resource type="Resource" script_class="ShipCharacteristics" load_steps=17 format=3 uid="uid://b5uwenwkvptga"]
+
+[ext_resource type="Script" uid="uid://duvm0fl1erpyp" path="res://aa_gun_resource.gd" id="1_temyc"]
+[ext_resource type="Resource" uid="uid://e5me3wtrq6tm" path="res://premade scenes/Ship aa Guns/aa_resources/QF 2 pounder.tres" id="2_ibeoy"]
+[ext_resource type="Resource" uid="uid://cc44gm5klaaw0" path="res://premade scenes/Ship aa Guns/aa_resources/Vickers 50cal.tres" id="3_al31s"]
+[ext_resource type="Resource" uid="uid://l56hnhdlvl40" path="res://premade scenes/Ship bodies/Bodyresources/BBs/QE_class_BB.tres" id="4_bcf0g"]
+[ext_resource type="Script" uid="uid://deiws6vdc6wc3" path="res://gun_turret.gd" id="5_akklf"]
+[ext_resource type="Script" uid="uid://dmglhvv3rojp1" path="res://depthcharge_launcher_res.gd" id="5_u1sy6"]
+[ext_resource type="Script" uid="uid://5nuriyjmhw3w" path="res://shipGunResource.gd" id="6_wh317"]
+[ext_resource type="Resource" uid="uid://drk1eg0fxw8d6" path="res://premade scenes/Ship Guns/GunResources/Royal Navy/BL_15Inch mki.tres" id="7_3xoif"]
+[ext_resource type="PackedScene" uid="uid://bfkin6f5u231u" path="res://premade scenes/turret.tscn" id="8_5qyvx"]
+[ext_resource type="Script" uid="uid://b1gxbjuk8jakc" path="res://premade scenes/ship_characteristics.gd" id="9_sbbcm"]
+[ext_resource type="Script" uid="uid://daoexbdri68tn" path="res://SquadronRes.gd" id="10_joxca"]
+[ext_resource type="Script" uid="uid://4p2f24yk28td" path="res://torpedo_tube_resource.gd" id="11_x1gnm"]
+
+[sub_resource type="Resource" id="Resource_e3y5e"]
+script = ExtResource("5_akklf")
+template = ExtResource("8_5qyvx")
+guns = Array[ExtResource("6_wh317")]([ExtResource("7_3xoif"), ExtResource("7_3xoif")])
+position = Vector2(0, -30)
+min_rotation = 60
+max_rotation = 300
+rotationChangeSpeed = 0.02
+metadata/_custom_type_script = "uid://deiws6vdc6wc3"
+
+[sub_resource type="Resource" id="Resource_fycai"]
+script = ExtResource("5_akklf")
+template = ExtResource("8_5qyvx")
+guns = Array[ExtResource("6_wh317")]([ExtResource("7_3xoif"), ExtResource("7_3xoif")])
+position = Vector2(0, 30)
+min_rotation = -120
+max_rotation = 120
+rotationChangeSpeed = 0.02
+metadata/_custom_type_script = "uid://deiws6vdc6wc3"
+
+[sub_resource type="Resource" id="Resource_dnxn3"]
+script = ExtResource("5_akklf")
+template = ExtResource("8_5qyvx")
+guns = Array[ExtResource("6_wh317")]([ExtResource("7_3xoif"), ExtResource("7_3xoif")])
+position = Vector2(0, 20)
+min_rotation = -120
+max_rotation = 120
+rotationChangeSpeed = 0.02
+metadata/_custom_type_script = "uid://deiws6vdc6wc3"
+
+[sub_resource type="Resource" id="Resource_s1ufh"]
+script = ExtResource("5_akklf")
+template = ExtResource("8_5qyvx")
+guns = Array[ExtResource("6_wh317")]([ExtResource("7_3xoif"), ExtResource("7_3xoif")])
+position = Vector2(0, -20)
+min_rotation = 60
+max_rotation = 300
+rotationChangeSpeed = 0.02
+metadata/_custom_type_script = "uid://deiws6vdc6wc3"
+
+[resource]
+script = ExtResource("9_sbbcm")
+body = ExtResource("4_bcf0g")
+gunTurrets = Array[ExtResource("5_akklf")]([SubResource("Resource_e3y5e"), SubResource("Resource_fycai"), SubResource("Resource_dnxn3"), SubResource("Resource_s1ufh")])
+aaguns = Array[ExtResource("1_temyc")]([ExtResource("2_ibeoy"), ExtResource("2_ibeoy"), ExtResource("2_ibeoy"), ExtResource("2_ibeoy"), ExtResource("3_al31s"), ExtResource("3_al31s"), ExtResource("3_al31s"), ExtResource("3_al31s")])
+torpedoTubes = Array[ExtResource("11_x1gnm")]([])
+startingPlanes = Array[ExtResource("10_joxca")]([])
+depthChargeLaunchers = Array[ExtResource("5_u1sy6")]([])
+name = "Barham"
+shipType = "BB"
+team = 1
+metadata/_custom_type_script = "uid://b1gxbjuk8jakc"

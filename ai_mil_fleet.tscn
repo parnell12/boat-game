@@ -1,0 +1,7 @@
+[gd_scene load_steps=3 format=3 uid="uid://bw81wi8tu8y04"]
+
+[ext_resource type="PackedScene" uid="uid://c3a5r6s3m7oob" path="res://basic_mil_fleet.tscn" id="1_ec6g1"]
+[ext_resource type="Script" uid="uid://bggpgpui7w3h4" path="res://aiFleet.gd" id="2_t0dw4"]
+
+[node name="AIMilFleet" instance=ExtResource("1_ec6g1")]
+script = ExtResource("2_t0dw4")

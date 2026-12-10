@@ -1,0 +1,27 @@
+[gd_scene load_steps=5 format=3 uid="uid://c7ksc1o7l8hqt"]
+
+[ext_resource type="PackedScene" uid="uid://bk5fmbi8mv50v" path="res://premade scenes/Ship bodies/ShipTemplate.tscn" id="1_0ql23"]
+[ext_resource type="Texture2D" uid="uid://bwf4scskxv8i8" path="res://premade scenes/Ship bodies/BodyAssets/revengetop.png" id="2_0ql23"]
+[ext_resource type="Texture2D" uid="uid://b0d8iionavv0d" path="res://premade scenes/Ship bodies/BodyAssets/revengeside.png" id="3_40pwo"]
+[ext_resource type="Script" uid="uid://bppj66av8j7s0" path="res://filght_deck.gd" id="3_u7p7l"]
+
+[node name="QE class BB" instance=ExtResource("1_0ql23")]
+mass = 33.0
+maxSpeed = 12
+ShipSimpleDrawing = ExtResource("2_0ql23")
+shipSideDrawing = ExtResource("3_40pwo")
+
+[node name="MainSprite" parent="." index="0"]
+rotation = 4.71239
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("2_0ql23")
+
+[node name="FlightDeck" type="Node2D" parent="." index="6"]
+script = ExtResource("3_u7p7l")
+metadata/_custom_type_script = "uid://bppj66av8j7s0"
+
+[node name="CollisionShape2D" parent="." index="7"]
+position = Vector2(-1, -0.5)
+
+[node name="CollisionShape2D" parent="Area2D" index="0"]
+position = Vector2(4, 2)

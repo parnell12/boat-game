@@ -1,0 +1,12 @@
+[gd_scene load_steps=3 format=3 uid="uid://58lim1bmhfhi"]
+
+[ext_resource type="PackedScene" uid="uid://dhd0fp1x6yhuo" path="res://premade scenes/Ship Guns/Scenes/gun_template.tscn" id="1_0tvbm"]
+[ext_resource type="Texture2D" uid="uid://c7wpbojhjp2wg" path="res://QF 4.7-inch Mk IX.png" id="2_c7hyr"]
+
+[node name="QF 4_7-inch Mk IX Naval Gun" instance=ExtResource("1_0tvbm")]
+loadTime = 4.0
+
+[node name="Sprite2D" parent="." index="1"]
+rotation = -0.000382608
+scale = Vector2(0.01, 0.01)
+texture = ExtResource("2_c7hyr")

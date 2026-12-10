@@ -1,0 +1,52 @@
+[gd_resource type="Resource" script_class="ShipCharacteristics" load_steps=14 format=3 uid="uid://d1q8yh8hiq8af"]
+
+[ext_resource type="Script" uid="uid://duvm0fl1erpyp" path="res://aa_gun_resource.gd" id="1_ioaf3"]
+[ext_resource type="Resource" uid="uid://boik8aov8udpa" path="res://premade scenes/Ship aa Guns/aa_resources/Breda 20 65 mod 35.tres" id="2_ti2nb"]
+[ext_resource type="Resource" uid="uid://bs7cdh6l6og04" path="res://premade scenes/Ship bodies/Bodyresources/DDs/Soldati_class_DD.tres" id="3_043wo"]
+[ext_resource type="Script" uid="uid://dmglhvv3rojp1" path="res://depthcharge_launcher_res.gd" id="4_updn1"]
+[ext_resource type="Script" uid="uid://deiws6vdc6wc3" path="res://gun_turret.gd" id="4_yqw1m"]
+[ext_resource type="Script" uid="uid://daoexbdri68tn" path="res://SquadronRes.gd" id="6_byykl"]
+[ext_resource type="Script" uid="uid://b1gxbjuk8jakc" path="res://premade scenes/ship_characteristics.gd" id="8_4tgxs"]
+[ext_resource type="Script" uid="uid://4p2f24yk28td" path="res://torpedo_tube_resource.gd" id="9_a81u0"]
+[ext_resource type="PackedScene" uid="uid://bgjochffstno5" path="res://torpedo_tube.tscn" id="10_wdk0h"]
+
+[sub_resource type="Resource" id="Resource_0c3ve"]
+script = ExtResource("9_a81u0")
+template = ExtResource("10_wdk0h")
+position = Vector2(-5, 0)
+angle_deg = -90
+metadata/_custom_type_script = "uid://4p2f24yk28td"
+
+[sub_resource type="Resource" id="Resource_tlqf6"]
+script = ExtResource("9_a81u0")
+template = ExtResource("10_wdk0h")
+position = Vector2(-5, 0)
+angle_deg = -90
+metadata/_custom_type_script = "uid://4p2f24yk28td"
+
+[sub_resource type="Resource" id="Resource_fj3dg"]
+script = ExtResource("9_a81u0")
+template = ExtResource("10_wdk0h")
+position = Vector2(5, 0)
+angle_deg = 90
+metadata/_custom_type_script = "uid://4p2f24yk28td"
+
+[sub_resource type="Resource" id="Resource_5sh55"]
+script = ExtResource("9_a81u0")
+template = ExtResource("10_wdk0h")
+position = Vector2(5, 0)
+angle_deg = 90
+metadata/_custom_type_script = "uid://4p2f24yk28td"
+
+[resource]
+script = ExtResource("8_4tgxs")
+body = ExtResource("3_043wo")
+gunTurrets = Array[ExtResource("4_yqw1m")]([])
+aaguns = Array[ExtResource("1_ioaf3")]([ExtResource("2_ti2nb"), ExtResource("2_ti2nb"), ExtResource("2_ti2nb"), ExtResource("2_ti2nb"), ExtResource("2_ti2nb"), ExtResource("2_ti2nb"), ExtResource("2_ti2nb"), ExtResource("2_ti2nb")])
+torpedoTubes = Array[ExtResource("9_a81u0")]([SubResource("Resource_0c3ve"), SubResource("Resource_tlqf6"), SubResource("Resource_fj3dg"), SubResource("Resource_5sh55")])
+startingPlanes = Array[ExtResource("6_byykl")]([])
+depthChargeLaunchers = Array[ExtResource("4_updn1")]([])
+name = "Camicia Nera"
+shipType = "DD"
+team = 0
+metadata/_custom_type_script = "uid://b1gxbjuk8jakc"

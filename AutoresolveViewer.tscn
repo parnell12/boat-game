@@ -1,0 +1,55 @@
+[gd_scene load_steps=2 format=3 uid="uid://07x8tgn70tex"]
+
+[ext_resource type="Script" uid="uid://b48cjtmd0uv6m" path="res://autoresolveViewer.gd" id="1_yyo5n"]
+
+[node name="Control" type="Control" node_paths=PackedStringArray("_label", "_scroll")]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_yyo5n")
+skip_button_path = NodePath("Panel/Button")
+_label = NodePath("ScrollContainer/RichTextLabel")
+_scroll = NodePath("ScrollContainer")
+
+[node name="Panel" type="Panel" parent="."]
+modulate = Color(0.262745, 1, 1, 1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Button" type="Button" parent="Panel"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.911
+anchor_top = 0.875
+anchor_right = 0.976
+anchor_bottom = 0.94
+offset_left = -0.472046
+offset_top = -6.10352e-05
+offset_right = -0.352051
+offset_bottom = -0.120056
+text = "Skip"
+
+[node name="ScrollContainer" type="ScrollContainer" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 41.0
+offset_top = 43.0
+offset_right = -203.0
+offset_bottom = -55.0
+
+[node name="RichTextLabel" type="RichTextLabel" parent="ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+bbcode_enabled = true
+fit_content = true

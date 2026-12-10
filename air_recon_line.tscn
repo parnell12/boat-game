@@ -1,0 +1,54 @@
+[gd_scene load_steps=2 format=3 uid="uid://bai4mj8frxb03"]
+
+[ext_resource type="Script" uid="uid://015l8c6d1rib" path="res://air_recon_line.gd" id="1_bjsck"]
+
+[node name="AirReconLine" type="Button"]
+custom_minimum_size = Vector2(0, 80)
+offset_right = 154.0
+offset_bottom = 80.0
+script = ExtResource("1_bjsck")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="Button" type="RichTextLabel" parent="MarginContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Mid tyrennian"
+
+[node name="Button2" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer"]
+layout_direction = 2
+layout_mode = 2
+text = "X"
+
+[node name="Control" type="Control" parent="MarginContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="OptionButton" type="OptionButton" parent="MarginContainer/VBoxContainer/HBoxContainer2"]
+layout_direction = 2
+layout_mode = 2
+selected = 0
+item_count = 3
+popup/item_0/text = "Once"
+popup/item_0/id = 1
+popup/item_1/text = "Constant"
+popup/item_1/id = 0
+popup/item_2/text = "Daily"
+popup/item_2/id = 2
+
+[connection signal="pressed" from="MarginContainer/VBoxContainer/HBoxContainer/Button2" to="." method="_on_cancel_pressed"]
+[connection signal="item_selected" from="MarginContainer/VBoxContainer/HBoxContainer2/OptionButton" to="." method="_on_frequency_selected"]

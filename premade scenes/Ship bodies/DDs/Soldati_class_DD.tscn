@@ -1,0 +1,21 @@
+[gd_scene load_steps=4 format=3 uid="uid://b512glcxt6rfi"]
+
+[ext_resource type="PackedScene" uid="uid://bk5fmbi8mv50v" path="res://premade scenes/Ship bodies/ShipTemplate.tscn" id="1_k37sp"]
+[ext_resource type="Script" uid="uid://2yapk3e1c0io" path="res://ai_captain.gd" id="2_h5jfw"]
+[ext_resource type="Texture2D" uid="uid://masgnbhojk5i" path="res://premade scenes/Ship bodies/BodyAssets/Soldati top down.png" id="2_k37sp"]
+
+[node name="ShipTemplate" node_paths=PackedStringArray("selection_sprites") instance=ExtResource("1_k37sp")]
+mass = 2.0
+script = ExtResource("2_h5jfw")
+selection_sprites = []
+ShipSimpleDrawing = null
+shipSideDrawing = null
+
+[node name="MainSprite" parent="." index="0"]
+position = Vector2(2.17323, 3.10461)
+rotation = 1.5708
+scale = Vector2(0.627092, 0.569107)
+texture = ExtResource("2_k37sp")
+
+[node name="CollisionShape2D" parent="." index="6"]
+position = Vector2(1, 1)

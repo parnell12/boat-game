@@ -1,0 +1,24 @@
+[gd_scene load_steps=5 format=3 uid="uid://df1pi1c28v3w5"]
+
+[ext_resource type="Script" uid="uid://dqiehfdyo3fi2" path="res://plane_squadron_coordinator.gd" id="1_apaiv"]
+[ext_resource type="Script" uid="uid://qev0rgyuhs3m" path="res://squadron_attack_run_state.gd" id="2_j80vm"]
+[ext_resource type="Script" uid="uid://bg33q8wedmqpv" path="res://cap_state.gd" id="3_8uua8"]
+[ext_resource type="Script" uid="uid://brf3lbn4r6ha8" path="res://move_to_state.gd" id="4_q4xmt"]
+
+[node name="PlaneSquadronCoordinator" type="Node2D"]
+script = ExtResource("1_apaiv")
+
+[node name="States" type="Node" parent="."]
+
+[node name="AttackRunState" type="Node" parent="States"]
+script = ExtResource("2_j80vm")
+
+[node name="EscortingState" type="Node" parent="States"]
+
+[node name="CAPState" type="Node" parent="States"]
+script = ExtResource("3_8uua8")
+
+[node name="MoveToState" type="Node" parent="States"]
+script = ExtResource("4_q4xmt")
+
+[node name="ReturnToCarrierState" type="Node" parent="States"]

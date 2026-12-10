@@ -1,0 +1,58 @@
+[gd_scene load_steps=7 format=3 uid="uid://c2427vmiav8es"]
+
+[ext_resource type="Script" uid="uid://bdo2s2fe12gxc" path="res://submarine.gd" id="1_oq848"]
+[ext_resource type="Texture2D" uid="uid://cuekwb40lfmkd" path="res://stretch destro.png" id="5_3atuy"]
+[ext_resource type="Script" uid="uid://h7u3mawh0tmv" path="res://addons/Arrow2D/Arrow2D.gd" id="6_xcsu5"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_10pn0"]
+radius = 22625.5
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jtd2c"]
+size = Vector2(28, 149)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_blw4y"]
+size = Vector2(211, 280)
+
+[node name="ShipTemplate" type="RigidBody2D"]
+input_pickable = true
+mass = 30.0
+gravity_scale = 0.0
+script = ExtResource("1_oq848")
+
+[node name="MainSprite" type="Sprite2D" parent="."]
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("5_3atuy")
+flip_v = true
+
+[node name="MoveTargetArrow" type="Node2D" parent="."]
+visible = false
+script = ExtResource("6_xcsu5")
+width = 8
+end_offset = 5.0
+max_length = 400.0
+metadata/_custom_type_script = "uid://h7u3mawh0tmv"
+
+[node name="FiringRangeZone" type="Area2D" parent="."]
+collision_layer = 0
+input_pickable = false
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FiringRangeZone"]
+shape = SubResource("CircleShape2D_10pn0")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 1)
+shape = SubResource("RectangleShape2D_jtd2c")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(0, 2)
+shape = SubResource("RectangleShape2D_blw4y")
+
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]
+[connection signal="body_entered" from="FiringRangeZone" to="." method="_on_firing_range_zone_body_entered"]
+[connection signal="body_exited" from="FiringRangeZone" to="." method="_on_firing_range_zone_body_exited"]
+[connection signal="mouse_entered" from="Area2D" to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="Area2D" to="." method="_on_mouse_exited"]

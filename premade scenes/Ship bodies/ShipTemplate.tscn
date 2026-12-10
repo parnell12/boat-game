@@ -1,0 +1,102 @@
+[gd_scene load_steps=11 format=3 uid="uid://bk5fmbi8mv50v"]
+
+[ext_resource type="Script" uid="uid://b1bpnwttu5nid" path="res://ship_template.gd" id="1_5tnmv"]
+[ext_resource type="Texture2D" uid="uid://ptqw6svcwag" path="res://premade scenes/Ship bodies/BodyAssets/QE class BB base.png" id="2_0bdle"]
+[ext_resource type="Script" uid="uid://h7u3mawh0tmv" path="res://addons/Arrow2D/Arrow2D.gd" id="2_10pn0"]
+[ext_resource type="Texture2D" uid="uid://b4i4tjqppwrbw" path="res://Silhouette side view.png" id="3_3cing"]
+[ext_resource type="Texture2D" uid="uid://cuekwb40lfmkd" path="res://stretch destro.png" id="3_v4iuh"]
+
+[sub_resource type="Gradient" id="Gradient_ii8tt"]
+offsets = PackedFloat32Array(0, 0.558333, 1)
+colors = PackedColorArray(1, 1, 1, 0, 0.207843, 0.670588, 0.286275, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_5fe4w"]
+gradient = SubResource("Gradient_ii8tt")
+fill_from = Vector2(1, 1)
+fill_to = Vector2(0, 0)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_10pn0"]
+radius = 22625.5
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jtd2c"]
+size = Vector2(22, 216)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_blw4y"]
+size = Vector2(262, 464)
+
+[node name="ShipTemplate" type="RigidBody2D" node_paths=PackedStringArray("selection_sprites")]
+input_pickable = true
+mass = 30.0
+gravity_scale = 0.0
+script = ExtResource("1_5tnmv")
+selection_sprites = [NodePath("Selection"), NodePath("Selection2")]
+ShipSimpleDrawing = ExtResource("2_0bdle")
+shipSideDrawing = ExtResource("3_3cing")
+
+[node name="MainSprite" type="Sprite2D" parent="."]
+z_index = 1
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("3_v4iuh")
+flip_v = true
+
+[node name="MoveTargetArrow" type="Node2D" parent="."]
+visible = false
+script = ExtResource("2_10pn0")
+width = 8
+end_offset = 5.0
+max_length = 400.0
+metadata/_custom_type_script = "uid://h7u3mawh0tmv"
+
+[node name="Selection" type="Sprite2D" parent="."]
+visible = false
+scale = Vector2(4, 4)
+texture = SubResource("GradientTexture2D_5fe4w")
+
+[node name="Selection2" type="Sprite2D" parent="."]
+visible = false
+rotation = 1.5708
+scale = Vector2(4, 4)
+texture = SubResource("GradientTexture2D_5fe4w")
+
+[node name="FiringRangeZone" type="Area2D" parent="."]
+visible = false
+collision_layer = 0
+input_pickable = false
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FiringRangeZone"]
+shape = SubResource("CircleShape2D_10pn0")
+
+[node name="AAFiringRangeZone" type="Area2D" parent="."]
+visible = false
+collision_layer = 0
+input_pickable = false
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AAFiringRangeZone"]
+shape = SubResource("CircleShape2D_10pn0")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 1)
+shape = SubResource("RectangleShape2D_jtd2c")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(-4, 6)
+shape = SubResource("RectangleShape2D_blw4y")
+
+[node name="Label" type="Label" parent="."]
+offset_left = 33.0
+offset_top = -9.0
+offset_right = 73.0
+offset_bottom = 14.0
+
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]
+[connection signal="body_entered" from="FiringRangeZone" to="." method="_on_firing_range_zone_body_entered"]
+[connection signal="body_exited" from="FiringRangeZone" to="." method="_on_firing_range_zone_body_exited"]
+[connection signal="area_entered" from="AAFiringRangeZone" to="." method="_on_aa_firing_range_zone_area_entered"]
+[connection signal="area_exited" from="AAFiringRangeZone" to="." method="_on_aa_firing_range_zone_area_exited"]
+[connection signal="mouse_entered" from="Area2D" to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="Area2D" to="." method="_on_mouse_exited"]

@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3 uid="uid://cmacp2aowa165"]
+
+[ext_resource type="Script" uid="uid://c8omoao6r4aiw" path="res://aa_shell.gd" id="1_tk1jw"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_4vyx2"]
+
+[node name="AA Shell" type="Sprite2D"]
+z_index = 6
+scale = Vector2(46, 11)
+texture = SubResource("PlaceholderTexture2D_4vyx2")
+script = ExtResource("1_tk1jw")
+damage = 3.0
+speed = 700.0

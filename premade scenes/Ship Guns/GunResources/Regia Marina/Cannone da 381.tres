@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="Gun_resource" load_steps=4 format=3 uid="uid://cieqdf4yx4cbf"]
+
+[ext_resource type="Script" uid="uid://5nuriyjmhw3w" path="res://shipGunResource.gd" id="1_cstwi"]
+[ext_resource type="Resource" uid="uid://b3tdpoi2pis6q" path="res://premade scenes/Ship Gun Shells/ShellResources/15inch.tres" id="2_jb8qt"]
+[ext_resource type="PackedScene" uid="uid://bjdfptfv6gqiv" path="res://premade scenes/Ship Guns/Scenes/Regia Marina/Cannone da 381 50 Ansaldo M1934.tscn" id="3_cstwi"]
+
+[resource]
+script = ExtResource("1_cstwi")
+template = ExtResource("3_cstwi")
+maxElevation = 35
+elevationSpeed = 0.1
+muzzleVeloity = 860.0
+loadTime = null
+shell = ExtResource("2_jb8qt")
+powervalue = 2.0
+metadata/_custom_type_script = "uid://5nuriyjmhw3w"

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="torpedo_tube_res" load_steps=3 format=3 uid="uid://bol6jebast3sq"]
+
+[ext_resource type="Script" uid="uid://4p2f24yk28td" path="res://torpedo_tube_resource.gd" id="1_kjyvd"]
+[ext_resource type="PackedScene" uid="uid://bgjochffstno5" path="res://torpedo_tube.tscn" id="2_4p416"]
+
+[resource]
+script = ExtResource("1_kjyvd")
+template = ExtResource("2_4p416")
+position = Vector2(0, 0)
+angle_deg = 0
+metadata/_custom_type_script = "uid://4p2f24yk28td"

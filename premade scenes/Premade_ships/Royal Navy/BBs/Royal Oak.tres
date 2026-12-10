@@ -1,0 +1,215 @@
+[gd_resource type="Resource" script_class="ShipCharacteristics" load_steps=33 format=3 uid="uid://en6ni8swl0ca"]
+
+[ext_resource type="Script" uid="uid://duvm0fl1erpyp" path="res://aa_gun_resource.gd" id="1_0mt8r"]
+[ext_resource type="Resource" uid="uid://e5me3wtrq6tm" path="res://premade scenes/Ship aa Guns/aa_resources/QF 2 pounder.tres" id="2_qrqq7"]
+[ext_resource type="Resource" uid="uid://baxk00gy0c5ui" path="res://premade scenes/Ship bodies/Bodyresources/BBs/Revenge_class_BB.tres" id="3_pfms8"]
+[ext_resource type="Script" uid="uid://dmglhvv3rojp1" path="res://depthcharge_launcher_res.gd" id="4_fw1hn"]
+[ext_resource type="Script" uid="uid://deiws6vdc6wc3" path="res://gun_turret.gd" id="4_pbvyc"]
+[ext_resource type="Script" uid="uid://5nuriyjmhw3w" path="res://shipGunResource.gd" id="5_nui8x"]
+[ext_resource type="Resource" uid="uid://drk1eg0fxw8d6" path="res://premade scenes/Ship Guns/GunResources/Royal Navy/BL_15Inch mki.tres" id="6_vigt0"]
+[ext_resource type="PackedScene" uid="uid://bfkin6f5u231u" path="res://premade scenes/turret.tscn" id="7_unxin"]
+[ext_resource type="Resource" uid="uid://b6eil6pvjyyxh" path="res://premade scenes/Ship Guns/GunResources/Royal Navy/BL_6Inch_mk_xiii.tres" id="8_4vwl2"]
+[ext_resource type="Script" uid="uid://b1gxbjuk8jakc" path="res://premade scenes/ship_characteristics.gd" id="9_qf2c2"]
+[ext_resource type="Script" uid="uid://daoexbdri68tn" path="res://SquadronRes.gd" id="10_syqtv"]
+[ext_resource type="Script" uid="uid://4p2f24yk28td" path="res://torpedo_tube_resource.gd" id="11_mr14g"]
+[ext_resource type="PackedScene" uid="uid://b5k0xwkt7fpgs" path="res://torpedo.tscn" id="12_p81w1"]
+
+[sub_resource type="Resource" id="Resource_e3y5e"]
+script = ExtResource("4_pbvyc")
+template = ExtResource("7_unxin")
+guns = Array[ExtResource("5_nui8x")]([ExtResource("6_vigt0"), ExtResource("6_vigt0")])
+position = Vector2(0, -30)
+min_rotation = 60
+max_rotation = 300
+rotationChangeSpeed = 0.02
+metadata/_custom_type_script = "uid://deiws6vdc6wc3"
+
+[sub_resource type="Resource" id="Resource_fycai"]
+script = ExtResource("4_pbvyc")
+template = ExtResource("7_unxin")
+guns = Array[ExtResource("5_nui8x")]([ExtResource("6_vigt0"), ExtResource("6_vigt0")])
+position = Vector2(0, 30)
+min_rotation = -120
+max_rotation = 120
+rotationChangeSpeed = 0.02
+metadata/_custom_type_script = "uid://deiws6vdc6wc3"
+
+[sub_resource type="Resource" id="Resource_dnxn3"]
+script = ExtResource("4_pbvyc")
+template = ExtResource("7_unxin")
+guns = Array[ExtResource("5_nui8x")]([ExtResource("6_vigt0"), ExtResource("6_vigt0")])
+position = Vector2(0, 20)
+min_rotation = -120
+max_rotation = 120
+rotationChangeSpeed = 0.02
+metadata/_custom_type_script = "uid://deiws6vdc6wc3"
+
+[sub_resource type="Resource" id="Resource_s1ufh"]
+script = ExtResource("4_pbvyc")
+template = ExtResource("7_unxin")
+guns = Array[ExtResource("5_nui8x")]([ExtResource("6_vigt0"), ExtResource("6_vigt0")])
+position = Vector2(0, -20)
+min_rotation = 60
+max_rotation = 300
+rotationChangeSpeed = 0.02
+metadata/_custom_type_script = "uid://deiws6vdc6wc3"
+
+[sub_resource type="Resource" id="Resource_k0i6v"]
+script = ExtResource("4_pbvyc")
+template = ExtResource("7_unxin")
+guns = Array[ExtResource("5_nui8x")]([ExtResource("8_4vwl2")])
+position = Vector2(-5, 0)
+min_rotation = 0
+max_rotation = 0
+rotationChangeSpeed = 0.2
+metadata/_custom_type_script = "uid://deiws6vdc6wc3"
+
+[sub_resource type="Resource" id="Resource_r13nm"]
+script = ExtResource("4_pbvyc")
+template = ExtResource("7_unxin")
+guns = Array[ExtResource("5_nui8x")]([ExtResource("8_4vwl2")])
+position = Vector2(5, 0)
+min_rotation = 0
+max_rotation = 0
+rotationChangeSpeed = 0.2
+metadata/_custom_type_script = "uid://deiws6vdc6wc3"
+
+[sub_resource type="Resource" id="Resource_l28e7"]
+script = ExtResource("4_pbvyc")
+template = ExtResource("7_unxin")
+guns = Array[ExtResource("5_nui8x")]([ExtResource("8_4vwl2")])
+position = Vector2(0, 45)
+min_rotation = 0
+max_rotation = 0
+rotationChangeSpeed = 0.2
+metadata/_custom_type_script = "uid://deiws6vdc6wc3"
+
+[sub_resource type="Resource" id="Resource_6ve4b"]
+script = ExtResource("4_pbvyc")
+template = ExtResource("7_unxin")
+guns = Array[ExtResource("5_nui8x")]([ExtResource("8_4vwl2")])
+position = Vector2(10, 0)
+min_rotation = 0
+max_rotation = 0
+rotationChangeSpeed = 0.2
+metadata/_custom_type_script = "uid://deiws6vdc6wc3"
+
+[sub_resource type="Resource" id="Resource_qjsxb"]
+script = ExtResource("4_pbvyc")
+template = ExtResource("7_unxin")
+guns = Array[ExtResource("5_nui8x")]([ExtResource("8_4vwl2")])
+position = Vector2(-10, 0)
+min_rotation = 0
+max_rotation = 0
+rotationChangeSpeed = 0.2
+metadata/_custom_type_script = "uid://deiws6vdc6wc3"
+
+[sub_resource type="Resource" id="Resource_n2c5v"]
+script = ExtResource("4_pbvyc")
+template = ExtResource("7_unxin")
+guns = Array[ExtResource("5_nui8x")]([ExtResource("8_4vwl2")])
+position = Vector2(0, 30)
+min_rotation = 0
+max_rotation = 0
+rotationChangeSpeed = 0.2
+metadata/_custom_type_script = "uid://deiws6vdc6wc3"
+
+[sub_resource type="Resource" id="Resource_7r1xl"]
+script = ExtResource("4_pbvyc")
+template = ExtResource("7_unxin")
+guns = Array[ExtResource("5_nui8x")]([ExtResource("8_4vwl2")])
+position = Vector2(5, 30)
+min_rotation = 0
+max_rotation = 0
+rotationChangeSpeed = 0.2
+metadata/_custom_type_script = "uid://deiws6vdc6wc3"
+
+[sub_resource type="Resource" id="Resource_pnjs5"]
+script = ExtResource("4_pbvyc")
+template = ExtResource("7_unxin")
+guns = Array[ExtResource("5_nui8x")]([ExtResource("8_4vwl2")])
+position = Vector2(-5, 30)
+min_rotation = 0
+max_rotation = 0
+rotationChangeSpeed = 0.2
+metadata/_custom_type_script = "uid://deiws6vdc6wc3"
+
+[sub_resource type="Resource" id="Resource_bm477"]
+script = ExtResource("4_pbvyc")
+template = ExtResource("7_unxin")
+guns = Array[ExtResource("5_nui8x")]([ExtResource("8_4vwl2")])
+position = Vector2(5, -30)
+min_rotation = 0
+max_rotation = 0
+rotationChangeSpeed = 0.2
+metadata/_custom_type_script = "uid://deiws6vdc6wc3"
+
+[sub_resource type="Resource" id="Resource_pdewm"]
+script = ExtResource("4_pbvyc")
+template = ExtResource("7_unxin")
+guns = Array[ExtResource("5_nui8x")]([ExtResource("8_4vwl2")])
+position = Vector2(-5, -30)
+min_rotation = 0
+max_rotation = 0
+rotationChangeSpeed = 0.2
+metadata/_custom_type_script = "uid://deiws6vdc6wc3"
+
+[sub_resource type="Resource" id="Resource_1ghvq"]
+script = ExtResource("4_pbvyc")
+template = ExtResource("7_unxin")
+guns = Array[ExtResource("5_nui8x")]([ExtResource("8_4vwl2")])
+position = Vector2(0, -30)
+min_rotation = 0
+max_rotation = 0
+rotationChangeSpeed = 0.2
+metadata/_custom_type_script = "uid://deiws6vdc6wc3"
+
+[sub_resource type="Resource" id="Resource_ysqme"]
+script = ExtResource("4_pbvyc")
+template = ExtResource("7_unxin")
+guns = Array[ExtResource("5_nui8x")]([ExtResource("8_4vwl2")])
+position = Vector2(5, -45)
+min_rotation = 0
+max_rotation = 0
+rotationChangeSpeed = 0.2
+metadata/_custom_type_script = "uid://deiws6vdc6wc3"
+
+[sub_resource type="Resource" id="Resource_x03do"]
+script = ExtResource("4_pbvyc")
+template = ExtResource("7_unxin")
+guns = Array[ExtResource("5_nui8x")]([ExtResource("8_4vwl2")])
+position = Vector2(0, -60)
+min_rotation = 0
+max_rotation = 0
+rotationChangeSpeed = 0.2
+metadata/_custom_type_script = "uid://deiws6vdc6wc3"
+
+[sub_resource type="Resource" id="Resource_jkujp"]
+script = ExtResource("4_pbvyc")
+template = ExtResource("7_unxin")
+guns = Array[ExtResource("5_nui8x")]([ExtResource("8_4vwl2")])
+position = Vector2(0, 60)
+min_rotation = 0
+max_rotation = 0
+rotationChangeSpeed = 0.2
+metadata/_custom_type_script = "uid://deiws6vdc6wc3"
+
+[sub_resource type="Resource" id="Resource_nxjpf"]
+script = ExtResource("11_mr14g")
+template = ExtResource("12_p81w1")
+position = Vector2(0, 0)
+angle_deg = 0
+metadata/_custom_type_script = "uid://4p2f24yk28td"
+
+[resource]
+script = ExtResource("9_qf2c2")
+body = ExtResource("3_pfms8")
+gunTurrets = Array[ExtResource("4_pbvyc")]([SubResource("Resource_e3y5e"), SubResource("Resource_fycai"), SubResource("Resource_dnxn3"), SubResource("Resource_s1ufh"), SubResource("Resource_k0i6v"), SubResource("Resource_r13nm"), SubResource("Resource_l28e7"), SubResource("Resource_6ve4b"), SubResource("Resource_qjsxb"), SubResource("Resource_n2c5v"), SubResource("Resource_7r1xl"), SubResource("Resource_pnjs5"), SubResource("Resource_bm477"), SubResource("Resource_pdewm"), SubResource("Resource_1ghvq"), SubResource("Resource_ysqme"), SubResource("Resource_x03do"), SubResource("Resource_jkujp")])
+aaguns = Array[ExtResource("1_0mt8r")]([ExtResource("2_qrqq7"), ExtResource("2_qrqq7")])
+torpedoTubes = Array[ExtResource("11_mr14g")]([SubResource("Resource_nxjpf"), SubResource("Resource_nxjpf"), SubResource("Resource_nxjpf")])
+startingPlanes = Array[ExtResource("10_syqtv")]([])
+depthChargeLaunchers = Array[ExtResource("4_fw1hn")]([])
+name = "Resolution"
+shipType = "BB"
+team = 1
+metadata/_custom_type_script = "uid://b1gxbjuk8jakc"

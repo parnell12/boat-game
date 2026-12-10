@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ManufacturerTechTree" load_steps=3 format=3 uid="uid://crk8vrfnxx4sg"]
+
+[ext_resource type="Script" uid="uid://d1nysgnafmypp" path="res://tech_node.gd" id="1_celj3"]
+[ext_resource type="Script" uid="uid://bvfl143udox67" path="res://manufacturer_tech_tree.gd" id="2_b5pc4"]
+
+[resource]
+script = ExtResource("2_b5pc4")
+manufacturer_name = "Tizard Mission"
+nodes = Array[ExtResource("1_celj3")]([])
+metadata/_custom_type_script = "uid://bvfl143udox67"

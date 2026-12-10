@@ -1,0 +1,17 @@
+[gd_scene load_steps=3 format=3 uid="uid://c1qh42ipaynrh"]
+
+[ext_resource type="Texture2D" uid="uid://dkf636two0fui" path="res://battle.png" id="1_81d68"]
+[ext_resource type="Script" uid="uid://d3ldq4x21jbi8" path="res://potentialConflict.gd" id="2_va87f"]
+
+[node name="PotentialConflict" type="TextureButton"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -128.0
+offset_bottom = 376.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.1, 0.1)
+texture_normal = ExtResource("1_81d68")
+flip_h = true
+script = ExtResource("2_va87f")

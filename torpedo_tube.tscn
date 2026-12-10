@@ -1,0 +1,8 @@
+[gd_scene load_steps=3 format=3 uid="uid://bgjochffstno5"]
+
+[ext_resource type="Script" uid="uid://da1culx27bkft" path="res://torpedo_tube.gd" id="1_answy"]
+[ext_resource type="PackedScene" uid="uid://b5k0xwkt7fpgs" path="res://torpedo.tscn" id="2_qy6mp"]
+
+[node name="TorpedoTube" type="Node2D"]
+script = ExtResource("1_answy")
+torpedo_scene = ExtResource("2_qy6mp")

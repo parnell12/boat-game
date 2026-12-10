@@ -1,0 +1,87 @@
+[gd_scene load_steps=10 format=3 uid="uid://bxg4r7c08xuhc"]
+
+[ext_resource type="Script" uid="uid://c33epj0mxc8ll" path="res://UI/ship_roster_line.gd" id="1_4lhob"]
+
+[sub_resource type="Gradient" id="Gradient_buna3"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_4pd7d"]
+gradient = SubResource("Gradient_buna3")
+width = 20
+height = 50
+
+[sub_resource type="Gradient" id="Gradient_gwlh6"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_nfk8l"]
+gradient = SubResource("Gradient_gwlh6")
+width = 20
+height = 50
+
+[sub_resource type="Gradient" id="Gradient_c35it"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_nomgv"]
+gradient = SubResource("Gradient_c35it")
+width = 20
+height = 50
+
+[sub_resource type="Gradient" id="Gradient_0ttsj"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_buna3"]
+gradient = SubResource("Gradient_0ttsj")
+width = 200
+height = 50
+
+[node name="VBoxContainer" type="VBoxContainer"]
+size_flags_vertical = 2
+script = ExtResource("1_4lhob")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
+custom_minimum_size = Vector2(200, 0)
+layout_direction = 2
+layout_mode = 2
+size_flags_vertical = 0
+
+[node name="MarginContainer2" type="MarginContainer" parent="HBoxContainer"]
+layout_mode = 2
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="HBoxContainer/MarginContainer2"]
+custom_minimum_size = Vector2(15, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+fill_mode = 3
+texture_under = SubResource("GradientTexture2D_4pd7d")
+texture_over = SubResource("GradientTexture2D_nfk8l")
+texture_progress = SubResource("GradientTexture2D_nomgv")
+
+[node name="ShipSideImage" type="TextureRect" parent="HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 0
+texture = SubResource("GradientTexture2D_buna3")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="ShipClass" type="RichTextLabel" parent="HBoxContainer"]
+layout_mode = 2
+
+[node name="ShipName" type="RichTextLabel" parent="HBoxContainer"]
+custom_minimum_size = Vector2(75, 0)
+layout_mode = 2
+text = "in fleet"
+vertical_alignment = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="HBoxContainer"]
+custom_minimum_size = Vector2(60, 0)
+layout_mode = 2
+
+[node name="Button" type="Button" parent="HBoxContainer/MarginContainer"]
+custom_minimum_size = Vector2(25, 25)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="Control" type="Control" parent="HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="CheckBox" type="CheckBox" parent="HBoxContainer"]
+layout_mode = 2

@@ -1,0 +1,74 @@
+[gd_scene load_steps=7 format=3 uid="uid://bfsckdrtvct8d"]
+
+[ext_resource type="Script" uid="uid://2yapk3e1c0io" path="res://ai_captain.gd" id="1_xajuh"]
+[ext_resource type="Texture2D" uid="uid://rj07dw0x37yt" path="res://premade scenes/Ship bodies/BodyAssets/Littorio_class_battleship.png" id="2_n7h47"]
+[ext_resource type="Script" uid="uid://h7u3mawh0tmv" path="res://addons/Arrow2D/Arrow2D.gd" id="6_dk6cv"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_10pn0"]
+radius = 22625.5
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jtd2c"]
+size = Vector2(38, 352)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_blw4y"]
+size = Vector2(262, 464)
+
+[node name="ShipTemplate" type="RigidBody2D"]
+input_pickable = true
+mass = 45.0
+gravity_scale = 0.0
+script = ExtResource("1_xajuh")
+
+[node name="MainSprite" type="Sprite2D" parent="."]
+rotation = 1.5708
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("2_n7h47")
+flip_v = true
+
+[node name="MoveTargetArrow" type="Node2D" parent="."]
+visible = false
+script = ExtResource("6_dk6cv")
+width = 8
+end_offset = 5.0
+max_length = 400.0
+metadata/_custom_type_script = "uid://h7u3mawh0tmv"
+
+[node name="FiringRangeZone" type="Area2D" parent="."]
+collision_layer = 0
+input_pickable = false
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FiringRangeZone"]
+shape = SubResource("CircleShape2D_10pn0")
+
+[node name="AAFiringRangeZone" type="Area2D" parent="."]
+collision_layer = 0
+input_pickable = false
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AAFiringRangeZone"]
+shape = SubResource("CircleShape2D_10pn0")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_jtd2c")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(0, 2)
+shape = SubResource("RectangleShape2D_blw4y")
+
+[node name="Label" type="Label" parent="."]
+offset_left = 65.0
+offset_top = -1.0
+offset_right = 105.0
+offset_bottom = 22.0
+
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]
+[connection signal="body_entered" from="FiringRangeZone" to="." method="_on_firing_range_zone_body_entered"]
+[connection signal="body_exited" from="FiringRangeZone" to="." method="_on_firing_range_zone_body_exited"]
+[connection signal="area_entered" from="AAFiringRangeZone" to="." method="_on_aa_firing_range_zone_area_entered"]
+[connection signal="area_exited" from="AAFiringRangeZone" to="." method="_on_aa_firing_range_zone_area_exited"]
+[connection signal="mouse_entered" from="Area2D" to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="Area2D" to="." method="_on_mouse_exited"]

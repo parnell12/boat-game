@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ship_body_res" load_steps=3 format=3 uid="uid://dqchbkrvny8qv"]
+
+[ext_resource type="Script" uid="uid://bg7hrojp26x0e" path="res://ShipBodyRes.gd" id="1_flwbv"]
+[ext_resource type="PackedScene" uid="uid://b366qv6mauhpy" path="res://premade scenes/Ship bodies/CAs/Trento_Class_CA.tscn" id="2_tq332"]
+
+[resource]
+script = ExtResource("1_flwbv")
+maxSpeed = 14
+maxPower = 1100
+hull_drag_forward = 25
+hull_drag_side = 200
+rudder_effectiveness = 0.3
+align_strength = 10.0
+angular_damping_coeff = 50.0
+template = ExtResource("2_tq332")
+length = 195
+metadata/_custom_type_script = "uid://bg7hrojp26x0e"

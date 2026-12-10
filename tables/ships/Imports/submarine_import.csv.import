@@ -1,0 +1,17 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://d0instfd5e75r"
+
+[deps]
+
+files=["res://tables/ships/Imports/submarine_import.maxSpeed.translation", "res://tables/ships/Imports/submarine_import.submerged.translation", "res://tables/ships/Imports/submarine_import.maxPower.translation", "res://tables/ships/Imports/submarine_import.submerged.translation", "res://tables/ships/Imports/submarine_import.hull.translation", "res://tables/ships/Imports/submarine_import.hull.translation", "res://tables/ships/Imports/submarine_import.submerged.translation", "res://tables/ships/Imports/submarine_import.submerged.translation", "res://tables/ships/Imports/submarine_import.rudder.translation", "res://tables/ships/Imports/submarine_import.align.translation", "res://tables/ships/Imports/submarine_import.angular.translation", "res://tables/ships/Imports/submarine_import.template.translation", "res://tables/ships/Imports/submarine_import.length.translation", "res://tables/ships/Imports/submarine_import.mass.translation", "res://tables/ships/Imports/submarine_import.turning radius (m).translation", "res://tables/ships/Imports/submarine_import.main.translation", "res://tables/ships/Imports/submarine_import.side.translation", "res://tables/ships/Imports/submarine_import.submerged.translation"]
+
+source_file="res://tables/ships/Imports/submarine_import.csv"
+dest_files=["res://tables/ships/Imports/submarine_import.maxSpeed.translation", "res://tables/ships/Imports/submarine_import.submerged.translation", "res://tables/ships/Imports/submarine_import.maxPower.translation", "res://tables/ships/Imports/submarine_import.submerged.translation", "res://tables/ships/Imports/submarine_import.hull.translation", "res://tables/ships/Imports/submarine_import.hull.translation", "res://tables/ships/Imports/submarine_import.submerged.translation", "res://tables/ships/Imports/submarine_import.submerged.translation", "res://tables/ships/Imports/submarine_import.rudder.translation", "res://tables/ships/Imports/submarine_import.align.translation", "res://tables/ships/Imports/submarine_import.angular.translation", "res://tables/ships/Imports/submarine_import.template.translation", "res://tables/ships/Imports/submarine_import.length.translation", "res://tables/ships/Imports/submarine_import.mass.translation", "res://tables/ships/Imports/submarine_import.turning radius (m).translation", "res://tables/ships/Imports/submarine_import.main.translation", "res://tables/ships/Imports/submarine_import.side.translation", "res://tables/ships/Imports/submarine_import.submerged.translation"]
+
+[params]
+
+compress=true
+delimiter=0

@@ -1,0 +1,53 @@
+[gd_scene load_steps=4 format=3 uid="uid://b3mpt1g0wfxwv"]
+
+[ext_resource type="Script" uid="uid://dn0n3xhsiwtdu" path="res://addons/ballistics/ballisticsDock.gd" id="1_3ccca"]
+[ext_resource type="Script" uid="uid://batoq052jpscf" path="res://addons/ballistics/gun_list.gd" id="2_e83rv"]
+[ext_resource type="Script" uid="uid://bqc44gygufwxs" path="res://addons/ballistics/shell_list.gd" id="3_mko0b"]
+
+[node name="BallisticsDock" type="VBoxContainer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1.02139, 1.00951)
+size_flags_vertical = 3
+script = ExtResource("1_3ccca")
+
+[node name="Guns" type="Label" parent="."]
+layout_mode = 2
+text = "Guns"
+
+[node name="GunList" type="ItemList" parent="."]
+custom_minimum_size = Vector2(0, 200)
+layout_mode = 2
+size_flags_vertical = 3
+auto_height = true
+script = ExtResource("2_e83rv")
+
+[node name="Shells" type="Label" parent="."]
+layout_mode = 2
+text = "Shells"
+
+[node name="ShellList" type="ItemList" parent="."]
+custom_minimum_size = Vector2(0, 200)
+layout_mode = 2
+size_flags_vertical = 3
+script = ExtResource("3_mko0b")
+
+[node name="AddPairButton" type="Button" parent="."]
+layout_mode = 2
+text = "Add Pair"
+
+[node name="Pairs" type="Label" parent="."]
+layout_mode = 2
+text = "Pais"
+
+[node name="PairList" type="ItemList" parent="."]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="GenerateButton" type="Button" parent="."]
+layout_mode = 2
+text = "Generate Tables"

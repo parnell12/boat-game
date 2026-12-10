@@ -1,0 +1,55 @@
+[gd_resource type="Resource" script_class="ShipCharacteristics" load_steps=17 format=3 uid="uid://cfttbfl46vsne"]
+
+[ext_resource type="Script" uid="uid://duvm0fl1erpyp" path="res://aa_gun_resource.gd" id="1_wmecu"]
+[ext_resource type="Resource" uid="uid://cpexohkc7nn1t" path="res://premade scenes/Ship aa Guns/aa_resources/Škoda 10 cm K10 (AA config).tres" id="2_ooakk"]
+[ext_resource type="Resource" uid="uid://dwin0eieodqen" path="res://premade scenes/Ship aa Guns/aa_resources/Cannone-Mitragliera da 37 54.tres" id="3_qwox3"]
+[ext_resource type="Resource" uid="uid://boik8aov8udpa" path="res://premade scenes/Ship aa Guns/aa_resources/Breda 20 65 mod 35.tres" id="4_st00u"]
+[ext_resource type="Resource" uid="uid://lqciwy83xm4j" path="res://premade scenes/Ship aa Guns/aa_resources/Breda Model 1931.tres" id="5_bi1wi"]
+[ext_resource type="Resource" uid="uid://dqchbkrvny8qv" path="res://premade scenes/Ship bodies/Bodyresources/CAs/Trento_class_CA.tres" id="6_32r1v"]
+[ext_resource type="Script" uid="uid://deiws6vdc6wc3" path="res://gun_turret.gd" id="7_3l6k0"]
+[ext_resource type="Script" uid="uid://dmglhvv3rojp1" path="res://depthcharge_launcher_res.gd" id="7_84e2e"]
+[ext_resource type="Script" uid="uid://daoexbdri68tn" path="res://SquadronRes.gd" id="9_aiowy"]
+[ext_resource type="Script" uid="uid://b1gxbjuk8jakc" path="res://premade scenes/ship_characteristics.gd" id="11_6j2ss"]
+[ext_resource type="Script" uid="uid://4p2f24yk28td" path="res://torpedo_tube_resource.gd" id="12_fr08o"]
+[ext_resource type="PackedScene" uid="uid://bgjochffstno5" path="res://torpedo_tube.tscn" id="13_dlqb1"]
+
+[sub_resource type="Resource" id="Resource_87vpl"]
+script = ExtResource("12_fr08o")
+template = ExtResource("13_dlqb1")
+position = Vector2(10, 0)
+angle_deg = 90
+metadata/_custom_type_script = "uid://4p2f24yk28td"
+
+[sub_resource type="Resource" id="Resource_p2lfp"]
+script = ExtResource("12_fr08o")
+template = ExtResource("13_dlqb1")
+position = Vector2(10, 0)
+angle_deg = 90
+metadata/_custom_type_script = "uid://4p2f24yk28td"
+
+[sub_resource type="Resource" id="Resource_5jx52"]
+script = ExtResource("12_fr08o")
+template = ExtResource("13_dlqb1")
+position = Vector2(-10, 0)
+angle_deg = -90
+metadata/_custom_type_script = "uid://4p2f24yk28td"
+
+[sub_resource type="Resource" id="Resource_ltxpv"]
+script = ExtResource("12_fr08o")
+template = ExtResource("13_dlqb1")
+position = Vector2(-10, 0)
+angle_deg = -90
+metadata/_custom_type_script = "uid://4p2f24yk28td"
+
+[resource]
+script = ExtResource("11_6j2ss")
+body = ExtResource("6_32r1v")
+gunTurrets = Array[ExtResource("7_3l6k0")]([])
+aaguns = Array[ExtResource("1_wmecu")]([ExtResource("2_ooakk"), ExtResource("2_ooakk"), ExtResource("2_ooakk"), ExtResource("2_ooakk"), ExtResource("2_ooakk"), ExtResource("2_ooakk"), ExtResource("2_ooakk"), ExtResource("2_ooakk"), ExtResource("2_ooakk"), ExtResource("2_ooakk"), ExtResource("2_ooakk"), ExtResource("2_ooakk"), ExtResource("2_ooakk"), ExtResource("2_ooakk"), ExtResource("2_ooakk"), ExtResource("2_ooakk"), ExtResource("3_qwox3"), ExtResource("3_qwox3"), ExtResource("3_qwox3"), ExtResource("3_qwox3"), ExtResource("4_st00u"), ExtResource("4_st00u"), ExtResource("4_st00u"), ExtResource("4_st00u"), ExtResource("4_st00u"), ExtResource("4_st00u"), ExtResource("4_st00u"), ExtResource("4_st00u"), ExtResource("5_bi1wi"), ExtResource("5_bi1wi"), ExtResource("5_bi1wi"), ExtResource("5_bi1wi"), ExtResource("5_bi1wi"), ExtResource("5_bi1wi"), ExtResource("5_bi1wi"), ExtResource("5_bi1wi")])
+torpedoTubes = Array[ExtResource("12_fr08o")]([SubResource("Resource_87vpl"), SubResource("Resource_p2lfp"), SubResource("Resource_5jx52"), SubResource("Resource_ltxpv")])
+startingPlanes = Array[ExtResource("9_aiowy")]([])
+depthChargeLaunchers = Array[ExtResource("7_84e2e")]([])
+name = "Trieste"
+shipType = "CA"
+team = 0
+metadata/_custom_type_script = "uid://b1gxbjuk8jakc"

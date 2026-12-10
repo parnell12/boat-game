@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ship_body_res" load_steps=3 format=3 uid="uid://baxk00gy0c5ui"]
+
+[ext_resource type="Script" uid="uid://bg7hrojp26x0e" path="res://ShipBodyRes.gd" id="1_2unw6"]
+[ext_resource type="PackedScene" uid="uid://c7ksc1o7l8hqt" path="res://premade scenes/Ship bodies/BBs/Revenge_class_BB.tscn" id="2_8kv10"]
+
+[resource]
+script = ExtResource("1_2unw6")
+maxSpeed = 11
+maxPower = 300
+hull_drag_forward = 50
+hull_drag_side = 200
+rudder_effectiveness = 2.0
+align_strength = 3.0
+angular_damping_coeff = 10.0
+template = ExtResource("2_8kv10")
+length = 190
+metadata/_custom_type_script = "uid://bg7hrojp26x0e"

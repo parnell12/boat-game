@@ -1,0 +1,11 @@
+[gd_resource type="StyleBoxTexture" load_steps=2 format=3 uid="uid://csa1cabob3gtq"]
+
+[ext_resource type="Texture2D" uid="uid://c8wm1c7bpjm4c" path="res://UI/glow.png" id="1_1nk07"]
+
+[resource]
+texture = ExtResource("1_1nk07")
+expand_margin_left = 2.0
+expand_margin_top = 2.0
+expand_margin_right = 2.0
+expand_margin_bottom = 2.0
+modulate_color = Color(1, 1, 1, 0.286275)

@@ -1,0 +1,69 @@
+[gd_resource type="Resource" script_class="ShipCharacteristics" load_steps=18 format=3 uid="uid://bwxj3rk0e0bwx"]
+
+[ext_resource type="Script" uid="uid://duvm0fl1erpyp" path="res://aa_gun_resource.gd" id="1_ut84d"]
+[ext_resource type="Resource" uid="uid://bbn47s6h3vqfd" path="res://premade scenes/Ship bodies/Bodyresources/SSs/Pisani_Class_SS.tres" id="2_nft54"]
+[ext_resource type="Script" uid="uid://dmglhvv3rojp1" path="res://depthcharge_launcher_res.gd" id="3_cxbja"]
+[ext_resource type="Script" uid="uid://deiws6vdc6wc3" path="res://gun_turret.gd" id="4_8wob4"]
+[ext_resource type="Script" uid="uid://5nuriyjmhw3w" path="res://shipGunResource.gd" id="5_u6pi0"]
+[ext_resource type="Resource" uid="uid://c4t3jyc68wxhw" path="res://premade scenes/Ship Guns/GunResources/Regia Marina/Cannon 102 35 Model 1914.tres" id="6_h3nsj"]
+[ext_resource type="PackedScene" uid="uid://bfkin6f5u231u" path="res://premade scenes/turret.tscn" id="7_js4m7"]
+[ext_resource type="Script" uid="uid://b1gxbjuk8jakc" path="res://premade scenes/ship_characteristics.gd" id="8_c0nat"]
+[ext_resource type="Script" uid="uid://daoexbdri68tn" path="res://SquadronRes.gd" id="9_5fgjc"]
+[ext_resource type="Script" uid="uid://4p2f24yk28td" path="res://torpedo_tube_resource.gd" id="10_spnd3"]
+
+[sub_resource type="Resource" id="Resource_psyp6"]
+script = ExtResource("4_8wob4")
+template = ExtResource("7_js4m7")
+guns = Array[ExtResource("5_u6pi0")]([ExtResource("6_h3nsj")])
+position = Vector2(0, 0)
+min_rotation = 0
+max_rotation = 360
+rotationChangeSpeed = 10.0
+
+[sub_resource type="Resource" id="Resource_ysb6b"]
+script = ExtResource("10_spnd3")
+position = Vector2(20, 100)
+angle_deg = 0
+metadata/_custom_type_script = "uid://4p2f24yk28td"
+
+[sub_resource type="Resource" id="Resource_t6ihq"]
+script = ExtResource("10_spnd3")
+position = Vector2(10, 100)
+angle_deg = 0
+metadata/_custom_type_script = "uid://4p2f24yk28td"
+
+[sub_resource type="Resource" id="Resource_llqgb"]
+script = ExtResource("10_spnd3")
+position = Vector2(-10, 100)
+angle_deg = 0
+metadata/_custom_type_script = "uid://4p2f24yk28td"
+
+[sub_resource type="Resource" id="Resource_7fdr1"]
+script = ExtResource("10_spnd3")
+position = Vector2(-20, 100)
+angle_deg = 0
+metadata/_custom_type_script = "uid://4p2f24yk28td"
+
+[sub_resource type="Resource" id="Resource_8a85p"]
+script = ExtResource("10_spnd3")
+position = Vector2(-10, -100)
+angle_deg = 0
+metadata/_custom_type_script = "uid://4p2f24yk28td"
+
+[sub_resource type="Resource" id="Resource_nntu0"]
+script = ExtResource("10_spnd3")
+position = Vector2(10, 100)
+angle_deg = 0
+metadata/_custom_type_script = "uid://4p2f24yk28td"
+
+[resource]
+script = ExtResource("8_c0nat")
+body = ExtResource("2_nft54")
+gunTurrets = Array[ExtResource("4_8wob4")]([SubResource("Resource_psyp6")])
+aaguns = Array[ExtResource("1_ut84d")]([])
+torpedoTubes = Array[ExtResource("10_spnd3")]([SubResource("Resource_ysb6b"), SubResource("Resource_t6ihq"), SubResource("Resource_llqgb"), SubResource("Resource_7fdr1"), SubResource("Resource_8a85p"), SubResource("Resource_nntu0")])
+startingPlanes = Array[ExtResource("9_5fgjc")]([])
+depthChargeLaunchers = Array[ExtResource("3_cxbja")]([])
+name = "Vettor Pisani"
+shipType = "SS"
+team = 0
