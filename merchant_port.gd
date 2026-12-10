@@ -10,7 +10,7 @@ class_name Merchant_Port
 
 enum {FREE, CONVOYS, NONE}
 var shippingState = FREE
-@export var team:int 
+@export var team:int 	
 #supply
 #supply goes down each day by supply per day. supply is increase by merchant ships
 #there are four supply states, which impact things. these are based on number of days supply available  
@@ -45,6 +45,8 @@ func _process(_delta: float) -> void:
 				berth_ship(queued_ships[0], berth)
 				queued_ships.pop_front()
 		else:
+			print(name, " berth ", berth.ship.name, " mission=", berth.ship.fleet.mission.type,
+	" port_supply=", supply, " ship=", berth.ship.supplyCarried, "/", berth.ship.supplyCapacity)
 			if berth.ship.fleet.mission.type == "resupply":
 				supply -= transfer_rate
 				berth.ship.supplyCarried = min(berth.ship.supplyCarried+transfer_rate, berth.ship.supplyCapacity)				
@@ -60,13 +62,13 @@ func _process(_delta: float) -> void:
 	update_supply_visual()
 
 func berth_ship(ship, berth):
-	#print("berth ", ship)
+	print("berth ", ship)
 	berth.occupied = true
 	berth.ship = ship
 	
 func empty_berth(berth):
 	var ship = berth.ship
-	#print("emit ", ship)
+	print("emit ", ship)
 	berth.occupied = false
 	berth.ship = null
 	for fleet_ship in ship.fleet.shipsIncluded:
@@ -111,3 +113,7 @@ func update_supply_visual():
 		net,
 		( str("%.1f" % ticks_until_empty) if net < 0.0 else "∞")
 	]
+
+func set_team(new_team: int) -> void:
+	team = new_team
+	WorldState.set_fact("port.%s.team" % name, new_team)

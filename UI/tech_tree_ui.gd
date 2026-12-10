@@ -11,8 +11,8 @@ class_name TechTreeUI
 
 @export var tech_manager: military_industrial_complex:
 	get: 
-		print(get_parent().technology)
-		return get_parent().technology
+		print(get_parent().get_parent().technology)
+		return get_parent().get_parent().technology
 @export var team: int = 1
 
 @export var node_button_size := Vector2(150, 56)

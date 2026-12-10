@@ -31,8 +31,8 @@ signal benefit_requested(benefit: String, team: int)
 func _ready() -> void:
 	visible = false
 	close_button.pressed.connect(func(): hide())
-	high_command = get_parent().highCommand
-	
+	high_command = get_parent().get_parent().highCommand
+
 	if high_command:
 		high_command.points_changed.connect(_on_points_changed)
 		high_command.goal_started.connect(_on_goal_started)

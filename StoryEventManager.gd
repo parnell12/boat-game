@@ -6,39 +6,66 @@ signal objective_started(event: StoryEvent)
 signal objective_succeeded(event: StoryEvent)
 signal objective_failed(event: StoryEvent)
 
-@export var FleetManager: Node2D
-@export var DetectionManager: Node
-@export var AI: Node
 
 var events: Array[StoryEvent] = []
 var active_objectives: Dictionary = {}   # event_id -> { "event": StoryEvent, "elapsed": float, "check": Callable }
 var completed_events: Dictionary = {}    # event_id -> true
 var game_clock: float = 0.0
 
-func _process(delta):
-	game_clock += delta
-	_check_triggers()
-	_update_objectives(delta)
+# story_event_manager.gd
+var _watchers: Dictionary = {}     # fact key -> Array[StoryEvent]
 
-func _check_triggers():
-	for event in events:
+var FleetManager: Node2D
+var AI: Node
+var DetectionManager: Node
+var ShipSpawner: Node2D
+
+func setup(fleet_manager: Node2D, ai: Node, detection_manager: Node, ship_spawner: Node2D) -> void:
+	FleetManager = fleet_manager
+	AI = ai
+	DetectionManager = detection_manager
+	ShipSpawner = ship_spawner
+	game_clock = 0.0 
+
+func register_event(path: String) -> void:
+	var event: StoryEvent = load(path).duplicate(true)
+	print("event registered", event)
+	events.append(event)
+	if event.trigger == null:
+		return
+	for key in event.trigger.depends_on():
+		print("new key", key)
+		if not _watchers.has(key):
+			_watchers[key] = []
+		_watchers[key].append(event)
+
+func _ready() -> void:
+	WorldState.fact_changed.connect(_on_fact_changed)
+	var t := Timer.new()
+	t.wait_time = 1.0
+	t.autostart = true
+	t.timeout.connect(func(): WorldState.set_fact("clock", game_clock))
+	add_child(t)
+
+func _on_fact_changed(key: String, _value) -> void:
+	print("fact changed", key, _value)
+	for event in _watchers.get(key, []):
+		print(event, " checked")
 		if event.fired and not event.repeatable:
 			continue
-		match event.trigger_type:
-			"time":
-				if game_clock >= event.trigger_time:
-					_fire(event)
-			"chained":
-				if completed_events.has(event.trigger_after_event):
-					_fire(event)
-			"condition":
-				if event._evaluate_condition():
-					_fire(event)
+		if event.trigger.is_met():
+			print(event, " fired")
+			_fire(event)
+
+func _process(delta):
+	game_clock += delta
+	_update_objectives(delta)
 
 func _fire(event: StoryEvent):
 	event.fired = true
 	event_triggered.emit(event)
 	_run_effects(event)
+	PopupManager.show_message(event.message_on_fire)
 
 func _run_effects(event: StoryEvent):
 	event._on_fire(self)
@@ -48,7 +75,7 @@ func _run_effects(event: StoryEvent):
 			"elapsed": 0.0
 		}
 		objective_started.emit(event)
-		
+
 func complete_objective(event: StoryEvent, success: bool):
 	active_objectives.erase(event.id)
 	completed_events[event.id] = success
@@ -59,6 +86,8 @@ func complete_objective(event: StoryEvent, success: bool):
 		objective_succeeded.emit(event)
 	else:
 		objective_failed.emit(event)
+	WorldState.set_fact("event.%s.result" % event.id, "success" if success else "failed")
+	PopupManager.show_message(event.message_on_success if success else event.message_on_failure)
 
 func _update_objectives(delta: float):
 	var to_resolve := []
@@ -71,7 +100,6 @@ func _update_objectives(delta: float):
 			to_resolve.append([event, result == 1])
 	for pair in to_resolve:
 		complete_objective(pair[0], pair[1])
-
 
 func get_elapsed(event: StoryEvent) -> float:
 	if active_objectives.has(event.id):

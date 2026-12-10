@@ -1,4 +1,4 @@
-[gd_scene load_steps=160 format=3 uid="uid://3kbmmbpqovgr"]
+[gd_scene load_steps=167 format=3 uid="uid://3kbmmbpqovgr"]
 
 [ext_resource type="Texture2D" uid="uid://bdnioiwvvjgaw" path="res://Mediterranean_Sea_location_map_(blank).svg" id="1_deeo4"]
 [ext_resource type="Script" uid="uid://bxol3q38ab1tk" path="res://strat_screen_player.gd" id="1_qkojt"]
@@ -25,10 +25,16 @@
 [ext_resource type="PackedScene" uid="uid://c1qh42ipaynrh" path="res://potential_conflict.tscn" id="13_nomgv"]
 [ext_resource type="Resource" uid="uid://dcxo7o83x4r6a" path="res://premade scenes/Premade_ships/Regia Marina/CLs/Bande Nere.tres" id="14_exl0m"]
 [ext_resource type="PackedScene" uid="uid://07x8tgn70tex" path="res://AutoresolveViewer.tscn" id="15_guv52"]
+[ext_resource type="PackedScene" uid="uid://diean74xj1xjn" path="res://UI/fleet_roster_line.tscn" id="15_i3rfg"]
 [ext_resource type="PackedScene" uid="uid://bai4mj8frxb03" path="res://air_recon_line.tscn" id="15_wq0ew"]
+[ext_resource type="PackedScene" uid="uid://df6p1e8axpm4x" path="res://UI/subfleet_roster_line.tscn" id="16_3hquf"]
+[ext_resource type="PackedScene" uid="uid://cww8ff7qx27ts" path="res://UI/detections_roster_line.tscn" id="17_07vph"]
 [ext_resource type="Script" uid="uid://bof3ji4rqoctq" path="res://italy_theatre_admiral_ai.gd" id="17_eokbr"]
 [ext_resource type="PackedScene" uid="uid://dpvjjh8vlbhi" path="res://premade scenes/Ship bodies/basic_supply_ship.tscn" id="18_3erwr"]
 [ext_resource type="PackedScene" uid="uid://bw81wi8tu8y04" path="res://ai_mil_fleet.tscn" id="18_eqccy"]
+[ext_resource type="PackedScene" uid="uid://cm3rni7mvchwr" path="res://supply_fleet_panel.tscn" id="18_jkk2w"]
+[ext_resource type="PackedScene" uid="uid://c171cfg2r48k6" path="res://supply_port_line.tscn" id="19_5deed"]
+[ext_resource type="PackedScene" uid="uid://biaxc7gjqki8m" path="res://UI/selected_fleet_ui_ship_line.tscn" id="20_oo653"]
 [ext_resource type="Resource" uid="uid://cstg8cdbtp8hl" path="res://premade scenes/Premade_ships/Regia Marina/BBs/Conte_Di_Cavour.tres" id="23_7waw0"]
 [ext_resource type="Script" uid="uid://cnhx4gmphf27s" path="res://detection_manager.gd" id="24_0a3q8"]
 [ext_resource type="Resource" uid="uid://cgc8j8asoimcd" path="res://premade scenes/Premade_ships/Regia Marina/BBs/Guilio Cesare.tres" id="25_wmbha"]
@@ -145,6 +151,7 @@
 [ext_resource type="Resource" uid="uid://crk8vrfnxx4sg" path="res://TechTree/Tizard Mission.tres" id="141_228e6"]
 [ext_resource type="Script" uid="uid://bvfl143udox67" path="res://manufacturer_tech_tree.gd" id="141_qe8f4"]
 [ext_resource type="Resource" uid="uid://b3hth34w576k7" path="res://TechTree/Vickers-Armstrongs.tres" id="143_guv52"]
+[ext_resource type="Script" uid="uid://cbu7qlx370fw7" path="res://scene_setup.gd" id="152_3hquf"]
 
 [sub_resource type="Curve2D" id="Curve2D_wmbha"]
 _data = {
@@ -560,7 +567,13 @@ script = ExtResource("39_pp2om")
 
 [node name="MainUI" parent="StratCamera/UILayer" node_paths=PackedStringArray("portsParent", "player", "fleetManager", "highCommand", "technology", "detectionManager", "air_recon_parent") instance=ExtResource("10_pp2om")]
 mouse_default_cursor_shape = 8
+fleet_roster_line_scene = ExtResource("15_i3rfg")
+subfleet_roster_line_scene = ExtResource("16_3hquf")
+detection_line_scene = ExtResource("17_07vph")
+supply_fleet_roster_line_scene = ExtResource("18_jkk2w")
+supply_port_roster_line_scene = ExtResource("19_5deed")
 portsParent = NodePath("../../../Map_Objects/Background/Ports")
+selected_fleet_ship_line_scene = ExtResource("20_oo653")
 player = NodePath("../../../Controllers/Player")
 fleetManager = NodePath("../../../Controllers/FleetManager")
 highCommand = NodePath("../../../Controllers/High Command")
@@ -574,7 +587,14 @@ visible = false
 
 [node name="Controllers" type="Node" parent="."]
 
-[node name="Player" type="Node2D" parent="Controllers" node_paths=PackedStringArray("detection_manager", "cursor_controller")]
+[node name="Scene_setup" type="Node" parent="Controllers" node_paths=PackedStringArray("fleet_manager", "ai", "detection_manager", "ship_spawner")]
+script = ExtResource("152_3hquf")
+fleet_manager = NodePath("../FleetManager")
+ai = NodePath("../ItalyAI")
+detection_manager = NodePath("../DetectionManager")
+ship_spawner = NodePath("../ShipSpawner")
+
+[node name="Player" type="Node2D" parent="Controllers" node_paths=PackedStringArray("detection_manager", "cursor_controller") groups=["player_manager"]]
 script = ExtResource("1_qkojt")
 detection_manager = NodePath("../DetectionManager")
 cursor_controller = NodePath("CursorController")
@@ -645,7 +665,7 @@ offset_right = -178.0
 offset_bottom = -48.0
 texture_normal = SubResource("PlaceholderTexture2D_eokbr")
 
-[node name="Time Manager" type="Node2D" parent="." node_paths=PackedStringArray("day_night", "UIparent")]
+[node name="Time Manager" type="Node2D" parent="." node_paths=PackedStringArray("day_night", "UIparent") groups=["time_manager"]]
 script = ExtResource("4_g7thh")
 day_night = NodePath("DayNight")
 UIparent = NodePath("../StratCamera/UILayer/MainUI")

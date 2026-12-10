@@ -22,10 +22,17 @@ ShellPool="*res://ShellPool.gd"
 PlayableArea="*res://Playable_Area.gd"
 ThreatZoneManager="*res://threat_zone_manager.gd"
 Autoresolver="*res://Autoresolver.gd"
+WorldState="*res://world_state.gd"
+StoryEventManager="*res://StoryEventManager.gd"
+PopupManager="*res://popup_manager.tscn"
 
 [editor_plugins]
 
 enabled=PackedStringArray("res://addons/Arrow2D/plugin.cfg", "res://addons/ballistics/plugin.cfg")
+
+[gui]
+
+theme/custom="uid://dqpijvfesg5ol"
 
 [input]
 

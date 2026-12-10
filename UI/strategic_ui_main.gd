@@ -11,55 +11,69 @@ extends Control
 
 #supplyinfopanel
 @export var supply_fleet_roster_line_scene: PackedScene
-@onready var supply_fleet_roster_list = $AllSupply/ScrollContainer/MarginContainer/VBoxContainer/fleetlinescontainer
+@onready var supply_fleet_roster_list = $VBoxContainer/Workspace/LeftSlot/AllSupply/ScrollContainer/MarginContainer/VBoxContainer/fleetlinescontainer
 @export var supply_port_roster_line_scene: PackedScene
-@onready var supply_port_roster_list = $AllSupply/ScrollContainer/MarginContainer/VBoxContainer/portlinescontainer
+@onready var supply_port_roster_list = $VBoxContainer/Workspace/LeftSlot/AllSupply/ScrollContainer/MarginContainer/VBoxContainer/portlinescontainer
 @export var portsParent: Node
 var supply_fleet_lines = []
 
-
 #selectedfleetUI
-@onready var selected_fleet_UI = $SelectedFleet
-@onready var selected_fleet_name = $SelectedFleet/ScrollContainer/MarginContainer/VBoxContainer/Basic_Info_Panel/VBoxContainer/HBoxContainer/FleetName
-@onready var type_roster = $SelectedFleet/ScrollContainer/MarginContainer/VBoxContainer/Basic_Info_Panel/VBoxContainer/MarginContainer/ScrollContainer/Roster
-@onready var ships_container = $SelectedFleet/ScrollContainer/MarginContainer/VBoxContainer/Ships/ShipsContainer
-@onready var order_picker = $SelectedFleet/ScrollContainer/MarginContainer/VBoxContainer/Current_Order_Panel/VBoxContainer/HBoxContainer2/Order
+@onready var selected_fleet_UI = $VBoxContainer/Workspace/RightSlot/SelectedFleet
+@onready var selected_fleet_name = $VBoxContainer/Workspace/RightSlot/SelectedFleet/ScrollContainer/MarginContainer/VBoxContainer/Basic_Info_Panel/VBoxContainer/HBoxContainer/FleetName
+@onready var type_roster = $VBoxContainer/Workspace/RightSlot/SelectedFleet/ScrollContainer/MarginContainer/VBoxContainer/Basic_Info_Panel/VBoxContainer/MarginContainer/ScrollContainer/Roster
+@onready var ships_container = $VBoxContainer/Workspace/RightSlot/SelectedFleet/ScrollContainer/MarginContainer/VBoxContainer/Ships/ShipsContainer
+@onready var order_picker = $VBoxContainer/Workspace/RightSlot/SelectedFleet/ScrollContainer/MarginContainer/VBoxContainer/Current_Order_Panel/VBoxContainer/HBoxContainer2/Order
+@onready var split_off_fleet_button: Button = $VBoxContainer/Workspace/RightSlot/SelectedFleet/SplitOff
 @export var selected_fleet_ship_line_scene: PackedScene
 var class_selection := {}   # e.g. {"BB": 1, "CA": 2}
 var prev_order
 var prev_fleets = []
 
 #selectedportUI
-@onready var selected_port_UI = $SelectedPort
-@onready var selected_port_name = $SelectedPort/MarginContainer/VBoxContainer/Panel/VBoxContainer/HBoxContainer/RichTextLabel
-@onready var port_fleets_container = $SelectedPort/MarginContainer/VBoxContainer/fleetsScroller/fleetsContainer
+@onready var selected_port_UI = $VBoxContainer/Workspace/RightSlot/SelectedPort
+@onready var selected_port_name = $VBoxContainer/Workspace/RightSlot/SelectedPort/MarginContainer/VBoxContainer/Panel/VBoxContainer/HBoxContainer/RichTextLabel
+@onready var port_fleets_container = $VBoxContainer/Workspace/RightSlot/SelectedPort/MarginContainer/VBoxContainer/fleetsScroller/fleetsContainer
 
 #connections
-@export var player:Node
-@export var fleetManager:Node
+@export var player: Node
+@export var fleetManager: Node
 @export var highCommand: Node
 @export var technology: military_industrial_complex
 @export var detectionManager: Node
 
 #intel/recon
 @export var air_recon_parent: Node2D
-@onready var intel_panel = $Intel_Recon
+@onready var intel_panel = $VBoxContainer/Workspace/RightSlot/Intel_Recon
+@onready var recon_flight_list = $VBoxContainer/Workspace/RightSlot/Intel_Recon/ScrollContainer/MarginContainer/VBoxContainer/Aerial_recon_panel/VBoxContainer
 @export var air_recon_line_template: PackedScene
 
 #selected detection
-@onready var selected_detection_UI = $SelectedDetection
-@onready var detection_name = $SelectedDetection/ScrollContainer/MarginContainer/VBoxContainer/Basic_Info_Panel/VBoxContainer/HBoxContainer/FleetName
-@onready var detected_type_roster = $SelectedDetection/ScrollContainer/MarginContainer/VBoxContainer/Basic_Info_Panel/VBoxContainer/MarginContainer/ScrollContainer/Roster
-@onready var detected_ships_container = $SelectedDetection/ScrollContainer/MarginContainer/VBoxContainer/Ships/ShipsContainer
+@onready var selected_detection_UI = $VBoxContainer/Workspace/RightSlot/SelectedDetection
+@onready var detection_name = $VBoxContainer/Workspace/RightSlot/SelectedDetection/ScrollContainer/MarginContainer/VBoxContainer/Basic_Info_Panel/VBoxContainer/HBoxContainer/FleetName
+@onready var detected_type_roster = $VBoxContainer/Workspace/RightSlot/SelectedDetection/ScrollContainer/MarginContainer/VBoxContainer/Basic_Info_Panel/VBoxContainer/MarginContainer/ScrollContainer/Roster
+@onready var detected_ships_container = $VBoxContainer/Workspace/RightSlot/SelectedDetection/ScrollContainer/MarginContainer/VBoxContainer/Ships/ShipsContainer
+@onready var split_off_detection_button: Button = $VBoxContainer/Workspace/RightSlot/SelectedDetection/SplitOff
 #@export var detected_fleet_ship_line_scene: PackedScene
 
-#High Command
-@onready var navy_command_ui = $NavyCommand                                                                                                                                                                                                                                                      
+#High Command & Tech Tree
+@onready var navy_command_ui = $VBoxContainer/NavyCommand
+@onready var tech_tree_ui = $VBoxContainer/TechTree
+
+#Workspace & side panels
+@onready var workspace: HBoxContainer = $VBoxContainer/Workspace
+@onready var left_slot: Control = $VBoxContainer/Workspace/LeftSlot
+@onready var right_slot: Control = $VBoxContainer/Workspace/RightSlot
+@onready var all_fleets_panel: Control = $VBoxContainer/Workspace/LeftSlot/AllFleets
+@onready var all_detection_panel: Control = $VBoxContainer/Workspace/LeftSlot/AllDetection
+@onready var all_supply_panel: Control = $VBoxContainer/Workspace/LeftSlot/AllSupply
+
+@onready var left_panels: Array[Control] = []
+@onready var right_panels: Array[Control] = []
 
 #topbar
-@onready var timeText = $TopBar/MarginContainer/HBoxContainer/Time
-@onready var dateText = $TopBar/MarginContainer/HBoxContainer/Date
-@onready var speedButton = $TopBar/MarginContainer/HBoxContainer/SpeedButton
+@onready var timeText = $VBoxContainer/TopBar/VBoxContainer/MarginContainer/HBoxContainer/Time
+@onready var dateText = $VBoxContainer/TopBar/VBoxContainer/MarginContainer/HBoxContainer/Date
+@onready var speedButton = $VBoxContainer/TopBar/VBoxContainer/MarginContainer/HBoxContainer/SpeedButton
 
 var speed_modes := [
 	{"scale": 1.0, "label": "▶▶"},
@@ -69,7 +83,13 @@ var speed_modes := [
 
 var current_speed := 0
 
+@onready var tech_button: Button = $VBoxContainer/TopBar/VBoxContainer/MarginContainer/HBoxContainer/PanelContainer/HBoxContainer/Button6
+@onready var fleets_button: Button = $VBoxContainer/TopBar/VBoxContainer/MarginContainer/HBoxContainer/PanelContainer/HBoxContainer/Button
+
 func _ready() -> void:
+	left_panels = [all_fleets_panel, all_detection_panel, all_supply_panel]
+	right_panels = [selected_fleet_UI, selected_port_UI, selected_detection_UI, intel_panel]
+
 	for child in portsParent.get_children():
 		if child.team != player.team:
 			var line = supply_port_roster_line_scene.instantiate()
@@ -78,7 +98,76 @@ func _ready() -> void:
 	air_recon_parent.air_recon_order_created.connect(add_recon_flight_line)
 	detectionManager.new_detection.connect(add_detection_roster_line)
 	detectionManager.detection_expired.connect(remove_detection_roster_line)
-		
+
+	_sync_workspace_visibility()
+
+func _clear_selected_fleet_bindings() -> void:
+	for fleet in prev_fleets:
+		if is_instance_valid(fleet) and fleet.orderRecieved.is_connected(_on_new_order):
+			fleet.orderRecieved.disconnect(_on_new_order)
+	prev_fleets.clear()
+	class_selection.clear()
+	split_off_fleet_button.visible = false
+
+func _close_all_side_panels() -> void:
+	for panel in left_panels:
+		panel.visible = false
+	for panel in right_panels:
+		panel.visible = false
+	_clear_selected_fleet_bindings()
+	fleets_button.set_pressed_no_signal(false)
+	_sync_workspace_visibility()
+
+func set_tech_ui_visible(is_visible: bool) -> void:
+	if is_visible:
+		navy_command_ui.visible = false
+		_close_all_side_panels()
+	tech_tree_ui.visible = is_visible
+	tech_button.set_pressed_no_signal(is_visible)
+
+func set_high_command_ui_visible(is_visible: bool) -> void:
+	if is_visible:
+		set_tech_ui_visible(false)
+		_close_all_side_panels()
+	navy_command_ui.visible = is_visible
+
+func toggle_high_command_ui() -> void:
+	set_high_command_ui_visible(!navy_command_ui.visible)
+
+func _close_fullscreen_panels() -> void:
+	if tech_tree_ui.visible:
+		tech_tree_ui.visible = false
+		tech_button.set_pressed_no_signal(false)
+	if navy_command_ui.visible:
+		navy_command_ui.visible = false
+
+func _set_side_panel(panel: Control, is_visible: bool, side_panels: Array[Control]) -> void:
+	if is_visible:
+		_close_fullscreen_panels()
+		for other in side_panels:
+			other.visible = (other == panel)
+		panel.visible = true
+	else:
+		panel.visible = false
+	_sync_workspace_visibility()
+
+func _sync_workspace_visibility() -> void:
+	var any_left := false
+	for panel in left_panels:
+		if panel.visible:
+			any_left = true
+			break
+
+	var any_right := false
+	for panel in right_panels:
+		if panel.visible:
+			any_right = true
+			break
+
+	left_slot.visible = any_left
+	right_slot.visible = any_right
+	workspace.visible = any_left or any_right
+
 func _on_SpeedButton_pressed() -> void:
 	current_speed = (current_speed + 1) % speed_modes.size()
 
@@ -104,18 +193,16 @@ func remove_supply_fleet_roster_line(fleet):
 func open_close_supply_panel():
 	for line in supply_fleet_lines:
 		line.Setup(line.my_fleet)
-	var panel = $AllSupply
-	panel.visible = !panel.visible
-		
+	_set_side_panel(all_supply_panel, !all_supply_panel.visible, left_panels)
 
 #all detections panel
-func add_detection_roster_line(detection,team):
+func add_detection_roster_line(detection, team):
 	if team != player.team:
 		return
 	var line = detection_line_scene.instantiate()
 	detection_roster_list.add_child(line)
 	line.Setup(detection, detection.fleet_id)
-	
+
 func remove_detection_roster_line(detection):
 	for child in detection_roster_list.get_children():
 		if child is HBoxContainer:
@@ -123,9 +210,9 @@ func remove_detection_roster_line(detection):
 		if child.detection.fleet_id == detection.fleet_id:
 			child.queue_free()
 			return
-		
+
 func toggleDetectionPanel():
-	$AllDetection.visible = !$AllDetection.visible
+	_set_side_panel(all_detection_panel, !all_detection_panel.visible, left_panels)
 
 #all fleets panel
 func add_fleet_roster_line(fleet):
@@ -134,25 +221,24 @@ func add_fleet_roster_line(fleet):
 		fleet_roster_list.add_child(line)
 		line.Setup(fleet, fleet.name, fleet.admiral, "")
 
+func set_all_fleets_visible(is_visible: bool) -> void:
+	_set_side_panel(all_fleets_panel, is_visible, left_panels)
+
 #selected fleet
 func on_selected_fleet_change(newSelectedFleets):
 	for fleet in prev_fleets:
 		fleet.orderRecieved.disconnect(_on_new_order)
-	prev_fleets=[]
-	if newSelectedFleets.size() ==0:
-		selected_fleet_UI.visible = false
+	prev_fleets = []
+	if newSelectedFleets.size() == 0:
+		_set_side_panel(selected_fleet_UI, false, right_panels)
 		print("no fleets selected")
 	else:
 		setup_selected_fleet_UI(newSelectedFleets)
-		selected_fleet_UI.visible = true
-		if selected_port_UI.visible:
-			selected_port_UI.visible = false
-		if selected_detection_UI.visible:
-			selected_detection_UI.visible = false
+		_set_side_panel(selected_fleet_UI, true, right_panels)
 
 func setup_selected_fleet_UI(fleets):
 	if fleets.size() == 1:
-		var fleet = fleets[0] 
+		var fleet = fleets[0]
 		selected_fleet_name.text = fleet.name
 		update_ship_counts(type_roster, fleet.shipsIncluded)
 		if fleet.current_order != null:
@@ -171,7 +257,7 @@ func setup_selected_fleet_UI(fleets):
 		fleet.orderRecieved.connect(_on_new_order)
 		prev_fleets = [fleet]
 	else:
-		selected_fleet_name.text = str(fleets.size())+ " Fleets"
+		selected_fleet_name.text = str(fleets.size()) + " Fleets"
 		var allShips = []
 		prev_fleets = []
 		var shared_order_type = fleets[0].current_order.type
@@ -193,7 +279,7 @@ func setup_selected_fleet_UI(fleets):
 			line.connect("gui_input", Callable(self, "on_ship_line_gui_input").bind(line))
 		order_picker.selected = shared_order_type
 		update_ship_counts(type_roster, allShips)
-			
+
 func update_ship_counts(grid: Node, ship_list: Array) -> void:
 	if ship_list.is_empty():
 		for child in grid.get_children():
@@ -219,7 +305,7 @@ func update_ship_counts(grid: Node, ship_list: Array) -> void:
 		if i >= lines.size():
 			break
 
-		var line= lines[i]
+		var line = lines[i]
 		line.visible = true
 
 		var label: RichTextLabel = line.get_node("ClassLabel")
@@ -236,9 +322,9 @@ func update_ship_counts(grid: Node, ship_list: Array) -> void:
 
 	for j in range(i, lines.size()):
 		lines[j].visible = false
-	
+
 func try_order_change(order: int):
-	#if control is not held do the default behaviour. 
+	#if control is not held do the default behaviour.
 	#For repair or escort this means issue an auto order
 	if !Input.is_key_pressed(KEY_CTRL):
 		match order:
@@ -246,7 +332,7 @@ func try_order_change(order: int):
 				for fleet in player.selectedFleets:
 					player.issue_escort_order(fleet)
 				return
-			5: 
+			5:
 				for fleet in player.selectedFleets:
 					player.issue_repair_order(fleet)
 				return
@@ -260,7 +346,7 @@ func try_order_change(order: int):
 	player.pendingInput = order
 	player.order_cancelled.connect(on_order_cancelled)
 	order_picker.get_node("PendingIndicator").visible = true
-	
+
 func on_order_cancelled():
 	order_picker.selected = prev_order
 	player.order_cancelled.disconnect(on_order_cancelled)
@@ -272,55 +358,7 @@ func _on_new_order(order):
 	if player.order_cancelled.is_connected(on_order_cancelled):
 		player.order_cancelled.disconnect(on_order_cancelled)
 	order_picker.get_node("PendingIndicator").visible = false
-	
-#func on_ship_line_clicked(ship_line: Control):
-	#var shift_held := Input.is_key_pressed(KEY_SHIFT)
-#
-	## Normal click: toggle only this one
-	#if not shift_held:
-		#ship_line.selected = !ship_line.selected
-#
-	#else:
-		## --- SHIFT CLICK RANGE SELECTION ---
-		#var children := ships_container.get_children()
-		#var clicked_index := children.find(ship_line)
-#
-		## Find nearest selected ship (top or bottom)
-		#var nearest_selected_index := -1
-#
-		## Search upward
-		#for i in range(clicked_index - 1, -1, -1):
-			#if children[i] is Button and children[i].selected:
-				#nearest_selected_index = i
-				#break
-#
-		## Search downward only if none found upward
-		#if nearest_selected_index == -1:
-			#for i in range(clicked_index + 1, children.size()):
-				#if children[i] is Button and children[i].selected:
-					#nearest_selected_index = i
-					#break
-#
-		## If none selected yet, just select the clicked one
-		#if nearest_selected_index == -1:
-			#ship_line.selected = true
-		#else:
-			## Select the whole range
-			#var start = min(clicked_index, nearest_selected_index)
-			#var end = max(clicked_index, nearest_selected_index)
-#
-			#for i in range(start, end + 1):
-				#if children[i] is Button:
-					#children[i].selected = true
-#
-	## --- Update temp_selected list ---
-	#var temp_selected = []
-	#for i in ships_container.get_children():
-		#if i is Button and i.selected:
-			#temp_selected.append(i.ship)
-#
-	#$SelectedFleet/SplitOff.visible = temp_selected.size() > 0
-#
+
 func on_ship_line_gui_input(event: InputEvent, ship_line: Control):
 	# --- DOUBLE CLICK: select/deselect all ships of same class ---
 	if event is InputEventMouseButton and event.double_click:
@@ -379,7 +417,7 @@ func _update_selected_fleet_ui():
 		if i is Button and i.selected:
 			temp_selected.append(i.ship)
 	print(temp_selected)
-	$SelectedFleet/SplitOff.visible = temp_selected.size() > 0
+	split_off_fleet_button.visible = temp_selected.size() > 0
 
 func _handle_double_click(ship_line: Control):
 	var shipclass = ship_line.ship.shipClass
@@ -407,7 +445,7 @@ func _on_class_line_input(event: InputEvent, label: RichTextLabel, line: HBoxCon
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		var cls = label.get_meta("shipClass")
 		var total = label.get_meta("count")
-		if (!class_selection.has(cls) or class_selection[cls]==0):
+		if (!class_selection.has(cls) or class_selection[cls] == 0):
 			class_selection[cls] = total
 		else:
 			class_selection[cls] = 0
@@ -481,7 +519,7 @@ func _apply_class_selection():
 			any_selected = true
 			break
 	print("applied class selection")
-	$SelectedFleet/SplitOff.visible = any_selected
+	split_off_fleet_button.visible = any_selected
 
 func _on_split_off():
 	var temp_selected := []
@@ -513,19 +551,19 @@ func _on_split_off():
 		setup_selected_fleet_UI([remaining_fleet])
 
 	# Ensure split-off button hides
-	$SelectedFleet/SplitOff.visible = false
+	split_off_fleet_button.visible = false
 
 #selected port
 func on_port_selected_change(newSelectedPorts):
-	if newSelectedPorts.size() ==0:
-		selected_port_UI.visible = false
+	if newSelectedPorts.size() == 0:
+		_set_side_panel(selected_port_UI, false, right_panels)
 	else:
 		setup_selected_port_UI(newSelectedPorts)
-		selected_port_UI.visible = true
-		
+		_set_side_panel(selected_port_UI, true, right_panels)
+
 func setup_selected_port_UI(ports):
 	if ports.size() == 1:
-		var port = ports[0] 
+		var port = ports[0]
 		selected_port_name.text = port.name
 		for i in port_fleets_container.get_children():
 			i.queue_free()
@@ -533,7 +571,7 @@ func setup_selected_port_UI(ports):
 			var mil_port = port.get_node_or_null("Military Dockyard")
 			for fleet in mil_port.fleets_in_port:
 				add_fleet_line_to_port(fleet)
-	
+
 func add_fleet_line_to_port(fleet):
 	if fleet is not aiFleet and fleet is not supplyFleet:
 		var line = fleet_roster_line_scene.instantiate()
@@ -542,37 +580,31 @@ func add_fleet_line_to_port(fleet):
 
 #selected detected fleet
 func on_selected_detection_change(newSelectedDetections):
-	if newSelectedDetections.size() ==0:
-		selected_detection_UI.visible = false
+	if newSelectedDetections.size() == 0:
+		_set_side_panel(selected_detection_UI, false, right_panels)
 	else:
 		print("detection_change")
 		setup_selected_detection_UI(newSelectedDetections)
-		selected_detection_UI.visible = true
-		if selected_port_UI.visible:
-			selected_port_UI.visible = false
-		if selected_fleet_UI.visible:
-			selected_fleet_UI.visible = false
+		_set_side_panel(selected_detection_UI, true, right_panels)
 
 func setup_selected_detection_UI(selected_detections):
 	if selected_detections.size() == 1:
 		detection_name.text = "enemy contact"
 		update_detected_ship_counts(detected_type_roster, selected_detections)
-		##for ship in selected_detections[0].:
-		##	var line = selected_fleet_ship_line_scene.instantiate() TODO
 	else:
-		detection_name.text = str(selected_detections.size())+ " Fleets"
+		detection_name.text = str(selected_detections.size()) + " Fleets"
 		update_detected_ship_counts(detected_type_roster, selected_detections)
-			
+
 func update_detected_ship_counts(roster, detections):
 	var counts := {}
 	for detection in detections:
 		for type in detection.ship_intel.min:
 			if !counts.has(type):
-				counts[type] = {"min":0, "max":0}
+				counts[type] = {"min": 0, "max": 0}
 			counts[type]["min"] += detection.ship_intel.min[type]
 			counts[type]["max"] += detection.ship_intel.max[type]
 	var labels := []
-	
+
 	for child in roster.get_children():
 		if child is RichTextLabel:
 			labels.append(child)
@@ -587,7 +619,7 @@ func update_detected_ship_counts(roster, detections):
 		if i >= labels.size():
 			break
 		labels[i].visible = true
-		labels[i].bbcode_text = "%s: %d - %d" % [cls, counts[cls].min,counts[cls].max]
+		labels[i].bbcode_text = "%s: %d - %d" % [cls, counts[cls].min, counts[cls].max]
 		i += 1
 
 	# Hide any remaining labels
@@ -596,33 +628,29 @@ func update_detected_ship_counts(roster, detections):
 
 #intel
 func toggle_intel_ui():
-	intel_panel.visible = !intel_panel.visible
-	air_recon_parent.process_mode = PROCESS_MODE_DISABLED  
-	air_recon_parent.visible = !air_recon_parent.visible
+	var next_visible = !intel_panel.visible
+	_set_side_panel(intel_panel, next_visible, right_panels)
+	air_recon_parent.visible = next_visible
+	air_recon_parent.process_mode = PROCESS_MODE_INHERIT if next_visible else PROCESS_MODE_DISABLED
 
 func _on_new_recon_flight(toggledOn):
 	air_recon_parent._on_new_flight_button_pressed(toggledOn)
 	air_recon_parent.process_mode = PROCESS_MODE_INHERIT if toggledOn else PROCESS_MODE_DISABLED
-	
 
 func add_recon_flight_line(flight_order):
 	var newLine = air_recon_line_template.instantiate()
 	newLine.frequency_changed.connect(_on_order_frequency_changed)
 	newLine.info_pressed.connect(_on_order_info_pressed)
 	newLine.cancel_requested.connect(order_cancelled)
-	get_node("Intel_Recon/ScrollContainer/MarginContainer/VBoxContainer/Aerial_recon_panel/VBoxContainer").add_child(newLine)
+	recon_flight_list.add_child(newLine)
 	newLine.setup(flight_order)
 
 func _on_order_frequency_changed(order, new_frequency: int) -> void:
 	print("ui parent new freq")
 	air_recon_parent._on_order_frequency_changed(order, new_frequency)
-	
+
 func _on_order_info_pressed(order):
 	air_recon_parent._on_order_info_pressed(order)
-	
+
 func order_cancelled(order):
 	air_recon_parent.order_cancelled(order)
-
-#high command
-func toggle_high_command_ui():
-	navy_command_ui.visible = !navy_command_ui.visible

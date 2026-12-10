@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="SpawnShipEvent" load_steps=7 format=3 uid="uid://clrups74ueeny"]
+
+[ext_resource type="Script" uid="uid://k5xu5lyrplmj" path="res://spawnShipEvent.gd" id="1_a3os3"]
+[ext_resource type="Script" uid="uid://c33qcdra1gh5v" path="res://event_message.gd" id="1_dyfpv"]
+[ext_resource type="Resource" uid="uid://b5ijklffomv3f" path="res://premade scenes/Premade_ships/Royal Navy/DDs/Keith.tres" id="3_04c4b"]
+[ext_resource type="Script" uid="uid://bhnhj21t6dmak" path="res://cond_time_after.gd" id="4_04c4b"]
+
+[sub_resource type="Resource" id="Resource_yypcg"]
+script = ExtResource("1_dyfpv")
+title = "Spawned"
+body = "It worked!"
+pause_game = true
+button_text = "Acknowledge"
+metadata/_custom_type_script = "uid://c33qcdra1gh5v"
+
+[sub_resource type="Resource" id="Resource_8b2sq"]
+script = ExtResource("4_04c4b")
+seconds = 60.0
+metadata/_custom_type_script = "uid://bhnhj21t6dmak"
+
+[resource]
+script = ExtResource("1_a3os3")
+ship = ExtResource("3_04c4b")
+spawn_at_team_port = true
+fallback_position = Vector2(0, 0)
+id = "1"
+display_name = "Test1"
+description = "TestShipSpawn"
+message_on_fire = SubResource("Resource_yypcg")
+trigger = SubResource("Resource_8b2sq")
+trigger_time = 100.0
+trigger_after_event = ""
+repeatable = false
+has_objective = false
+objective_time_limit = 0.0
+objective_description = ""
+metadata/_custom_type_script = "uid://k5xu5lyrplmj"

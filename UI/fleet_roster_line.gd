@@ -30,7 +30,7 @@ func update(newOrderType):
 	pass
 	
 func _on_button_pressed() -> void: 
-	fleet.set_selected(!fleet.isSelected) # Replace with function body.
+	fleet.set_selected(!fleet.isSelected)
 	
 func fleet_selected(fleet, is_selected):
 	selected.visible = is_selected

@@ -58,6 +58,8 @@ func _apply_influence_to_progress() -> void:
 		var dist = max(1.0, src.global_position.distance_to(origin))
 		net_influence += direction * supply / (1.0 + dist * PORT_INFLUENCE_FALLOFF)
 	progress = clamp(progress + net_influence * PORT_SCALE_TO_PROGRESS * _timer.wait_time, 0.0, 1.0)
+	var band := int(floor(progress * 10.0))
+	WorldState.set_fact("front.%s.progress_band" % name, band)
 
 func _get_influence_origin() -> Variant:
 	return null

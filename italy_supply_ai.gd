@@ -99,12 +99,12 @@ func _optimizer_assignments() -> void:
 	for f in assign_order:
 		if not f:
 			continue
-		if "queued_at" in f and f.queued_at != null:
-			continue
-		if f.merge_cooldown > 0 or f.split_cooldown > 0:
-			continue
-
-		if f.pending_merge_ticks > 0 or f.pending_split_ticks > 0:
+		var skip := ""
+		if f.queued_at != null: skip = "queued_at"
+		elif f.merge_cooldown > 0 or f.split_cooldown > 0: skip = "cooldown"
+		elif f.pending_merge_ticks > 0 or f.pending_split_ticks > 0: skip = "pending ticks"
+		if skip != "":
+			if f.team == 1: print(f.name, " skipped: ", skip)
 			continue
 
 		var candidates := []
@@ -131,7 +131,9 @@ func _optimizer_assignments() -> void:
 			if score < best_score:
 				best_score = score
 				best = c
-
+		if f.team == 1:
+			print(f.name, " carrying=", carrying, " candidates=", candidates.size(),
+				" chose=", best.type, " port=", best.port.name if best.port else "none")
 		# commit chosen mission into tentative_assignments and to the fleet
 		if best != null:
 			tentative_assignments[str(f.get_instance_id())] = best

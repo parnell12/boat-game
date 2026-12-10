@@ -2,8 +2,9 @@ extends Node2D
 
 @export var detection_manager: Node
 
-var team_fuel = 10000.0
-var team_fuel_regen = 1.0
+var max_fuel = 20000.0
+var team_fuel = 20000.0
+var team_fuel_regen = 15.0
 
 var team = 1
 var myfleets = []
@@ -49,7 +50,8 @@ signal selected_port_change(newSelectedPorts)
 signal selected_detections_change(newSelectedPorts)
 signal order_cancelled()
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
+	team_fuel=min(team_fuel+team_fuel_regen*delta, max_fuel)
 	queue_redraw()
 
 func _ready():
@@ -428,6 +430,8 @@ func select_in_rect(rect: Rect2, preserve_existing: bool):
 
 func onFleetSelected(fleet,selected):
 	if selected:
+		if not Input.is_key_pressed(KEY_CTRL):
+			deselect_all_fleets()
 		selectedFleets.append(fleet)
 	else:
 		selectedFleets.erase(fleet)
