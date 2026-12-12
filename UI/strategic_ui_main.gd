@@ -4,6 +4,7 @@ extends Control
 @export var fleet_roster_line_scene: PackedScene
 @export var subfleet_roster_line_scene: PackedScene
 @export var fleet_roster_list: Control
+@onready var merge_fleets_button: Button = $VBoxContainer/Workspace/LeftSlot/AllFleets/MergeFleets
 
 #alldetectionsroster
 @export var detection_line_scene: PackedScene
@@ -229,6 +230,10 @@ func on_selected_fleet_change(newSelectedFleets):
 	for fleet in prev_fleets:
 		fleet.orderRecieved.disconnect(_on_new_order)
 	prev_fleets = []
+	if newSelectedFleets.size() >1:
+		merge_fleets_button.show()
+	else:
+		merge_fleets_button.hide()
 	if newSelectedFleets.size() == 0:
 		_set_side_panel(selected_fleet_UI, false, right_panels)
 		print("no fleets selected")
@@ -346,6 +351,9 @@ func try_order_change(order: int):
 	player.pendingInput = order
 	player.order_cancelled.connect(on_order_cancelled)
 	order_picker.get_node("PendingIndicator").visible = true
+
+func merge_all_selected():
+	player.merge_all_selected()
 
 func on_order_cancelled():
 	order_picker.selected = prev_order

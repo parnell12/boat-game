@@ -594,9 +594,10 @@ ai = NodePath("../ItalyAI")
 detection_manager = NodePath("../DetectionManager")
 ship_spawner = NodePath("../ShipSpawner")
 
-[node name="Player" type="Node2D" parent="Controllers" node_paths=PackedStringArray("detection_manager", "cursor_controller") groups=["player_manager"]]
+[node name="Player" type="Node2D" parent="Controllers" node_paths=PackedStringArray("detection_manager", "fleet_manager", "cursor_controller") groups=["player_manager"]]
 script = ExtResource("1_qkojt")
 detection_manager = NodePath("../DetectionManager")
+fleet_manager = NodePath("../FleetManager")
 cursor_controller = NodePath("CursorController")
 
 [node name="InputOverlay" type="Node2D" parent="Controllers/Player"]

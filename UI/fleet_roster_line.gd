@@ -18,6 +18,8 @@ func _ready():
 func Setup(fleet, fleet_name, admiral_name, fleet_type):
 	fleet.orderRecieved.connect(update)
 	fleet.fleetSelected.connect(fleet_selected)
+	fleet.tree_exiting.connect(_on_fleet_tree_exiting)
+
 	fleet_text.text = fleet_name
 	admiral_text.text = admiral_name
 	if fleet.current_order != null:
@@ -26,8 +28,12 @@ func Setup(fleet, fleet_name, admiral_name, fleet_type):
 		order_text.text = "None"
 	self.fleet = fleet
 	
+func _on_fleet_tree_exiting():
+	if is_instance_valid(fleet) and fleet.is_queued_for_deletion():
+		queue_free()	
+	
 func update(newOrderType):
-	pass
+	order_text.text = fleet.current_order.OrderType.keys()[fleet.current_order.type]
 	
 func _on_button_pressed() -> void: 
 	fleet.set_selected(!fleet.isSelected)

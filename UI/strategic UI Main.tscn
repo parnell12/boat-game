@@ -541,6 +541,20 @@ stretch_mode = 5
 [node name="Control" type="Control" parent="VBoxContainer/Workspace/LeftSlot/AllFleets/ScrollContainer/MarginContainer/VBoxContainer/Basic Info Panel/VBoxContainer/HBoxContainer"]
 layout_mode = 2
 
+[node name="MergeFleets" type="Button" parent="VBoxContainer/Workspace/LeftSlot/AllFleets"]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.14
+anchor_top = 0.436
+anchor_right = 1.397
+anchor_bottom = 0.529
+offset_left = -3.05176e-05
+offset_top = 0.103989
+offset_right = -0.100037
+offset_bottom = -0.0940247
+text = "Merge"
+
 [node name="AllDetection" type="NinePatchRect" parent="VBoxContainer/Workspace/LeftSlot"]
 visible = false
 custom_minimum_size = Vector2(300, 200)
@@ -1428,19 +1442,19 @@ size_flags_horizontal = 3
 [node name="SplitOff" type="Button" parent="VBoxContainer/Workspace/RightSlot/SelectedFleet"]
 visible = false
 layout_mode = 1
-anchors_preset = 11
-anchor_left = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 21.0
-offset_top = 310.832
-offset_right = 90.0
-offset_bottom = -139.168
+anchors_preset = -1
+anchor_left = 1.17
+anchor_top = 0.565844
+anchor_right = 1.17
+anchor_bottom = 0.676955
+offset_left = 1.52588e-05
+offset_right = 92.0
 grow_horizontal = 0
 grow_vertical = 2
 theme_override_font_sizes/font_size = 9
 text = "Split off 
 selected ships"
+metadata/_edit_use_anchors_ = true
 
 [node name="SelectedPort" type="NinePatchRect" parent="VBoxContainer/Workspace/RightSlot"]
 visible = false
@@ -1834,6 +1848,7 @@ text = "New Recon Flight"
 [connection signal="toggled" from="VBoxContainer/TopBar/VBoxContainer/MarginContainer/HBoxContainer/PanelContainer/HBoxContainer/Button" to="." method="set_all_fleets_visible"]
 [connection signal="pressed" from="VBoxContainer/TopBar/VBoxContainer/MarginContainer/HBoxContainer/PanelContainer/HBoxContainer/Button3" to="." method="toggle_high_command_ui"]
 [connection signal="pressed" from="VBoxContainer/TopBar/VBoxContainer/MarginContainer/HBoxContainer/SpeedButton" to="." method="_on_SpeedButton_pressed"]
+[connection signal="pressed" from="VBoxContainer/Workspace/LeftSlot/AllFleets/MergeFleets" to="." method="merge_all_selected"]
 [connection signal="item_selected" from="VBoxContainer/Workspace/RightSlot/SelectedFleet/ScrollContainer/MarginContainer/VBoxContainer/Current_Order_Panel/VBoxContainer/HBoxContainer2/Order" to="." method="try_order_change"]
 [connection signal="pressed" from="VBoxContainer/Workspace/RightSlot/SelectedFleet/SplitOff" to="." method="_on_split_off"]
 [connection signal="pressed" from="VBoxContainer/Workspace/RightSlot/SelectedDetection/SplitOff" to="." method="_on_split_off"]

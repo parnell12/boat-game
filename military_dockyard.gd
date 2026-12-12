@@ -42,11 +42,15 @@ func _ready():
 			flag_box.add_child(flag_list)
 		flag_box.visible = false
 
-func _process(_delta: float) -> void:			
+func _process(delta):
 	for berth in berths:
 		if berth.occupied:
-			berth.occupied_by.hp+=0.1
-			if berth.occupied_by.hp == berth.occupied_by.maxHP:
+			var ship = berth.occupied_by
+			if not is_instance_valid(ship):
+				empty_berth(berth, false)   # ship was lost
+				continue
+			ship.hp = min(ship.hp + 0.1 * delta, ship.maxHP)
+			if ship.hp >= ship.maxHP:
 				empty_berth(berth)
 		
 func empty_berth(berth, repair_complete = true):
@@ -54,8 +58,8 @@ func empty_berth(berth, repair_complete = true):
 	berth.occupied = false
 	berth.occupied_by = null
 	if queued_ships.size()>0:
-		berth_ship( berth,queued_ships[0])
-	if repair_complete: #this means the berth is ejecting the fleet, rather than the ship trying to eject itself
+		berth_ship(berth, queued_ships.pop_front())
+	if repair_complete && (ship.fleet.inPort == self): #this means the berth is ejecting the fleet, rather than the ship trying to eject itself
 		for fleet_ship in ship.fleet.shipsIncluded:
 			if (fleet_ship in berths.map(func(element): return element.occupied_by) or fleet_ship in queued_ships):
 				return
@@ -80,7 +84,7 @@ func berth_ship(berth, ship):
 	berth["reserved_by"] = null
 	berth["occupied"] = true
 	berth["occupied_by"] = ship
-	incoming_ships.erase(self)
+	incoming_ships.erase(ship)
 
 func eject_fleet(fleet):
 	fleets_in_port.erase(fleet)
@@ -123,3 +127,18 @@ func _on_flag_pressed(fleet) -> void:
 		return
 	fleet_flag_clicked.emit(fleet)
 	fleet.set_selected(true)
+
+# Called when a fleet's repair order is dropped or replaced.
+func cancel_fleet(fleet) -> void:
+	var fleet_ships = fleet.shipsIncluded
+	for ship in fleet_ships:
+		queued_ships.erase(ship)
+		incoming_ships.erase(ship)
+	for berth in berths:
+		if berth["reserved_by"] in fleet_ships:
+			berth["reserved_by"] = null
+	# ships already berthed (including queued ships that got a berth
+	# while the fleet was still travelling)
+	for berth in berths:
+		if berth.occupied and berth.occupied_by in fleet_ships:
+			empty_berth(berth, false)

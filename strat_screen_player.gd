@@ -1,7 +1,7 @@
 extends Node2D
 
 @export var detection_manager: Node
-
+@export var fleet_manager: Node
 var max_fuel = 20000.0
 var team_fuel = 20000.0
 var team_fuel_regen = 15.0
@@ -18,6 +18,7 @@ var selectingIntel = true
 var selectedFleets = []
 var selectedPorts= []
 var selectedDetections= []
+var _box_selecting := false   # true while select_in_rect is adding fleets
 
 
 #controls management
@@ -211,10 +212,11 @@ func _unhandled_input(event: InputEvent) -> void:
 					if is_dragging:
 						drag_end = get_pos.call()
 						var rect := Rect2(drag_start, drag_end - drag_start).abs()
-						select_in_rect(rect, Input.is_key_pressed(KEY_SHIFT))
+						var additive := Input.is_key_pressed(KEY_SHIFT) or Input.is_key_pressed(KEY_CTRL)
+						select_in_rect(rect, additive)
 						is_dragging = false
 					else:
-						if not Input.is_key_pressed(KEY_SHIFT):
+						if not Input.is_key_pressed(KEY_SHIFT) and not Input.is_key_pressed(KEY_CTRL):
 							deselect_all()
 							print("blank press")
 
@@ -372,7 +374,6 @@ func enter_targetting_mode(mode):
 		nextMouseOptions.Force_Move:
 			cursor_controller.set_mode(CursorController.CursorMode.FORCE_MOVE)
 
-
 func _draw():
 	if is_dragging:
 		var rect := Rect2(drag_start, drag_end - drag_start).abs()
@@ -396,13 +397,15 @@ func select_in_rect(rect: Rect2, preserve_existing: bool):
 	
 	# --- EXISTING FLEET SELECTION ---
 	if selectingFleets:
+		_box_selecting = true
 		for result in results:
 			var fleet = result.collider.get_parent()
 			if fleet and fleet is mil_fleet and not selectedFleets.has(fleet) and fleet.visible:
 				fleet.set_selected(true)
 			elif fleet and fleet is supplyFleet:
-				pass
+				pass	
 				#print(fleet.shipsIncluded)
+		_box_selecting = false
 		if selectedFleets.size() > 0:
 			return
 
@@ -428,11 +431,19 @@ func select_in_rect(rect: Rect2, preserve_existing: bool):
 					selected_detections_change.emit(selectedDetections)
 		return
 
-func onFleetSelected(fleet,selected):
+func _is_additive() -> bool:
+	return _box_selecting or Input.is_key_pressed(KEY_CTRL)
+
+func onFleetSelected(fleet, selected):
 	if selected:
-		if not Input.is_key_pressed(KEY_CTRL):
-			deselect_all_fleets()
-		selectedFleets.append(fleet)
+		if not _is_additive():
+			# deselect everyone EXCEPT the fleet being selected
+			print("here")
+			for other in selectedFleets.duplicate():
+				if other != fleet:
+					other.set_selected(false)
+		if not selectedFleets.has(fleet):
+			selectedFleets.append(fleet)
 	else:
 		selectedFleets.erase(fleet)
 	selected_fleet_change.emit(selectedFleets)
@@ -476,6 +487,9 @@ func on_enemy_lost(intel_node):
 	if enemies_detected.has(intel_node):
 		enemies_detected.erase(intel_node)
 
+func issue_hold_order(fleet: mil_fleet, delayed := false):
+	OrderDispatcher.dispatch(fleet, OrderFactory.hold(), delayed)
+
 func issue_move_order(fleet: mil_fleet, pos: Vector2, delayed := false):
 	OrderDispatcher.dispatch(fleet, OrderFactory.move(pos), delayed)
 
@@ -486,7 +500,7 @@ func issue_roam_order(fleet: mil_fleet, center: Vector2, area: Array[Vector2], d
 	OrderDispatcher.dispatch(fleet, OrderFactory.roam(center, area), delayed)
 
 func issue_merge_order(fleet: mil_fleet, target, delayed := false):
-	OrderDispatcher.dispatch(fleet, OrderFactory.merge(target, null,null), delayed)
+	OrderDispatcher.dispatch(fleet, OrderFactory.merge(target, fleet_manager.merge_fleets,null), delayed)
 
 func issue_repair_order(fleet: mil_fleet, potential_ports := [], delayed := false):
 	if potential_ports.is_empty():
@@ -535,3 +549,14 @@ func _get_context_target(pos: Vector2):
 				return {"type": "port", "target": mil_dock}
 
 	return {"type": "none", "target": null}
+
+func merge_all_selected(delayed := false) -> void:
+	if selectedFleets.size() < 2:
+		return
+
+	var primary_fleet = selectedFleets[0]
+	issue_hold_order(primary_fleet, delayed)
+	for i in range(1, selectedFleets.size()):
+		var fleet = selectedFleets[i]
+
+		issue_merge_order(fleet, primary_fleet, delayed)

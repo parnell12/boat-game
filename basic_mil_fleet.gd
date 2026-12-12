@@ -8,6 +8,10 @@ var flagship:Node2D
 var designation: String #set by fleet manager - looks like A, A1, B etc
 var targetDestinations = []
 var isSelected
+
+#merging
+var incomingMerges = []
+
 #patrolling
 var patrolling
 var patrol_points: Array[Vector2] = []
@@ -15,6 +19,12 @@ var patrol_index: int = 0
 #repairing
 var reserved_berths = {}
 var inPort = null # which which which, port are you in.
+
+#holding
+var _hold_elapsed: float = 0.0
+
+#repairing (continued)
+var _repairs_done_early := false   # all ships finished repairs before the fleet reached port
 
 var current_order: FleetOrder
 var pending_orders: Array[FleetOrder]
@@ -24,49 +34,115 @@ var fuel_consumption
 
 signal fleetSelected(fleet, selectedBool)
 signal orderRecieved(orderType)
+# Fired whenever an order stops being current, for ANY reason.
+# reason examples: "replaced", "completed", "target lost", "timeout", "ships joined"
+signal orderEnded(order, reason)
 signal engagingTarget(thisfleet, target)
 
-# Called when the node enters the scene tree for the first time.
 
-		
+# ============================================================
+# ORDER LIFECYCLE
+# ============================================================
+# Rules:
+#   - Never write `current_order = null` anywhere else. Use _drop_order()
+#     (order abandoned / invalid) or _complete_order() (order finished,
+#     advance to the next queued order).
+#   - Every order type's side effects are undone in _cleanup_order().
+
 func accept_order(order: FleetOrder):
+	# Clean up whatever we were doing before we overwrite it
+	if current_order != null:
+		var old = current_order
+		_cleanup_order(old)
+		orderEnded.emit(old, "replaced")
 	current_order = order
 	orderRecieved.emit(order.type)
 	_on_new_order()
-	print(order.type)
+	print(self, " order type recieved ", order.type)
+
+# Order abandoned or became invalid. Does NOT advance the queue.
+func _drop_order(reason: String = "dropped") -> void:
+	_end_order(false, reason)
+
+# Order finished successfully. Advances to the next pending order if any.
+func _complete_order(reason: String = "completed") -> void:
+	_end_order(true, reason)
+
+func _end_order(advance: bool, reason: String) -> void:
+	var finished = current_order
+	if finished == null:
+		return
+	_cleanup_order(finished)
+	current_order = null
+	orderEnded.emit(finished, reason)
+	if advance and pending_orders.size() > 0:
+		accept_order(pending_orders.pop_front())
+
+# Undo everything an order set up. Must be safe to call more than once
+# and safe when targets have already been freed.
+func _cleanup_order(order: FleetOrder) -> void:
+	match order.type:
+		FleetOrder.OrderType.MERGE:
+			if is_instance_valid(order.target) and "incomingMerges" in order.target:
+				order.target.incomingMerges.erase(self)
+		FleetOrder.OrderType.REPAIR:
+			_cleanup_repair(order)
+		FleetOrder.OrderType.PATROL:
+			patrol_points.clear()
+			patrol_index = 0
+			queue_redraw()
+		FleetOrder.OrderType.HOLD:
+			_hold_elapsed = 0.0
+		_:
+			pass
+
+func _cleanup_repair(order: FleetOrder) -> void:
+	var dy = order.target
+	if is_instance_valid(dy):
+		# Releases reservations, leaves the queue, frees any berths our ships hold
+		dy.cancel_fleet(self)
+	_repairs_done_early = false
+	# NOTE: deliberately NOT calling exit_port(). A fleet that is docked stays
+	# docked until it next moves (_move_towards handles leaving).
+
+
+func _exit_tree() -> void:
+	# Fleet is being freed (disbanded, merged away, scene change)
+	if current_order != null:
+		_cleanup_order(current_order)
+	if inPort != null and is_instance_valid(inPort):
+		inPort.eject_fleet(self)
+
 
 # Called when a new order is accepted
 func _on_new_order() -> void:
 	match current_order.type:
 		FleetOrder.OrderType.ESCORT:
 			_setup_escort()
-			#print(self," escorting")
+		FleetOrder.OrderType.HOLD:
+			_setup_hold()
 		FleetOrder.OrderType.MOVE:
-			#print(self," moving")
 			pass
 		FleetOrder.OrderType.REPAIR:
 			_setup_repair()
-			pass
 		FleetOrder.OrderType.PATROL:
-			#print(self," patrolling")
 			_setup_patrol()
 		FleetOrder.OrderType.INTERCEPT:
-			#print(self," intercepting")
 			pass
 		FleetOrder.OrderType.MERGE:
-			#print(self," merging")
 			current_order.target.incomingMerges.append(self)
 		_:
 			pass
-		
+
 func _process(delta: float) -> void:
 	queue_redraw()
 	if current_order == null:
 		return
-	#print(current_order.type, " ",navigation_agent.target_position)
 	match current_order.type:
 		FleetOrder.OrderType.ESCORT:
 			_update_escort(delta)
+		FleetOrder.OrderType.HOLD:
+			_update_hold(delta)
 		FleetOrder.OrderType.MOVE:
 			_update_move(delta)
 		FleetOrder.OrderType.PATROL:
@@ -81,6 +157,8 @@ func _process(delta: float) -> void:
 			_update_engage(delta)
 		FleetOrder.OrderType.REPAIR:
 			_update_repair(delta)
+		_:
+			pass
 	if speed>1.0:
 		controller.team_fuel -= fuel_consumption * delta
 
@@ -142,12 +220,68 @@ func _get_valid_patrol_point(point: Vector2, nav_agent: NavigationAgent2D) -> Ve
 	var nav_map := nav_agent.get_navigation_map()
 	return NavigationServer2D.map_get_closest_point(nav_map, point)
 
+# HOLD order extra_data (all optional):
+#   "wait_for_ships": Array   - complete when ALL of these ships are in this fleet.
+#                               Dropped if any of them is freed (sunk) first.
+#   "until":          Callable - func(fleet) -> bool. Complete when it returns true.
+#   "abort_if":       Callable - func(fleet) -> bool. Drop the order when true.
+#   "timeout":        float    - game-time seconds. Completes with reason "timeout".
+# With none of these set, the hold lasts until another order replaces it
+# (this is what a freshly created fleet gets).
+func _setup_hold() -> void:
+	_hold_elapsed = 0.0
+	# Nothing to cancel if we aren't in the tree yet (fleet creation)
+	if not is_inside_tree() or navigation_agent == null:
+		return
+	# Clearing the nav target at our own position makes us stop.
+	# Deliberately NOT calling exit_port(): holding in port stays in port.
+	set_movement_target(global_position)
+
+func _update_hold(delta: float) -> void:
+	var extra = current_order.extra_data
+	_hold_elapsed += delta
+
+	# 1) Abort condition
+	var abort_cb = extra.get("abort_if", null)
+	if abort_cb is Callable and abort_cb.is_valid() and abort_cb.call(self):
+		_drop_order("hold aborted")
+		return
+
+	# 2) Waiting for specific ships to join us
+	var wait_ships: Array = extra.get("wait_for_ships", [])
+	if not wait_ships.is_empty():
+		var all_joined := true
+		for s in wait_ships:
+			if not is_instance_valid(s):
+				_drop_order("awaited ship lost")
+				return
+			if s.fleet != self:
+				all_joined = false
+		if all_joined:
+			_complete_order("ships joined")
+			return
+
+	# 3) Custom completion predicate
+	var until_cb = extra.get("until", null)
+	if until_cb is Callable and until_cb.is_valid() and until_cb.call(self):
+		_complete_order("condition met")
+		return
+
+	# 4) Timeout
+	var timeout: float = extra.get("timeout", 0.0)
+	if timeout > 0.0 and _hold_elapsed >= timeout:
+		_complete_order("timeout")
+		return
+
 func _setup_repair():
 	var dockyards = current_order.extra_data["potential_dockyards"]
 	var target_dockyard := choose_best_dockyard(dockyards)
 	if target_dockyard == null:
+		# Nothing to repair at - don't sit on a dead order
+		_drop_order("no dockyard")
 		return
 	reserved_berths.clear()
+	_repairs_done_early = false
 	for ship in shipsIncluded:
 		var berth_index = target_dockyard.reserve_berth(ship)
 		if berth_index == -1:
@@ -156,7 +290,10 @@ func _setup_repair():
 		else:
 			reserved_berths[ship] = berth_index
 	current_order.target = target_dockyard
-	_move_towards(current_order.target.global_position)
+	if inPort == target_dockyard:
+		_berth_reserved_ships()   # already docked - no need to sail anywhere
+	else:
+		_move_towards(target_dockyard.global_position)
 
 func choose_best_dockyard(dockyards: Array) -> Node2D:
 	if dockyards.is_empty():
@@ -181,24 +318,13 @@ func choose_best_dockyard(dockyards: Array) -> Node2D:
 
 		if any_free:
 			# CASE A — At least one dockyard has free berths
-			# More free berths = better (negative weight)
-			# Shorter distance = better
-			#
-			# Weighting:
-			#   free berths dominate choice
-			#   distance breaks ties
+			# More free berths = better (negative weight), distance breaks ties
 			score = -free * 1000 + distance
-
 		else:
 			# CASE B — No free berths anywhere
-			# Use queue + incoming load + distance
+			# fewer queued, fewer incoming, shorter distance = better
 			var queued  = dy.queued_ships.size()
 			var incoming = dy.incoming_ships.size()
-
-			# Weighted scoring:
-			#   fewer queued ships = better
-			#   fewer incoming ships = better
-			#   shorter distance = better
 			score = queued * 100 + incoming * 50 + distance
 
 		if score < best_score:
@@ -216,13 +342,15 @@ func _count_free_berths(dy) -> int:
 
 # --- Behavior implementations ---
 func _update_escort(_delta: float) -> void:
-	if current_order.target and current_order.target.is_inside_tree():
-		var target_pos = current_order.target.global_position
-		_move_towards(target_pos)
+	var target = current_order.target
+	if is_instance_valid(target) and target.is_inside_tree():
+		_move_towards(target.global_position)
+	else:
+		# Convoy gone (sunk / disbanded) - escort order is meaningless now
+		_drop_order("escort target lost")
 
 func _update_move(_delta: float) -> void:
 	#change to setup
-	print("moving")
 	_move_towards(current_order.position)
 
 func _update_patrol(_delta: float) -> void:
@@ -238,8 +366,8 @@ func _update_patrol(_delta: float) -> void:
 	_move_towards(patrol_points[patrol_index])
 
 func _update_intercept(_delta: float) -> void:
-	if current_order.attackTarget == null:
-		#need to ask for new order?
+	if not is_instance_valid(current_order.attackTarget):
+		_drop_order("intercept target lost")
 		return
 
 	# Extract target data
@@ -258,27 +386,49 @@ func _update_intercept(_delta: float) -> void:
 	_move_towards(predicted_pos)
 
 func _update_repair(_delta):
-	if current_order.target == null:
+	if not is_instance_valid(current_order.target):
+		_drop_order("dockyard lost")
 		return
 	if inPort == current_order.target:
 		return
-	if navigation_agent.is_navigation_finished() and (current_order.target.global_position-global_position).length()<5:
-		var eraseKeys = []
+	if _has_arrived_at(current_order.target):
 		enter_port(current_order.target)
-		for ship in reserved_berths.keys():
-			var berth_index = reserved_berths[ship]
-			if berth_index != null:
-				current_order.target.berth_ship(current_order.target.berths[berth_index],ship)
-				eraseKeys.append(ship)
-		for key in eraseKeys:
-			reserved_berths.erase(key)
-	
+		_berth_reserved_ships()
+		if _repairs_done_early:
+			_complete_order("repaired")
+
+# Move the ships we hold reservations for into their berths.
+# Docking and berthing are separate steps: a fleet can be docked with nobody berthed.
+func _berth_reserved_ships() -> void:
+	var dy = current_order.target
+	var eraseKeys = []
+	for ship in reserved_berths.keys():
+		var berth_index = reserved_berths[ship]
+		if berth_index != null:
+			dy.berth_ship(dy.berths[berth_index], ship)
+			eraseKeys.append(ship)
+	for key in eraseKeys:
+		reserved_berths.erase(key)
+
+func _has_arrived_at(node: Node2D) -> bool:
+	return navigation_agent.is_navigation_finished() \
+		and (node.global_position - global_position).length() < 5
+
+# Called by the dockyard when the last of this fleet's ships leaves its berth.
+# REPAIR is the whole "return to port, repair, stay" order: once repairs are
+# done the order completes but the fleet STAYS docked until it next moves.
 func on_repair_complete():
-		exit_port()
-		if pending_orders.size()>0:
-			accept_order(pending_orders[0])
-		else:
-			current_order = null
+	if current_order == null or current_order.type != FleetOrder.OrderType.REPAIR:
+		return   # stale callback (order was replaced) - ignore
+	if inPort != current_order.target:
+		# queued ships got berths and finished while we were still sailing in;
+		# finish the order when we arrive
+		_repairs_done_early = true
+		return
+	# Stay docked: _move_towards() will take us out when we next sail.
+	# Advances to the next pending order if there is one (and pops it from
+	# the queue), otherwise leaves the fleet with no order.
+	_complete_order("repaired")
 
 func enter_port(port: dockyard):
 	inPort = port
@@ -286,6 +436,8 @@ func enter_port(port: dockyard):
 	port.admit_fleet(self)
 
 func exit_port():
+	if inPort == null:
+		return
 	inPort.eject_fleet(self)
 	inPort = null
 	visible = true
@@ -293,7 +445,7 @@ func exit_port():
 func _update_merge(_delta):
 	if not is_instance_valid(current_order.target):
 		# target already disbanded (e.g. merged elsewhere first) — drop the order
-		current_order = null
+		_drop_order("merge target lost")
 		return
 	set_movement_target(current_order.target.global_position)
 	if (current_order.target.global_position - global_position).length() < current_order.extra_data.mergeDistance:
@@ -302,16 +454,16 @@ func _update_merge(_delta):
 
 func _update_shadow(_delta):
 	var target = current_order.attackTarget
-	if target == null or not target.is_live:
-		current_order = null
+	if not is_instance_valid(target) or not target.is_live:
+		_drop_order("shadow target lost")
 		return
 	var moveTarget = target.position + 50*((global_position - target.position).normalized())
 	set_movement_target(moveTarget)
 
 func _update_engage(_delta):
 	var target = current_order.attackTarget
-	if target == null or not target.is_live:
-		current_order = null
+	if not is_instance_valid(target) or not target.is_live:
+		_drop_order("engage target lost")
 		return
 	set_movement_target(target.position)
 	var now = Time.get_ticks_msec() / 1000.0

@@ -48,13 +48,10 @@ func _ready() -> void:
 	add_child(t)
 
 func _on_fact_changed(key: String, _value) -> void:
-	print("fact changed", key, _value)
 	for event in _watchers.get(key, []):
-		print(event, " checked")
 		if event.fired and not event.repeatable:
 			continue
 		if event.trigger.is_met():
-			print(event, " fired")
 			_fire(event)
 
 func _process(delta):

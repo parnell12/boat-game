@@ -98,7 +98,7 @@ func disbandFleet(fleet:Node2D):
 				team_designation_pools[fleet.team].append(fleet.designation)
 		fleets.erase(fleet)
 		fleet.queue_free()
-	fleetRemoved.emit(fleet)
+		fleetRemoved.emit(fleet)
 
 
 #battleManagement

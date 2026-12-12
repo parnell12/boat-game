@@ -2,8 +2,6 @@ extends mil_fleet
 class_name aiFleet
 
 
-var incomingMerges = []
-
 func _unhandled_input(_event: InputEvent) -> void:
 	pass
 
@@ -32,18 +30,12 @@ func _draw():
 
 func _update_engage(delta):
 	if !is_instance_valid(current_order.attackTarget):
-		current_order = null
+		_drop_order("no target")
 		return
-	# FIX: was calling is_point_dangerous with only one argument, while
-	# every call site in enemyai.txt passes a threat threshold too — this
-	# mismatched either the function's real signature or silently used a
-	# different (possibly default) threshold than the rest of the AI logic.
-	# `controller` is set by FleetManager.createMilFleet() to the AI node,
-	# which exposes acceptable_threat_level.
 	var threat_threshold = controller.acceptable_threat_level if controller and "acceptable_threat_level" in controller else 0.4
 	if ThreatZoneManager.is_point_dangerous(current_order.attackTarget.position, threat_threshold):
 		print("danger, " ,self, " ignoring mission")
-		current_order = null
+		_drop_order("threat")
 	else:
 		super(delta)
 

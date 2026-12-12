@@ -28,6 +28,8 @@ static func merge(target, function, distance) -> FleetOrder:
 	var o := FleetOrder.new()
 	o.type = FleetOrder.OrderType.MERGE
 	o.target = target
+	if distance == null:
+		distance = 5
 	o.extra_data = {"mergeFunction": function, "mergeDistance":distance}
 	return o
 
@@ -55,7 +57,7 @@ static func engage(target) -> FleetOrder:
 #stay stil
 static func hold() -> FleetOrder:
 	var o := FleetOrder.new()
-	o.type = FleetOrder.OrderType.NONE
+	o.type = FleetOrder.OrderType.HOLD
 	return o
 
 #move to an enemy fleet (but do not attack automatically)
