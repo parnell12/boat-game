@@ -4,7 +4,7 @@ class_name firing_solution_computer
 
 var range_table: Array #dicts of range, angle, time
 var controlled_guns: Array # turrets 
-var uncertainty_factor: float = 0.0  # 0 = perfect, 1 = max error
+var uncertainty_factor: float = 0.1  # 0 = perfect, 1 = max error
 var target: ShipInfo
 var firing_range
 var gun_type
@@ -17,6 +17,7 @@ func load_range_table(filename: String) -> void:
 	var text = file.get_as_text()
 	range_table = JSON.parse_string(text)
 	firing_range = range_table[-1].range
+	print(firing_range)
 	file.close()
 
 func assign_target(assigning_target: ShipInfo, _parentShip:Ship):
@@ -29,9 +30,11 @@ func _on_shell_impacted(_position,_vector_to_target):
 	pass
 
 func setup(gun_res, shell_res):
-	load_range_table( "res://tables/%s_%s.json" % [gun_res.resource_path.get_file(), shell_res.resource_path.get_file()])
+	load_range_table( "res://tables/firingtables/%s_%s.json" % [gun_res.resource_path.get_file(), shell_res.resource_path.get_file()])
 	gun_type = gun_res
 	#called when creating the ship
+
+
 
 func compute_solution(computation_target:ShipInfo, ship: Node) -> Dictionary:
 	var target_samples = computation_target.last5Positions

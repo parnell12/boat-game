@@ -68,6 +68,7 @@ func loadBattle(fleets: Array, _battleMap):
 	await get_tree().process_frame
 	
 	_battle_ready = true
+	
 	# At this point, everything is in the tree and initialized,
 	# but processing is disabled until the player clicks.
 
@@ -85,7 +86,7 @@ func startBattle():
 	get_tree().current_scene = _battle_instance
 	await get_tree().process_frame
 	_battle_instance.setup(_preloaded_ships)
-	get_tree().paused = true
+	get_tree().paused = false
 	# Enable processing now that the player has clicked
 
 func autoresolveBattle():

@@ -9,6 +9,12 @@ var dateText
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	var t := Timer.new()
+	t.wait_time = 1.0
+	t.autostart = true
+	t.timeout.connect(func(): WorldState.set_fact("days_passed", date))
+	t.timeout.connect(func(): WorldState.set_fact("seconds_in_day", time))
+	add_child(t)
 	time = 0
 	date =0
 	timeText = UIparent.timeText

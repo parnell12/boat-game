@@ -10,7 +10,6 @@ signal objective_failed(event: StoryEvent)
 var events: Array[StoryEvent] = []
 var active_objectives: Dictionary = {}   # event_id -> { "event": StoryEvent, "elapsed": float, "check": Callable }
 var completed_events: Dictionary = {}    # event_id -> true
-var game_clock: float = 0.0
 
 # story_event_manager.gd
 var _watchers: Dictionary = {}     # fact key -> Array[StoryEvent]
@@ -25,7 +24,6 @@ func setup(fleet_manager: Node2D, ai: Node, detection_manager: Node, ship_spawne
 	AI = ai
 	DetectionManager = detection_manager
 	ShipSpawner = ship_spawner
-	game_clock = 0.0 
 
 func register_event(path: String) -> void:
 	var event: StoryEvent = load(path).duplicate(true)
@@ -41,11 +39,6 @@ func register_event(path: String) -> void:
 
 func _ready() -> void:
 	WorldState.fact_changed.connect(_on_fact_changed)
-	var t := Timer.new()
-	t.wait_time = 1.0
-	t.autostart = true
-	t.timeout.connect(func(): WorldState.set_fact("clock", game_clock))
-	add_child(t)
 
 func _on_fact_changed(key: String, _value) -> void:
 	for event in _watchers.get(key, []):
@@ -55,7 +48,6 @@ func _on_fact_changed(key: String, _value) -> void:
 			_fire(event)
 
 func _process(delta):
-	game_clock += delta
 	_update_objectives(delta)
 
 func _fire(event: StoryEvent):

@@ -12,6 +12,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_yyo5n")
 skip_button_path = NodePath("Panel/Button")
+canvas_path = NodePath("Control")
 _label = NodePath("ScrollContainer/RichTextLabel")
 _scroll = NodePath("ScrollContainer")
 
@@ -43,7 +44,7 @@ anchors_preset = -1
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 41.0
-offset_top = 43.0
+offset_top = 485.0
 offset_right = -203.0
 offset_bottom = -55.0
 
@@ -53,3 +54,10 @@ size_flags_horizontal = 3
 size_flags_vertical = 3
 bbcode_enabled = true
 fit_content = true
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 1
+anchor_right = 0.997
+anchor_bottom = 0.778
+offset_right = 0.455933
+offset_bottom = -0.144043

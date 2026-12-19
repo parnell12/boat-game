@@ -20,6 +20,7 @@ var pan_velocity := Vector2.ZERO
 var target_velocity := Vector2.ZERO
 
 func _ready():
+	print("Camera processing")
 	set_process(true)
 
 func _input(event):

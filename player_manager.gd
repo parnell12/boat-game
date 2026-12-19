@@ -51,8 +51,8 @@ func setup(ships):
 		ship.rightClicked.connect(shipRightClicked)
 	for ship in friendlyShips:
 		ship.Ship_Selected.connect(_on_new_selection)
-	print("looking for camera")
 	camera = get_viewport().get_camera_2d()
+	print(camera)
 
 func on_plane_destroyed(p):
 	print("player called")

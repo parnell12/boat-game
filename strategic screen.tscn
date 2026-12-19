@@ -1,4 +1,4 @@
-[gd_scene load_steps=167 format=3 uid="uid://3kbmmbpqovgr"]
+[gd_scene load_steps=172 format=3 uid="uid://3kbmmbpqovgr"]
 
 [ext_resource type="Texture2D" uid="uid://bdnioiwvvjgaw" path="res://Mediterranean_Sea_location_map_(blank).svg" id="1_deeo4"]
 [ext_resource type="Script" uid="uid://bxol3q38ab1tk" path="res://strat_screen_player.gd" id="1_qkojt"]
@@ -146,9 +146,12 @@
 [ext_resource type="Resource" uid="uid://uc5qmsinjm1l" path="res://premade scenes/Premade_ships/Regia Marina/SSs/Durbo.tres" id="123_nouvm"]
 [ext_resource type="Resource" uid="uid://bfxk21kaoeec3" path="res://premade scenes/Premade_ships/Regia Marina/SSs/Enrico Dandolo.tres" id="124_0a8sh"]
 [ext_resource type="Script" uid="uid://p8y6mxiho622" path="res://cursor_controller.gd" id="138_pg3oc"]
+[ext_resource type="Resource" uid="uid://cm2bx4m7ukxtr" path="res://premade scenes/Premade_ships/Royal Navy/BBs/Nelson.tres" id="139_5deed"]
 [ext_resource type="Script" uid="uid://q866f6swvfpm" path="res://high_command.gd" id="139_rsix4"]
 [ext_resource type="Script" uid="uid://d2lhcm4apcyuk" path="res://military_industrial_complex.gd" id="140_2fhxk"]
+[ext_resource type="Resource" uid="uid://bx6fcxvah1vd6" path="res://premade scenes/Premade_ships/Royal Navy/CLs/Perth.tres" id="140_oo653"]
 [ext_resource type="Resource" uid="uid://crk8vrfnxx4sg" path="res://TechTree/Tizard Mission.tres" id="141_228e6"]
+[ext_resource type="Resource" uid="uid://c024l3eos1x7e" path="res://premade scenes/Premade_ships/Royal Navy/CLs/Sydney.tres" id="141_elkwf"]
 [ext_resource type="Script" uid="uid://bvfl143udox67" path="res://manufacturer_tech_tree.gd" id="141_qe8f4"]
 [ext_resource type="Resource" uid="uid://b3hth34w576k7" path="res://TechTree/Vickers-Armstrongs.tres" id="143_guv52"]
 [ext_resource type="Script" uid="uid://cbu7qlx370fw7" path="res://scene_setup.gd" id="152_3hquf"]
@@ -218,7 +221,7 @@ script = ExtResource("9_exl0m")
 flagship = ExtResource("13_0a3q8")
 admiral = "Italian Guy"
 otherships = Array[ExtResource("5_f5udg")]([ExtResource("14_exl0m"), ExtResource("13_g7thh"), ExtResource("23_7waw0"), ExtResource("27_f8ctg"), ExtResource("25_wmbha"), ExtResource("26_qhrsm"), ExtResource("27_otxi6"), ExtResource("28_3nu5b"), ExtResource("29_rtvla"), ExtResource("31_3nu5b"), ExtResource("32_rtvla"), ExtResource("33_74pso"), ExtResource("34_eaowu"), ExtResource("35_k4nbf"), ExtResource("36_kgvm6"), ExtResource("37_f8ctg"), ExtResource("38_scx2m"), ExtResource("39_hqia5"), ExtResource("40_jhr3e"), ExtResource("41_nm4mo"), ExtResource("42_bhj5y"), ExtResource("43_gk3xx"), ExtResource("44_evvj7"), ExtResource("45_cb7fq"), ExtResource("46_uppg1"), ExtResource("47_erh1l"), ExtResource("48_wp0v8"), ExtResource("49_7qogk"), ExtResource("50_i0fep"), ExtResource("51_5pmgx"), ExtResource("52_wgmum"), ExtResource("53_7xnin"), ExtResource("14_exl0m"), ExtResource("54_gqh1y"), ExtResource("55_h45wv"), ExtResource("56_ukcdw"), ExtResource("57_bt66a"), ExtResource("58_y7eug"), ExtResource("59_kx5bl"), ExtResource("60_dgbim")])
-startingPos = Vector2(-18, -90)
+startingPos = Vector2(0, 0)
 metadata/_custom_type_script = "uid://cfvqley11ubey"
 
 [sub_resource type="Resource" id="Resource_50763"]
@@ -226,7 +229,7 @@ script = ExtResource("9_exl0m")
 flagship = ExtResource("63_ukcdw")
 admiral = "Huntington"
 otherships = Array[ExtResource("5_f5udg")]([ExtResource("64_bt66a"), ExtResource("65_y7eug"), ExtResource("66_kx5bl"), ExtResource("67_dgbim"), ExtResource("68_wt3oi"), ExtResource("69_4gk35"), ExtResource("70_i6lev"), ExtResource("71_4622c"), ExtResource("72_breap"), ExtResource("73_yjr78"), ExtResource("74_4jg8c"), ExtResource("75_uy4s3"), ExtResource("76_dhulf"), ExtResource("77_qlsq4"), ExtResource("78_aikgk"), ExtResource("79_axc2b"), ExtResource("80_v1wis"), ExtResource("81_l0fe7"), ExtResource("82_byqnp"), ExtResource("83_4tsq5"), ExtResource("84_rsk4t"), ExtResource("85_u0vvb"), ExtResource("86_smjl6"), ExtResource("87_ib225"), ExtResource("88_hi7my")])
-startingPos = Vector2(510, 328)
+startingPos = Vector2(0, 15)
 metadata/_custom_type_script = "uid://cfvqley11ubey"
 
 [sub_resource type="Resource" id="Resource_umr1u"]
@@ -235,6 +238,22 @@ flagship = ExtResource("84_bx3gm")
 admiral = "italian sub guy"
 otherships = Array[ExtResource("5_f5udg")]([ExtResource("85_pg3oc"), ExtResource("86_rsix4"), ExtResource("87_2fhxk"), ExtResource("88_228e6"), ExtResource("89_gar18"), ExtResource("90_qe8f4"), ExtResource("91_guv52"), ExtResource("92_wq0ew"), ExtResource("93_ig7bs"), ExtResource("94_83ddw"), ExtResource("95_0sexl"), ExtResource("96_7xhx3"), ExtResource("97_mcnsr"), ExtResource("98_i3rfg"), ExtResource("99_3hquf"), ExtResource("100_07vph"), ExtResource("101_jkk2w"), ExtResource("102_5deed"), ExtResource("103_oo653"), ExtResource("104_elkwf"), ExtResource("105_401eo"), ExtResource("106_hoyhd"), ExtResource("107_w20tb"), ExtResource("108_5cn26"), ExtResource("109_bng1e"), ExtResource("110_lvauk"), ExtResource("111_bektd"), ExtResource("112_ox4gr"), ExtResource("113_d2lb6"), ExtResource("114_bi6l2"), ExtResource("115_kcbge"), ExtResource("116_c4ycu"), ExtResource("117_u4wy7"), ExtResource("118_ofgls"), ExtResource("119_nick4"), ExtResource("120_ewa6u"), ExtResource("121_7enuw"), ExtResource("122_6lp5h"), ExtResource("123_nouvm"), ExtResource("124_0a8sh")])
 startingPos = Vector2(-18, -90)
+metadata/_custom_type_script = "uid://cfvqley11ubey"
+
+[sub_resource type="Resource" id="Resource_401eo"]
+script = ExtResource("9_exl0m")
+flagship = ExtResource("26_qhrsm")
+admiral = "balhitaly"
+otherships = Array[ExtResource("5_f5udg")]([ExtResource("42_bhj5y"), ExtResource("56_ukcdw")])
+startingPos = Vector2(-300, -300)
+metadata/_custom_type_script = "uid://cfvqley11ubey"
+
+[sub_resource type="Resource" id="Resource_hoyhd"]
+script = ExtResource("9_exl0m")
+flagship = ExtResource("139_5deed")
+admiral = "asd"
+otherships = Array[ExtResource("5_f5udg")]([ExtResource("140_oo653"), ExtResource("141_elkwf"), ExtResource("78_aikgk")])
+startingPos = Vector2(-300, -315)
 metadata/_custom_type_script = "uid://cfvqley11ubey"
 
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_eokbr"]
@@ -625,7 +644,7 @@ fleetManager = NodePath("../../FleetManager")
 
 [node name="ShipSpawner" type="Node2D" parent="Controllers" node_paths=PackedStringArray("fleetManager")]
 script = ExtResource("3_k6brs")
-fleetsToSpawn = Array[ExtResource("9_exl0m")]([SubResource("Resource_e4ln4"), SubResource("Resource_50763"), SubResource("Resource_umr1u")])
+fleetsToSpawn = Array[ExtResource("9_exl0m")]([SubResource("Resource_e4ln4"), SubResource("Resource_50763"), SubResource("Resource_umr1u"), SubResource("Resource_401eo"), SubResource("Resource_hoyhd")])
 convoys = [[ExtResource("18_3erwr"), ExtResource("18_3erwr"), ExtResource("18_3erwr"), ExtResource("18_3erwr"), ExtResource("18_3erwr"), ExtResource("18_3erwr")], [ExtResource("18_3erwr"), ExtResource("18_3erwr"), ExtResource("18_3erwr")], [ExtResource("18_3erwr")], [ExtResource("18_3erwr"), ExtResource("18_3erwr"), ExtResource("18_3erwr"), ExtResource("18_3erwr"), ExtResource("18_3erwr"), ExtResource("18_3erwr"), ExtResource("18_3erwr"), ExtResource("18_3erwr"), ExtResource("18_3erwr"), ExtResource("18_3erwr")]]
 italyConvoys = [[ExtResource("18_3erwr"), ExtResource("18_3erwr"), ExtResource("18_3erwr"), ExtResource("18_3erwr"), ExtResource("18_3erwr"), ExtResource("18_3erwr"), ExtResource("18_3erwr"), ExtResource("18_3erwr"), ExtResource("18_3erwr"), ExtResource("18_3erwr"), ExtResource("18_3erwr"), ExtResource("18_3erwr"), ExtResource("18_3erwr"), ExtResource("18_3erwr"), ExtResource("18_3erwr"), ExtResource("18_3erwr"), ExtResource("18_3erwr"), ExtResource("18_3erwr"), ExtResource("18_3erwr"), ExtResource("18_3erwr"), ExtResource("18_3erwr"), ExtResource("18_3erwr"), ExtResource("18_3erwr"), ExtResource("18_3erwr"), ExtResource("18_3erwr"), ExtResource("18_3erwr"), ExtResource("18_3erwr"), ExtResource("18_3erwr"), ExtResource("18_3erwr"), ExtResource("18_3erwr")], [ExtResource("18_3erwr"), ExtResource("18_3erwr"), ExtResource("18_3erwr"), ExtResource("18_3erwr"), ExtResource("18_3erwr")]]
 fleetManager = NodePath("../FleetManager")

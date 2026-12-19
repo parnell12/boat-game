@@ -386,7 +386,7 @@ func process_weapons(_delta: float) -> void:
 	for computer in firing_solution_computers:
 		if computer.target ==null:
 			for possibleTarget in possibleTargets:
-				if (possibleTarget.positionEstimate-position).length()<computer.range:
+				if (possibleTarget.positionEstimate-position).length()<computer.firing_range:
 					computer.assign_target(possibleTarget,self)
 					break
 		if computer.target != null:

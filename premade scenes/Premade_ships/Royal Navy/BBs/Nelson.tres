@@ -1,8 +1,9 @@
-[gd_resource type="Resource" script_class="ShipCharacteristics" load_steps=32 format=3 uid="uid://cm2bx4m7ukxtr"]
+[gd_resource type="Resource" script_class="ShipCharacteristics" load_steps=33 format=3 uid="uid://cm2bx4m7ukxtr"]
 
 [ext_resource type="Script" uid="uid://duvm0fl1erpyp" path="res://aa_gun_resource.gd" id="1_xd0u0"]
 [ext_resource type="Resource" uid="uid://e5me3wtrq6tm" path="res://premade scenes/Ship aa Guns/aa_resources/QF 2 pounder.tres" id="2_a11o8"]
 [ext_resource type="Resource" uid="uid://ddwenb4yembo6" path="res://premade scenes/Ship bodies/Bodyresources/BBs/Nelson_class_BB.tres" id="3_xd0u0"]
+[ext_resource type="Script" uid="uid://dmglhvv3rojp1" path="res://depthcharge_launcher_res.gd" id="4_4oibk"]
 [ext_resource type="Script" uid="uid://deiws6vdc6wc3" path="res://gun_turret.gd" id="4_u88i2"]
 [ext_resource type="Script" uid="uid://5nuriyjmhw3w" path="res://shipGunResource.gd" id="5_n5g1v"]
 [ext_resource type="Resource" uid="uid://drk1eg0fxw8d6" path="res://premade scenes/Ship Guns/GunResources/Royal Navy/BL_15Inch mki.tres" id="6_4m0vh"]
@@ -207,6 +208,7 @@ gunTurrets = Array[ExtResource("4_u88i2")]([SubResource("Resource_e3y5e"), SubRe
 aaguns = Array[ExtResource("1_xd0u0")]([ExtResource("2_a11o8"), ExtResource("2_a11o8")])
 torpedoTubes = Array[ExtResource("11_1tk7d")]([SubResource("Resource_nxjpf"), SubResource("Resource_nxjpf"), SubResource("Resource_nxjpf")])
 startingPlanes = Array[ExtResource("10_ubuqw")]([])
+depthChargeLaunchers = Array[ExtResource("4_4oibk")]([])
 name = "Revenge"
 shipType = "BB"
 team = 1

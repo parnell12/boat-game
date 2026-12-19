@@ -66,8 +66,12 @@ func _process(delta: float) -> void:
 		var ship_node := get_node_or_null(ship_path)
 
 		if ship_node == null:
+			if flags.has(ship_path):
+					_release_flag(flags[ship_path])
 			continue
 		if ship_node.visible == false:
+			if flags.has(ship_path):
+					_release_flag(flags[ship_path])
 			continue
 		var origin: Vector2 = ship_node.get_global_transform_with_canvas().origin
 		var sel: bool = ship_node.selected
@@ -87,7 +91,7 @@ func _process(delta: float) -> void:
 			]
 			var xform: Transform2D = sprite.get_global_transform_with_canvas()
 			var aabb := Rect2(xform * local_corners[0], Vector2.ZERO)
-			for i in range(1,3):
+			for i in range(1,4):
 				aabb = aabb.expand(xform * local_corners[i])
 			sprite_aabb = aabb
 
@@ -99,14 +103,10 @@ func _process(delta: float) -> void:
 			"sprite_aabb": sprite_aabb,
 		}
 
-		if sel and team == player_team:
-			if vp_rect.has_point(origin):
-				selectedShips.append(ship_path)
-		else:
-			if vp_rect.has_point(origin):
-				shownShips.append(ship_path)
-			else:
-				offScreenShips.append(ship_path)
+		if sel and team == player_team and vp_rect.has_point(origin):
+			selectedShips.append(ship_path)
+		elif vp_rect.has_point(origin): shownShips.append(ship_path)
+		else: offScreenShips.append(ship_path)
 
 	# 2) Spatial hash for ships and current visible flags
 	_build_ship_hash(shownShips)
@@ -188,7 +188,7 @@ func _process(delta: float) -> void:
 
 			if all_can_place:
 				# Commit: release the group flag and clear mappings, then create individual flags
-				_release_flag(existing_flag, true)
+				_release_flag(existing_flag)
 				for member_path in member_paths:
 					flags[member_path] = null
 
@@ -268,7 +268,7 @@ func _process(delta: float) -> void:
 	# 2) release only those controls that are not shared by any remaining mapping
 	for ctrl in non_placed_to_release.keys():
 		if not _flag_is_shared(ctrl):
-			_release_flag(ctrl, false)
+			_release_flag(ctrl)
 
 
 	# 8) If any couldn’t place individually, cluster and place group flags
@@ -286,7 +286,7 @@ func _process(delta: float) -> void:
 			for k in flags.keys():
 				if flags[k] == ctrl:
 					flags[k] = null
-			_release_flag(ctrl, ctrl.has_meta("members"))
+			_release_flag(ctrl)
 		pending_flag_rects = []
 		for entry in visible_flag_rects:
 			# visible_flag_rects holds { "ctrl": Control, "rect": Rect2 }
@@ -323,7 +323,7 @@ func _process(delta: float) -> void:
 					flags[p] = group_flag
 				_connect_flag(group_flag, null, member_nodes)
 			else:
-				_release_flag(group_flag, true)
+				_release_flag(group_flag)
 
 	# 9) Off-screen clusters along edges
 	if offScreenShips.size() > 0:
@@ -351,14 +351,14 @@ func _process(delta: float) -> void:
 				if flags[k] == ctrl:
 					flags[k] = null
 				# release
-			_release_flag(ctrl, ctrl.has_meta("members"))
+			_release_flag(ctrl)
 		pending_flag_rects = []
 		for entry in visible_flag_rects:
 			pending_flag_rects.append(entry["rect"])
 		clusters.sort()
 		for cluster in clusters:
 			if cluster.size() == 0:
-				continue
+				continue 
 			var group_flag
 			if flags[cluster[0]] == null:
 				group_flag = _get_flag(true)
@@ -441,7 +441,7 @@ func _process(delta: float) -> void:
 						flags[p] = group_flag
 					_connect_flag(group_flag, null, member_nodes)
 			else:
-				_release_flag(group_flag, true)
+				_release_flag(group_flag)
 
 	# 10) Draw connectors for placed individual flags
 	for conn in pending_connectors:
@@ -510,6 +510,16 @@ func _disconnect_flag(flag: Control) -> void:
 			flag.disconnect("gui_input", g)
 		flag.set_meta("gui_callable", null)
 
+	if flag.has_meta("mouse_entered_callable"):
+		var ec = flag.get_meta("mouse_entered_callable")
+		if ec != null and flag.is_connected("mouse_entered", ec):
+			flag.disconnect("mouse_entered", ec)
+			
+	if flag.has_meta("mouse_exited_callable"):
+		var ec = flag.get_meta("mouse_exited_callable")
+		if ec != null and flag.is_connected("mouse_exited", ec):
+			flag.disconnect("mouse_exited", ec)
+		
 	# Disconnect single-ship connections if present
 	if flag.has_meta("connected_ship_path"):
 		var prev_path = flag.get_meta("connected_ship_path")
@@ -535,7 +545,7 @@ func _disconnect_flag(flag: Control) -> void:
 			var node = get_node_or_null(path)
 			var ec = enter_map[path]
 			if node and ec != null and node.is_connected("mouse_entered", ec):
-				node.disconnect("mouse_entered", ec)
+				flag.disconnect("mouse_entered", ec)
 		flag.set_meta("member_enter_callables", null)
 
 	if flag.has_meta("member_exit_callables"):
@@ -544,7 +554,7 @@ func _disconnect_flag(flag: Control) -> void:
 			var node = get_node_or_null(path)
 			var xc = exit_map[path]
 			if node and xc != null and node.is_connected("mouse_exited", xc):
-				node.disconnect("mouse_exited", xc)
+				flag.disconnect("mouse_exited", xc)
 		flag.set_meta("member_exit_callables", null)
 
 	# Clear any ship-specific metadata
@@ -553,11 +563,8 @@ func _disconnect_flag(flag: Control) -> void:
 
 
 func _on_flag_gui_input(event, flag):
-	print(flag, " hovered")
 	if event is InputEventMouseButton and event.double_click and event.button_index == MOUSE_BUTTON_LEFT:
-		print(flag, " clicekd ")
 		if flag and flag.has_meta("centroid"):
-			print(flag, " has centroid")
 			var centroid: Vector2 = flag.get_meta("centroid")
 			var cam := get_viewport().get_camera_2d()
 			if cam:
@@ -581,10 +588,13 @@ func _handle_selected_group(selectedShips: Array) -> void:
 		var gf_size := _flag_size(selectedFlag)
 		selectedFlag.position = centroid - gf_size
 	else:
+		var to_release := {}
 		for ship in selectedShips:
-			if flags[ship]:
-				_release_flag(flags[ship], flags[ship].has_meta("members"))
-				flags[ship] = null
+			if flags[ship]: to_release[flags[ship]] = true
+		for ctrl in to_release.keys():
+			for k in flags.keys():
+				if flags[k] == ctrl: flags[k] = null
+				_release_flag(ctrl)
 		var group_flag := _get_flag(true)
 		group_flag.visible = false
 		group_flag.set_meta("members", selectedShips.duplicate())
@@ -754,26 +764,30 @@ func _panel_covers_no_nodes_hash(panel_center: Vector2, panel_size: Vector2, are
 # ---------------- pooling ----------------
 
 func _get_flag(is_group: bool) -> Control:
-	var pool :=  group_flag_pool if is_group else flag_pool
+	var pool := group_flag_pool if is_group else flag_pool
 	if pool.size() > 0:
 		var f = pool.pop_back()
 		f.visible = false
-		# meta size cache remains valid unless child/scale changed; safe reuse
 		return f
 	var f := flagTemplate.instantiate()
+	f.set_meta("pool_is_group", is_group)
 	add_child(f)
 	return f
 
-
-func _release_flag(flag: Control, is_group: bool) -> void:
+func _release_flag(flag: Control) -> void:
 	if flag == null or not is_instance_valid(flag):
 		return
+	if flag in flag_pool or flag in group_flag_pool:
+		return                                  # already pooled
+	for k in flags.keys():                      # no stale mappings
+		if flags[k] == flag:
+			flags[k] = null
 	_disconnect_flag(flag)
 	flag.visible = false
-	if flag.has_meta("members"):
-		flag.set_meta("members", null)
-	var pool :=  group_flag_pool if is_group else flag_pool
-	pool.append(flag)
+	flag.set_meta("members", null)              # null removes the meta
+	flag.remove_meta("size_px") if flag.has_meta("size_px") else null
+	var is_group: bool = flag.get_meta("pool_is_group", false)
+	(group_flag_pool if is_group else flag_pool).append(flag)
 
 
 func _release_all_flags() -> void:
@@ -781,7 +795,7 @@ func _release_all_flags() -> void:
 		var ctrl = flags[ship_path]
 		if ctrl != null:
 			var is_group = ctrl.has_meta("members")
-			_release_flag(ctrl, is_group)
+			_release_flag(ctrl)
 		flags[ship_path] = null
 
 

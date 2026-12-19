@@ -1,21 +1,29 @@
 # autoresolve_full.gd
 extends Node
 
-
+var doctrine := AutoresolveDoctrine.new()
 signal battle_resolved(summary: Dictionary)
 # =========================
 # Config and RNG
 # =========================
-const DEFAULT_TICKS = 120
+const DEFAULT_TICKS = 1800
+const DEFAULT_TICK_SECONDS = 1.0
 const TORPEDO_SPEED_DEFAULT = 20.0
+const UNCERTAINTY_MAX_RADIUS = 200.0
 var RNG := RandomNumberGenerator.new()
 
 # Formation spacing constants (tune to taste)
-const FORMATION_SPACING_FORWARD = 30.0
-const FORMATION_SPACING_LATERAL = 18.0
-const FORMATION_REAR_OFFSET = -40.0
-const FORMATION_CAPITAL_OFFSET = -10.0
-const FORMATION_ESCORT_OFFSET = 20.0
+const FORMATION_SPACING_FORWARD = 300.0
+const FORMATION_SPACING_LATERAL = 180.0
+const FORMATION_REAR_OFFSET = -400.0
+const FORMATION_CAPITAL_OFFSET = -100.0
+const FORMATION_ESCORT_OFFSET = 200.0
+# Ship movement dispersion
+const SHIP_ROLL_ERROR_DEG = 1
+const SHIP_PITCH_ERROR_DEG = 0.30
+const SHIP_YAW_ERROR_DEG = 0.08
+
+const SHIP_MOTION_DISPERSION_MULTIPLIER = 1.0
 
 # =========================
 # Weapon, Ship, Fleet classes
@@ -28,6 +36,16 @@ class Weapon:
 	var accuracy: float = 0.8
 	# optional torpedo speed override
 	var torpedo_speed: float = 0.0
+	var reload_time: float = 1.0
+	var next_fire_time: float = 0.0
+	# firing solution computer integration
+	var solution_computer = null
+	var range_table: Array = []
+	var uncertainty_factor: float = 0.0
+
+	var has_arc_limit: bool = false
+	var min_yaw: float = -PI
+	var max_yaw: float = PI
 
 class Sim_Ship:
 	var id: String = ""
@@ -43,9 +61,15 @@ class Sim_Ship:
 	var flight_deck: Array = [] # ints per sortie wave (planes per squadron)
 	var value: float = 1.0
 	var is_sub: bool = false
+	var retreating: bool = false
+	var directive: Dictionary = {} 
+	var mind: Dictionary = {}
 
 	# Positioning and formation
 	var position: Vector2 = Vector2.ZERO
+	var prev_position: Vector2 = Vector2.ZERO
+	var heading: Vector2 = Vector2(1, 0)
+	var position_samples: Array = [] # Array of [Vector2, float_time] (newest first)
 	var engagement_range: float = 100.0
 	var torpedo_range: float = 120.0
 	var torpedo_speed: float = TORPEDO_SPEED_DEFAULT
@@ -53,10 +77,17 @@ class Sim_Ship:
 	var formation_slot: Vector2 = Vector2.ZERO
 	var formation_role: String = "" # "carrier", "capital", "escort"
 
+	func record_sample(sim_time: float) -> void:
+		position_samples.push_front([position, sim_time])
+		if position_samples.size() > 5:
+			position_samples.resize(5)
+
 	func is_alive() -> bool:
 		return hp > 0
 
 	func hp_fraction() -> float:
+		if max_hp <= 0:
+			return 0.0
 		return float(hp) / float(max_hp)
 
 class Sim_Fleet:
@@ -66,7 +97,8 @@ class Sim_Fleet:
 	var retreat_threshold: float = 0.15
 	var formation_center: Vector2 = Vector2.ZERO
 	var formation_heading: Vector2 = Vector2(1, 0)
-
+	var objective: String = "destroy_all" 
+	var objective_data: Dictionary = {}
 	func alive_ships() -> Array:
 		var out = []
 		for s in ships:
@@ -94,30 +126,236 @@ class Sim_Fleet:
 # Torpedo event
 # =========================
 class TorpedoEvent:
+	var id: int = 0
 	var attacker_fleet = null
 	var attacker_ship = null
 	var target_fleet = null
 	var target_ship = null
-	var launch_pos = Vector2.ZERO
-	var target_pos = Vector2.ZERO
-	var travel_ticks = 0
-	var remaining_ticks = 0
+	var launch_pos: Vector2 = Vector2.ZERO
+	var target_pos: Vector2 = Vector2.ZERO
+	var travel_ticks: int = 0
+	var remaining_ticks: int = 0
 	var weapon = null
 
-# NOTE: moved out of member state and into simulate_battle()/resolve_tick()'s
-# call chain as a local Array, threaded through as a parameter. This avoids
-# two concurrent simulate_battle() calls (e.g. two battles resolving in the
-# same frame) stomping on each other's in-flight torpedoes.
+class ShellEvent:
+	var attacker_id: String = ""
+	var target_ship: Sim_Ship = null
+	var weapon: Weapon = null
 
+	var aim_position: Vector2 = Vector2.ZERO
+	var launch_position: Vector2 = Vector2.ZERO
+
+	var launch_time: float = 0.0
+	var impact_time: float = 0.0
+
+	var base_accuracy: float = 0.5
+	var range_factor: float = 0.0
+	var attacker_speed: float = 0.0
+
+func _init() -> void:
+	doctrine.seconds_per_tick = DEFAULT_TICK_SECONDS
+# =========================
+# Firing solution helpers (mirrors firing_solution_computer)
+# =========================
+func _estimate_target_velocity_from_samples(samples: Array) -> Vector2:
+	if samples.size() < 2:
+		return Vector2.ZERO
+	var s1 = samples[0]
+	var s2 = samples[1]
+	var dt = float(s2[1] - s1[1])
+	if is_zero_approx(dt):
+		return Vector2.ZERO
+	return (s2[0] - s1[0]) / dt
+
+func _interpolate_range_table(range_table: Array, target_range: float) -> Dictionary:
+	if range_table.is_empty():
+		return {"time": 0.0, "elev": 0.0}
+	var lower_index = null
+	var upper_index = null
+	for i in range(range_table.size()):
+		var d = range_table[i].range
+		if d <= target_range:
+			lower_index = i
+		if d >= target_range and upper_index == null:
+			upper_index = i
+	if lower_index != null and upper_index != null and lower_index != upper_index:
+		var lower_entry = range_table[lower_index]
+		var upper_entry = range_table[upper_index]
+		var denom := float(upper_entry.range - lower_entry.range)
+		var t = 0.0 if is_zero_approx(denom) else (target_range - lower_entry.range) / denom
+		return {
+			"time": lerp(lower_entry.time, upper_entry.time, t),
+			"elev": lerp(lower_entry.angle, upper_entry.angle, t)
+		}
+	elif lower_index != null:
+		var e = range_table[lower_index]
+		return {"time": e.time, "elev": e.angle}
+	elif upper_index != null:
+		var e = range_table[upper_index]
+		return {"time": e.time, "elev": e.angle}
+	return {"time": 0.0, "elev": 0.0}
+
+func _random_point_in_circle(radius: float) -> Vector2:
+	var angle := RNG.randf() * TAU
+	var r := sqrt(RNG.randf()) * radius
+	return Vector2(cos(angle), sin(angle)) * r
+
+func _ship_motion_scatter(
+	ship: Sim_Ship,
+	aim_position: Vector2
+) -> Vector2:
+
+	var to_target := aim_position - ship.position
+	var target_range := to_target.length()
+
+	if target_range <= 0.0:
+		return Vector2.ZERO
+
+	var firing_direction := to_target.normalized()
+	var lateral_direction := Vector2(
+		-firing_direction.y,
+		firing_direction.x
+	)
+
+	# Angle between ship heading and firing direction
+	var relative_angle := angle_difference(
+		ship.heading.angle(),
+		firing_direction.angle()
+	)
+
+	# Roll has greatest influence when firing broadside.
+	var roll_influence := absf(sin(relative_angle))
+
+	# Pitch has greatest influence when firing fore or aft.
+	var pitch_influence := absf(cos(relative_angle))
+
+	var elevation_error_deg := (
+		RNG.randfn(0.0, SHIP_ROLL_ERROR_DEG) * roll_influence
+		+
+		RNG.randfn(0.0, SHIP_PITCH_ERROR_DEG) * pitch_influence
+	)
+
+	var bearing_error_deg := RNG.randfn(
+		0.0,
+		SHIP_YAW_ERROR_DEG
+	)
+
+	var range_error := target_range * tan(
+		deg_to_rad(elevation_error_deg)
+	)
+
+	var lateral_error := target_range * tan(
+		deg_to_rad(bearing_error_deg)
+	)
+
+	return (
+		firing_direction * range_error
+		+
+		lateral_direction * lateral_error
+	) * SHIP_MOTION_DISPERSION_MULTIPLIER
+
+func _compute_gun_solution(ship: Sim_Ship, target: Sim_Ship, gun: Weapon, sim_time: float) -> Dictionary:
+	var samples := target.position_samples
+	var vel := Vector2.ZERO
+	var target_pos := target.position
+
+	if samples.size() >= 2:
+		vel = _estimate_target_velocity_from_samples(samples)
+		target_pos = samples[0][0]
+	elif target.prev_position != Vector2.ZERO and target.prev_position != target.position:
+		vel = (target.position - target.prev_position) / DEFAULT_TICK_SECONDS
+
+	var table: Array = gun.range_table
+	if table.is_empty() and gun.solution_computer != null and gun.solution_computer.range_table is Array:
+		table = gun.solution_computer.range_table
+
+	var uncertainty: float = gun.uncertainty_factor
+	if gun.solution_computer != null:
+		uncertainty = float(gun.solution_computer.uncertainty_factor)
+
+	# Initial range prediction at +5.0s (matches firing_solution_computer.compute_solution)
+	var predicted := target_pos + vel * 5.0
+	var target_range := (predicted - ship.position).length()
+
+	var interp := _interpolate_range_table(table, target_range)
+	var time_to_impact := float(interp.get("time", 0.0))
+	if time_to_impact <= 0.0 and gun.weapon_range > 0.0:
+		# Fallback time-of-flight estimate if table has no time entry
+		time_to_impact = (target.position - ship.position).length() / maxf(1.0, gun.weapon_range * 0.25)
+
+	# Refine predicted position using interpolated flight time
+	predicted = target_pos + vel * time_to_impact
+
+	# Existing firing solution uncertainty
+	var scatter_offset := Vector2.ZERO
+
+	if uncertainty > 0.0:
+		var radius := uncertainty * UNCERTAINTY_MAX_RADIUS
+		scatter_offset = _random_point_in_circle(radius)
+
+	# Additional uncertainty caused by ship movement
+	var motion_scatter := _ship_motion_scatter(
+		ship,
+		predicted
+	)
+
+	# Combine independent errors
+	predicted += scatter_offset + motion_scatter
+
+	var rel_vec := predicted - ship.position
+
+	return {
+		"rotation": rel_vec.angle(),
+		"elevation": interp.get("elev", 0.0),
+		"time_to_impact": time_to_impact,
+		"predicted_target": predicted,
+		"scatter_radius": uncertainty * UNCERTAINTY_MAX_RADIUS if uncertainty > 0.0 else 0.0,
+		"sim_time": sim_time
+	}
+
+func _solution_miss_penalty(aim_pos: Vector2, target: Sim_Ship, uncertainty: float) -> float:
+	if uncertainty <= 0.0:
+		return 1.0
+	var aim_error := aim_pos.distance_to(target.position)
+	# ~15% of hull length in metres gives a realistic hit radius (~15m for a 100m ship)
+	var hit_radius := clampf(float(target.size) * 0.15, 4.0, 45.0)
+	if aim_error <= hit_radius:
+		return 1.0
+	var excess := (aim_error - hit_radius) / maxf(15.0, hit_radius * 2.0)
+	return clampf(1.0 / (1.0 + excess * excess), 0.03, 1.0)
+	
 # =========================
 # Utility functions
 # =========================
+
+func _is_angle_in_arc(rel_angle: float, min_a: float, max_a: float) -> bool:
+	# Normalizes relative angle into [-PI, PI] and checks against [min_a, max_a].
+	var a := wrapf(rel_angle, -PI, PI)
+	var lo := wrapf(min_a, -PI, PI)
+	var hi := wrapf(max_a, -PI, PI)
+	if lo <= hi:
+		return a >= lo and a <= hi
+	# Wraps across +/-PI boundary
+	return a >= lo or a <= hi
+
+func can_gun_fire_at(ship: Sim_Ship, gun: Weapon, target_pos: Vector2) -> bool:
+	if not gun.has_arc_limit:
+		return true
+	var to_target := target_pos - ship.position
+	if to_target.length_squared() <= 0.0001:
+		return true
+	var ship_yaw := ship.heading.angle()
+	var aim_yaw := to_target.angle()
+	var rel_yaw := angle_difference(ship_yaw, aim_yaw)
+	return _is_angle_in_arc(rel_yaw, gun.min_yaw, gun.max_yaw)
+
 func distance(a: Vector2, b: Vector2) -> float:
 	return a.distance_to(b)
 
 func hit_chance(base: float, attacker_speed: float, target_speed: float, range_factor: float, target_size: float) -> float:
 	var speed_factor = clamp(1.0 - (target_speed - attacker_speed) * 0.02, 0.5, 1.2)
-	var size_factor = clamp(0.6 + target_size * 0.1, 0.5, 2.0)
+	# Calibrated for target_size in metres (~100m -> ~1.15x)
+	var size_factor = clamp(0.85 + target_size * 0.003, 0.5, 1.5)
 	return clamp(base * speed_factor * range_factor * size_factor, 0.01, 0.99)
 
 func apply_damage(target: Sim_Ship, dmg: float, ap: float) -> int:
@@ -127,6 +365,24 @@ func apply_damage(target: Sim_Ship, dmg: float, ap: float) -> int:
 	var applied = max(1, int(round(effective)))
 	target.hp -= applied
 	return applied
+
+func _record_event(
+	tick: int,
+	event_type: String,
+	battle_log: Array,
+	tick_events: Array,
+	log_text: String,
+	data: Dictionary = {}
+) -> void:
+	battle_log.append(log_text)
+	var ev := {
+		"tick": tick,
+		"type": event_type,
+		"text": log_text
+	}
+	for k in data.keys():
+		ev[k] = data[k]
+	tick_events.append(ev)
 
 # =========================
 # Formation assignment and movement
@@ -145,9 +401,6 @@ func assign_formation_slots(fleet: Sim_Fleet) -> void:
 		else:
 			escorts.append(s)
 			s.formation_role = "escort"
-		# screening_priority derives from formation_role: escorts screen best,
-		# capitals screen poorly, carriers barely screen at all. This feeds
-		# directly into torpedo interception odds in process_torpedo_events().
 		match s.formation_role:
 			"escort":
 				s.screening_priority = 1.0
@@ -166,23 +419,28 @@ func assign_formation_slots(fleet: Sim_Fleet) -> void:
 	place_row.call(capitals, FORMATION_CAPITAL_OFFSET, FORMATION_SPACING_LATERAL)
 	place_row.call(carriers, FORMATION_REAR_OFFSET, FORMATION_SPACING_LATERAL)
 
+func _move_ship_toward(ship: Sim_Ship, destination: Vector2, max_dist: float) -> void:
+	var delta := destination - ship.position
+	var dist := delta.length()
+	if dist <= 0.001 or max_dist <= 0.0:
+		return
+	var step := minf(max_dist, dist)
+	var dir := delta / dist
+	ship.prev_position = ship.position
+	ship.position += dir * step
+	ship.heading = dir
+
 func maintain_formation_and_move(ship: Sim_Ship, max_move: float) -> void:
 	var desired = ship.formation_slot
 	var jitter = Vector2(RNG.randf_range(-1, 1), RNG.randf_range(-1, 1)) * 0.5
 	desired += jitter
 	var to_slot = desired - ship.position
-	var dist = to_slot.length()
-	if dist > 1.0:
-		var move = min(max_move, dist)
-		ship.position += to_slot.normalized() * move
+	if to_slot.length() > 1.0:
+		_move_ship_toward(ship, desired, max_move)
 
 # =========================
 # Geometry helper
 # =========================
-# Returns whether s_pos lies within max_dist of the segment a->b, using the
-# scalar projection parameter t clamped to [0,1] so points behind "a" or past
-# "b" are correctly excluded (Vector2.project() alone can't distinguish
-# "behind the segment" from "on it", since length() is always positive).
 func closest_point_on_segment(a: Vector2, b: Vector2, s_pos: Vector2):
 	var seg = b - a
 	var seg_len_sq = seg.length_squared()
@@ -210,7 +468,7 @@ func choose_target(attacker: Sim_Ship, enemy_fleets: Array) -> Dictionary:
 			var dist = distance(attacker.position, s.position)
 			var range_penalty = 1.0
 			if dist > attacker.engagement_range:
-				range_penalty *= 0.4
+				range_penalty *= 0.4 
 			if dist > attacker.torpedo_range:
 				range_penalty *= 0.6
 			var dps_est = 0.0
@@ -218,7 +476,6 @@ func choose_target(attacker: Sim_Ship, enemy_fleets: Array) -> Dictionary:
 				dps_est += g.damage * g.accuracy
 			var score = (s.value * 1.0 + dps_est * 0.5 + s.size * 0.2) * range_penalty
 			score *= 1.0 + (1.0 - s.hp_fraction()) * 0.3
-			# screening penalty: if allied escorts lie between attacker and candidate, reduce attractiveness
 			var screening_penalty = 1.0
 			for sc in fleet.alive_ships():
 				if sc.formation_role == "escort" and is_between_line(attacker.position, s.position, sc.position, 12.0):
@@ -232,42 +489,94 @@ func choose_target(attacker: Sim_Ship, enemy_fleets: Array) -> Dictionary:
 # =========================
 # Ship action and carrier sorties
 # =========================
-func ship_prepare_and_act(ship: Sim_Ship, acting_fleet: Sim_Fleet, enemies: Array, battle_log: Array, torpedo_events: Array) -> void:
-	# ensure formation slots exist
+func ship_prepare_and_act(
+	tick: int,
+	ship: Sim_Ship,
+	acting_fleet: Sim_Fleet,
+	enemies: Array,
+	battle_log: Array,
+	tick_events: Array,
+	shell_events: Array,
+	torpedo_events: Array,
+	next_torpedo_id: Array
+) -> void:
 	if ship.formation_slot == Vector2.ZERO:
-		assign_formation_slots(acting_fleet)
-	# move toward formation slot first
-	maintain_formation_and_move(ship, ship.speed)
-	# allow limited local maneuver toward nearest enemy if close
-	var nearest = null
-	var nearest_dist = INF
-	for f in enemies:
-		for s in f.alive_ships():
-			var d = distance(ship.position, s.position)
-			if d < nearest_dist:
-				nearest_dist = d
-				nearest = s
-	if nearest != null and nearest_dist < ship.engagement_range * 1.5:
-		# small local move toward contact
-		var dir = (nearest.position - ship.position)
-		if dir.length() > 0.1:
-			ship.position += dir.normalized() * min(ship.speed * 0.5, dir.length())
-	# choose target
+		assign_formation_slots(acting_fleet)   # still sets formation_role for screening
 	var target_info = choose_target(ship, enemies)
+	doctrine.move_ship(ship, tick, torpedo_events, enemies, target_info.get("ship"))
+	if target_info == {}:
+		return
 	if target_info == {}:
 		return
 	var target = target_info.ship
-	# guns if in range
-	if distance(ship.position, target.position) <= ship.engagement_range:
-		for g in ship.guns:
-			var range_factor = clamp(1.0 - (distance(ship.position, target.position) / ship.engagement_range) * 0.5, 0.5, 1.0)
-			var hc = hit_chance(g.accuracy, ship.speed, target.speed, range_factor, target.size)
-			if RNG.randf() < hc:
-				var applied = apply_damage(target, g.damage, g.ap)
-				battle_log.append("%s hits %s with %s for %d" % [ship.id, target.id, g.name, applied])
-				if not target.is_alive():
-					battle_log.append("%s is sunk" % target.id)
-					return
+	var sim_time := float(tick) * DEFAULT_TICK_SECONDS
+
+	# Guns
+	for g in ship.guns:
+		if sim_time < g.next_fire_time:
+			continue
+
+		var gun_range: float = g.weapon_range if g.weapon_range > 0.0 else ship.engagement_range
+
+		if ship.position.distance_to(target.position) > gun_range:
+			continue
+
+		var solution := _compute_gun_solution(ship, target, g, sim_time)
+
+		var aim_pos: Vector2 = solution["predicted_target"]
+
+		if not can_gun_fire_at(ship, g, aim_pos):
+			continue
+
+		var range_factor: float = clampf(
+			1.0 - (ship.position.distance_to(aim_pos) / maxf(1.0, gun_range)) * 0.5,
+			0.5,
+			1.0
+		)
+
+		var shell := ShellEvent.new()
+
+		shell.attacker_id = ship.id
+		shell.target_ship = target
+		shell.weapon = g
+
+		shell.launch_position = ship.position
+		shell.aim_position = aim_pos
+
+		shell.launch_time = sim_time
+		shell.impact_time = sim_time + maxf(
+			0.0,
+			float(solution["time_to_impact"])
+		)
+
+		shell.base_accuracy = g.accuracy
+		shell.range_factor = range_factor
+		shell.attacker_speed = ship.speed
+
+		shell_events.append(shell)
+		_record_event(
+			tick,
+			"gun_launch",
+			battle_log,
+			tick_events,
+			"%s fires %s at %s" % [
+				ship.id,
+				g.name,
+				target.id
+			],
+			{
+				"source_id": ship.id,
+				"target_id": target.id,
+				"weapon": g.name,
+				"launch_pos": ship.position,
+				"aim_pos": aim_pos,
+				"impact_time": shell.impact_time
+			}
+		)	
+		g.next_fire_time = sim_time + maxf(
+			DEFAULT_TICK_SECONDS,
+			g.reload_time
+		)
 	if target.is_sub:
 		for dc in ship.depth_charges:
 			if distance(ship.position, target.position) <= dc.weapon_range:
@@ -275,18 +584,46 @@ func ship_prepare_and_act(ship: Sim_Ship, acting_fleet: Sim_Fleet, enemies: Arra
 				var hc = hit_chance(dc.accuracy, ship.speed, target.speed, range_factor, target.size)
 				if RNG.randf() < hc:
 					var applied = apply_damage(target, dc.damage, dc.ap)
-					battle_log.append("%s depth‑charges %s for %d" % [ship.id, target.id, applied])
+					_record_event(
+						tick,
+						"dc_hit",
+						battle_log,
+						tick_events,
+						"%s depth‑charges %s for %d" % [ship.id, target.id, applied],
+						{
+							"source_id": ship.id,
+							"target_id": target.id,
+							"weapon": dc.name,
+							"damage": applied,
+							"pos": target.position
+						}
+					)
 					if not target.is_alive():
-						battle_log.append("%s is destroyed by depth charges" % target.id)
+						_record_event(
+							tick,
+							"sunk",
+							battle_log,
+							tick_events,
+							"%s is destroyed by depth charges" % target.id,
+							{
+								"target_id": target.id,
+								"cause": "depth_charge",
+								"pos": target.position
+							}
+						)
 						return
+
 	# torpedoes: launch as events if within torpedo_range
 	for t in ship.torpedoes:
 		if distance(ship.position, target.position) <= ship.torpedo_range:
 			var dist = distance(ship.position, target.position)
 			var torp_speed = t.torpedo_speed if t.torpedo_speed > 0 else ship.torpedo_speed
 			torp_speed = torp_speed if torp_speed > 0 else TORPEDO_SPEED_DEFAULT
-			var travel_time = int(ceil(dist / torp_speed))
+			var travel_time = maxi(1, int(ceil(dist / torp_speed)))
+			var torp_id := int(next_torpedo_id[0])
+			next_torpedo_id[0] = torp_id + 1
 			var ev = TorpedoEvent.new()
+			ev.id = torp_id
 			ev.attacker_fleet = acting_fleet
 			ev.attacker_ship = ship
 			ev.target_fleet = target_info.fleet
@@ -297,12 +634,27 @@ func ship_prepare_and_act(ship: Sim_Ship, acting_fleet: Sim_Fleet, enemies: Arra
 			ev.remaining_ticks = travel_time
 			ev.weapon = t
 			torpedo_events.append(ev)
-			battle_log.append("%s launches torpedo at %s travel %d" % [ship.id, target.id, travel_time])
+			_record_event(
+				tick,
+				"torp_launch",
+				battle_log,
+				tick_events,
+				"%s launches torpedo at %s travel %d" % [ship.id, target.id, travel_time],
+				{
+					"torpedo_id": torp_id,
+					"source_id": ship.id,
+					"target_id": target.id,
+					"launch_pos": ev.launch_pos,
+					"target_pos": ev.target_pos,
+					"travel_ticks": travel_time
+				}
+			)
+
 	# carrier sorties
 	if ship.flight_deck.size() > 0:
-		carrier_sortie(ship, enemies, battle_log)
+		carrier_sortie(tick, ship, enemies, battle_log, tick_events)
 
-func carrier_sortie(attacker: Sim_Ship, enemy_fleets: Array, battle_log: Array) -> void:
+func carrier_sortie(tick: int, attacker: Sim_Ship, enemy_fleets: Array, battle_log: Array, tick_events: Array) -> void:
 	if attacker.flight_deck.size() == 0:
 		return
 	var best_fleet = null
@@ -325,15 +677,141 @@ func carrier_sortie(attacker: Sim_Ship, enemy_fleets: Array, battle_log: Array) 
 		if RNG.randf() < base_acc:
 			var dmg = planes * 4
 			var applied = apply_damage(target, dmg, 2)
-			battle_log.append("%s carrier sortie damages %s for %d" % [attacker.id, target.id, applied])
+			_record_event(
+				tick,
+				"sortie",
+				battle_log,
+				tick_events,
+				"%s carrier sortie damages %s for %d" % [attacker.id, target.id, applied],
+				{
+					"source_id": attacker.id,
+					"target_id": target.id,
+					"planes": planes,
+					"damage": applied,
+					"pos": target.position
+				}
+			)
 			if not target.is_alive():
-				battle_log.append("%s is sunk by carrier strike" % target.id)
+				_record_event(
+					tick,
+					"sunk",
+					battle_log,
+					tick_events,
+					"%s is sunk by carrier strike" % target.id,
+					{
+						"target_id": target.id,
+						"cause": "carrier_sortie",
+						"pos": target.position
+					}
+				)
 				return
+
+func process_shell_events(
+	tick: int,
+	battle_log: Array,
+	tick_events: Array,
+	shell_events: Array
+) -> Array:
+	
+	var remaining: Array = []
+	var sim_time: float = float(tick) * DEFAULT_TICK_SECONDS
+
+	for shell in shell_events:
+
+		if sim_time < shell.impact_time:
+			remaining.append(shell)
+			continue
+
+		var target: Sim_Ship = shell.target_ship
+
+		if target == null or not target.is_alive():
+			continue
+
+		var aim_error: float = shell.aim_position.distance_to(
+			target.position
+		)
+
+		var hit_radius: float = clampf(
+			float(target.size) * 0.15,
+			4.0,
+			45.0
+		)
+
+		var scatter_factor: float = 1.0
+
+		if aim_error < hit_radius:
+
+			var applied: int = apply_damage(
+				target,
+				shell.weapon.damage,
+				shell.weapon.ap
+			)
+
+			_record_event(
+				tick,
+				"gun_hit",
+				battle_log,
+				tick_events,
+				"%s hits %s with %s for %d" % [
+					shell.attacker_id,
+					target.id,
+					shell.weapon.name,
+					applied
+				],
+				{
+					"source_id": shell.attacker_id,
+					"target_id": target.id,
+					"weapon": shell.weapon.name,
+					"damage": applied,
+					"aim_pos": shell.aim_position,
+					"target_pos": target.position,
+					"aim_error": aim_error
+				}
+			)
+
+			if not target.is_alive():
+
+				_record_event(
+					tick,
+					"sunk",
+					battle_log,
+					tick_events,
+					"%s is sunk" % target.id,
+					{
+						"target_id": target.id,
+						"cause": "gun",
+						"pos": target.position
+					}
+				)
+
+		else:
+
+			_record_event(
+				tick,
+				"gun_miss",
+				battle_log,
+				tick_events,
+				"%s misses %s with %s" % [
+					shell.attacker_id,
+					target.id,
+					shell.weapon.name
+				],
+				{
+					"source_id": shell.attacker_id,
+					"target_id": target.id,
+					"weapon": shell.weapon.name,
+					"aim_pos": shell.aim_position,
+					"target_pos": target.position,
+					"pos": shell.aim_position,
+					"aim_error": aim_error
+				}
+			)
+	return remaining
 
 # =========================
 # Torpedo processing and screening
 # =========================
-func process_torpedo_events(fleets: Array, battle_log: Array, torpedo_events: Array) -> Array:
+func process_torpedo_events(tick: int, fleets: Array, battle_log: Array, tick_events: Array, torpedo_events: Array) -> Array:
 	var remaining = []
 	for ev in torpedo_events:
 		ev.remaining_ticks -= 1
@@ -342,10 +820,7 @@ func process_torpedo_events(fleets: Array, battle_log: Array, torpedo_events: Ar
 		if ev.remaining_ticks > 0:
 			remaining.append(ev)
 			continue
-		# arrival: find potential screeners in target fleet (excluding target).
-		# Each candidate keeps its own screen_radius so the interception-chance
-		# calculation below doesn't need to (incorrectly) re-derive it from
-		# the ship object itself.
+
 		var intercepted = false
 		var potential_screeners = []
 		for s in ev.target_fleet.alive_ships():
@@ -354,7 +829,7 @@ func process_torpedo_events(fleets: Array, battle_log: Array, torpedo_events: Ar
 			var screen_radius = 10.0 + s.size * 5.0
 			if is_between_line(ev.launch_pos, ev.target_pos, s.position, screen_radius):
 				potential_screeners.append({"ship": s, "screen_radius": screen_radius})
-		# evaluate interception, prefer escorts
+
 		for entry in potential_screeners:
 			var s = entry.ship
 			var screen_radius = entry.screen_radius
@@ -367,33 +842,152 @@ func process_torpedo_events(fleets: Array, battle_log: Array, torpedo_events: Ar
 			var intercept_chance = clamp(base_intercept + proximity_factor * 0.5 * size_factor, 0.05, 0.95)
 			if RNG.randf() < intercept_chance:
 				var applied = apply_damage(s, ev.weapon.damage * 0.8, ev.weapon.ap + 2)
-				battle_log.append("%s intercepts torpedo aimed at %s and takes %d" % [s.id, ev.target_ship.id if ev.target_ship else "unknown", applied])
+				var aimed_id = ev.target_ship.id if ev.target_ship else "unknown"
+				_record_event(
+					tick,
+					"torp_intercept",
+					battle_log,
+					tick_events,
+					"%s intercepts torpedo aimed at %s and takes %d" % [s.id, aimed_id, applied],
+					{
+						"torpedo_id": ev.id,
+						"source_id": ev.attacker_ship.id if ev.attacker_ship else "",
+						"screener_id": s.id,
+						"target_id": aimed_id,
+						"damage": applied,
+						"pos": s.position
+					}
+				)
 				if not s.is_alive():
-					battle_log.append("%s is sunk while screening" % s.id)
+					_record_event(
+						tick,
+						"sunk",
+						battle_log,
+						tick_events,
+						"%s is sunk while screening" % s.id,
+						{
+							"target_id": s.id,
+							"cause": "torpedo_intercept",
+							"pos": s.position
+						}
+					)
 				intercepted = true
 				break
+
 		if intercepted:
 			continue
-		# no interception: apply to target if alive
+
 		if ev.target_ship != null and ev.target_ship.is_alive():
 			var hc = hit_chance(ev.weapon.accuracy * 0.7, ev.attacker_ship.speed, ev.target_ship.speed, 1.0, ev.target_ship.size)
+			hc *= doctrine.torpedo_hit_multiplier(ev.target_ship)
 			if RNG.randf() < hc:
 				var torp_dmg = ev.weapon.damage * (1.0 + ev.target_ship.size * 0.25)
 				var applied = apply_damage(ev.target_ship, torp_dmg, ev.weapon.ap + 5)
-				battle_log.append("%s torpedo hits %s for %d" % [ev.attacker_ship.id, ev.target_ship.id, applied])
+				_record_event(
+					tick,
+					"torp_hit",
+					battle_log,
+					tick_events,
+					"%s torpedo hits %s for %d" % [ev.attacker_ship.id, ev.target_ship.id, applied],
+					{
+						"torpedo_id": ev.id,
+						"source_id": ev.attacker_ship.id,
+						"target_id": ev.target_ship.id,
+						"damage": applied,
+						"pos": ev.target_ship.position
+					}
+				)
 				if not ev.target_ship.is_alive():
-					battle_log.append("%s is sunk by torpedo" % ev.target_ship.id)
+					_record_event(
+						tick,
+						"sunk",
+						battle_log,
+						tick_events,
+						"%s is sunk by torpedo" % ev.target_ship.id,
+						{
+							"target_id": ev.target_ship.id,
+							"cause": "torpedo",
+							"pos": ev.target_ship.position
+						}
+					)
 			else:
-				battle_log.append("Torpedo from %s misses %s" % [ev.attacker_ship.id, ev.target_ship.id if ev.target_ship else "unknown"])
+				_record_event(
+					tick,
+					"torp_miss",
+					battle_log,
+					tick_events,
+					"Torpedo from %s misses %s" % [ev.attacker_ship.id, ev.target_ship.id],
+					{
+						"torpedo_id": ev.id,
+						"source_id": ev.attacker_ship.id,
+						"target_id": ev.target_ship.id,
+						"pos": ev.target_pos
+					}
+				)
 		else:
-			battle_log.append("Torpedo from %s finds no valid target" % ev.attacker_ship.id)
+			_record_event(
+				tick,
+				"torp_no_target",
+				battle_log,
+				tick_events,
+				"Torpedo from %s finds no valid target" % ev.attacker_ship.id,
+				{
+					"torpedo_id": ev.id,
+					"source_id": ev.attacker_ship.id,
+					"pos": ev.target_pos
+				}
+			)
 	return remaining
+
+# =========================
+# Snapshot builders for animation
+# =========================
+func _build_ship_snapshots(fleets: Array) -> Array:
+	var out: Array = []
+	for f in fleets:
+		for s in f.ships:
+			out.append({
+				"id": s.id,
+				"team_id": f.team_id,
+				"fleet_name": f.name,
+				"type": s.type,
+				"formation_role": s.formation_role,
+				"position": s.position,
+				"prev_position": s.prev_position,
+				"heading": s.heading,
+				"hp": s.hp,
+				"max_hp": s.max_hp,
+				"alive": s.is_alive(),
+				"retreating": s.retreating
+			})
+	return out
+
+func _build_torpedo_snapshots(torpedo_events: Array) -> Array:
+	var out: Array = []
+	for ev in torpedo_events:
+		var progress := 0.0
+		if ev.travel_ticks > 0:
+			progress = clamp(1.0 - (float(ev.remaining_ticks) / float(ev.travel_ticks)), 0.0, 1.0)
+		var current_pos = ev.launch_pos.lerp(ev.target_pos, progress)
+		out.append({
+			"id": ev.id,
+			"attacker_id": ev.attacker_ship.id if ev.attacker_ship else "",
+			"target_id": ev.target_ship.id if ev.target_ship else "",
+			"team_id": ev.attacker_fleet.team_id if ev.attacker_fleet else -1,
+			"launch_pos": ev.launch_pos,
+			"current_pos": current_pos,
+			"target_pos": ev.target_pos,
+			"travel_ticks": ev.travel_ticks,
+			"remaining_ticks": ev.remaining_ticks,
+			"progress": progress
+		})
+	return out
 
 # =========================
 # Tick resolution and simulation
 # =========================
 func _sort_fleet_by_speed(a, b):
-	return int(sign(b.avg_speed() - a.avg_speed()))
+	return a.avg_speed() > b.avg_speed()
 
 func teams_remaining(fleets: Array) -> PackedInt32Array:
 	var teams = {}
@@ -405,9 +999,18 @@ func teams_remaining(fleets: Array) -> PackedInt32Array:
 		out.append(int(k))
 	return out
 
-func resolve_tick(fleets: Array, battle_log: Array, torpedo_events: Array) -> Array:
+func resolve_tick(
+	tick: int,
+	fleets: Array,
+	battle_log: Array,
+	tick_events: Array,
+	shell_events: Array,
+	torpedo_events: Array,
+	next_torpedo_id: Array
+) -> Array:
 	var order = fleets.duplicate()
 	order.sort_custom(self._sort_fleet_by_speed)
+	var sim_time := float(tick) * DEFAULT_TICK_SECONDS
 	for acting_fleet in order:
 		if acting_fleet.fleet_value() <= 0:
 			continue
@@ -421,43 +1024,69 @@ func resolve_tick(fleets: Array, battle_log: Array, torpedo_events: Array) -> Ar
 				enemies.append(f)
 		if enemies.size() == 0:
 			continue
-		# ensure formation slots assigned for this fleet
+		advance_fleet_formation(acting_fleet, enemies)
 		assign_formation_slots(acting_fleet)
+		doctrine.plan_fleet(acting_fleet, enemies, tick)
 		for ship in acting_fleet.alive_ships():
-			ship_prepare_and_act(ship, acting_fleet, enemies, battle_log, torpedo_events)
-	# after all ships acted, process torpedoes
-	return process_torpedo_events(fleets, battle_log, torpedo_events)
+			ship_prepare_and_act(tick, ship, acting_fleet, enemies, battle_log, tick_events,shell_events, torpedo_events, next_torpedo_id)
+		for ship in acting_fleet.ships:
+			ship.record_sample(sim_time)
+	var remaining_shells := process_shell_events(
+		tick,
+		battle_log,
+		tick_events,
+		shell_events
+	)
+
+	shell_events.clear()
+	shell_events.append_array(remaining_shells)
+
+	var torp_events = process_torpedo_events(
+		tick,
+		fleets,
+		battle_log,
+		tick_events,
+		torpedo_events
+	)
+	
+	return[torp_events, shell_events]
 
 func simulate_battle(real_fleets: Array, location = Vector2(0, 0), options: Dictionary = {}) -> Dictionary:
 	var sim_fleets = []
 	if location == Vector2(0, 0):
 		for fleet in real_fleets:
 			location += fleet.global_position
-		location = location / real_fleets.size()
+		if real_fleets.size() > 0:
+			location = location / real_fleets.size()
 	for fleet in real_fleets:
 		sim_fleets.append(make_sim_fleet(fleet, location))
+
 	var ticks = int(options["ticks"]) if options.has("ticks") else DEFAULT_TICKS
-	# Use options.has("seed") to decide determinism, rather than checking the
-	# value itself — a deliberately-passed seed of 0 should still be honored.
 	var retreat_enabled = bool(options["retreat_enabled"]) if options.has("retreat_enabled") else false
 	var battle_log: Array = []
+	var frames: Array = []
+
 	if options.has("seed"):
 		RNG.seed = int(options["seed"])
 	else:
 		RNG.randomize()
-	# store initial fleet values
+
 	var initial_values = {}
 	for f in sim_fleets:
 		initial_values[f.name] = f.fleet_value()
-	# local, per-call torpedo event list (was previously a member var shared
-	# across all simulate_battle() calls, risking cross-contamination if two
-	# battles ever resolve concurrently).
+
+	var shell_events: Array = []
 	var torpedo_events: Array = []
+	var next_torpedo_id: Array = [1]
 	var storetick = 0
+
 	for tick in range(ticks):
 		storetick += 1
-		torpedo_events = resolve_tick(sim_fleets, battle_log, torpedo_events)
-		# retreat checks
+		var tick_events: Array = []
+		var events = resolve_tick(tick, sim_fleets, battle_log, tick_events, shell_events,torpedo_events, next_torpedo_id)
+		torpedo_events = events[0]
+		shell_events = events[1]
+
 		if retreat_enabled:
 			for f in sim_fleets:
 				var init_val = initial_values.get(f.name, 0.0)
@@ -465,12 +1094,41 @@ func simulate_battle(real_fleets: Array, location = Vector2(0, 0), options: Dict
 					for s in f.ships:
 						if s.is_alive():
 							s.hp = 0
-					battle_log.append("%s retreats at tick %d" % [f.name, tick])
+							s.retreating = true
+					_record_event(
+						tick,
+						"retreat",
+						battle_log,
+						tick_events,
+						"%s retreats at tick %d" % [f.name, tick],
+						{
+							"fleet_name": f.name,
+							"team_id": f.team_id,
+							"pos": f.formation_center
+						}
+					)
+
+		frames.append({
+			"tick": tick,
+			"ships": _build_ship_snapshots(sim_fleets),
+			"torpedoes": _build_torpedo_snapshots(torpedo_events),
+			"shells": _build_shell_snapshots(
+				shell_events,
+				float(tick + 1) * DEFAULT_TICK_SECONDS
+			),
+			"events": tick_events
+		})
+
 		var teams = teams_remaining(sim_fleets)
 		if teams.size() <= 1:
 			break
-	# build summary
-	var summary = {"ticks": storetick, "log": battle_log, "sim_fleets": []}
+
+	var summary = {
+		"ticks": storetick,
+		"log": battle_log,
+		"frames": frames,
+		"sim_fleets": []
+	}
 	for f in sim_fleets:
 		var survivors = []
 		for s in f.ships:
@@ -496,9 +1154,7 @@ func make_sim_fleet(fleet, location) -> Sim_Fleet:
 	var f = Sim_Fleet.new()
 	f.name = fleet.name
 	f.team_id = fleet.team
-	# Fleets now start on the real line connecting them, facing each other,
-	# instead of all sharing the same (1,1) heading and a mirrored center.
-	f.formation_center = fleet.global_position - location
+	f.formation_center = (fleet.global_position - location)*2000
 	f.formation_heading = (location - fleet.global_position).normalized()
 	if f.formation_heading == Vector2.ZERO:
 		f.formation_heading = Vector2(1, 0)
@@ -514,27 +1170,31 @@ func make_sim_fleet(fleet, location) -> Sim_Fleet:
 		s.hp = d.hp
 		s.max_hp = s.hp
 		s.position = f.formation_center
+		s.prev_position = s.position
+		s.heading = f.formation_heading
+		s.record_sample(0.0)
 
-		# weapons arrays may be provided
 		s.guns = []
 		for gunTurret in d.guns:
 			for gun in gunTurret.guns:
 				var sim_gun = Weapon.new()
 				for control in d.firing_solution_computers:
-					if control.gun_type == gun:
-						sim_gun.weapon_range = control.range
+					if control != null and control.gun_type != null and control.gun_type.resource_path.get_file().trim_suffix('.tres') == gun.gun_name:
+						sim_gun.weapon_range = control.firing_range if control.firing_range != null else 2000
+						sim_gun.solution_computer = control
+						if control.range_table is Array:
+							sim_gun.range_table = control.range_table.duplicate()
+						sim_gun.uncertainty_factor = float(control.uncertainty_factor)
 				sim_gun.ap = gun.apHeuristic
 				sim_gun.name = gun.gun_name
 				sim_gun.damage = gun.shellRes.damage
+				sim_gun.reload_time = maxf(0.0, float(gun.loadTime))
+				sim_gun.next_fire_time = 0.0
+				sim_gun.min_yaw = deg_to_rad(gunTurret.min_rotation_deg)
+				sim_gun.max_yaw = deg_to_rad(gunTurret.max_rotation_deg)
+				sim_gun.has_arc_limit = (sim_gun.max_yaw - sim_gun.min_yaw) < TAU - 0.01
 				s.guns.append(sim_gun)
 
-		# Torpedoes: mirrors the gun/depth-charge pattern above.
-		# NOTE: this assumes torpedo_tube_res exposes a "torpedo" resource
-		# with damage/ap/range/accuracy/speed fields, analogous to how
-		# gun_turret_res exposes "shell" (gun.shellRes above). As written,
-		# ship_spawner.gd's spawnTorpedoTube() does NOT currently copy any
-		# stats onto the instantiated tube node - that needs a matching fix
-		# upstream before d.torpedo_tubes[i] will actually have this data.
 		s.torpedoes = []
 		for tube in d.torpedo_tubes:
 			if tube.torpedoRes == null:
@@ -558,37 +1218,162 @@ func make_sim_fleet(fleet, location) -> Sim_Fleet:
 			sim_dc.accuracy = dc.accuracy
 			s.depth_charges.append(sim_dc)
 
-		# Flight deck: pull squadron sizes from the spawned FlightDeck node's
-		# squadron_plane_resources (set in ship_spawner.gd's spawn()), one
-		# int per squadron, matching what carrier_sortie() expects to iterate.
 		s.flight_deck = []
 		var flight_deck_node = d.get_node_or_null("FlightDeck")
 		if flight_deck_node and flight_deck_node.squadron_plane_resources:
 			for squadron in flight_deck_node.squadron_plane_resources:
 				s.flight_deck.append(squadron.size())
 
-		# Engagement / torpedo range now derive from actual weapon ranges
-		# instead of being identical flat constants for every ship class.
 		s.engagement_range = 0.0
 		for g in s.guns:
 			s.engagement_range = max(s.engagement_range, g.weapon_range)
 		if s.engagement_range <= 0.0:
-			s.engagement_range = 100.0 # fallback for gunless ships
+			s.engagement_range = 100.0
 
 		s.torpedo_range = 0.0
 		for t in s.torpedoes:
 			s.torpedo_range = max(s.torpedo_range, t.weapon_range)
 		if s.torpedo_range <= 0.0:
-			s.torpedo_range = 120.0 # fallback for ships with no torpedoes
+			s.torpedo_range = 120.0
 
-		# Value heuristic (was a flat placeholder "1" for every ship).
-		# Rewards durability, gun count, and carrier/DC capability - tune
-		# weights to taste; this just gives choose_target() something
-		# meaningfully different to prioritize between ship classes.
 		s.value = s.max_hp * 0.01 + s.guns.size() * 2.0 + s.depth_charges.size() * 0.5
 		if s.flight_deck.size() > 0:
 			s.value += 5.0
 
 		f.ships.append(s)
 	assign_formation_slots(f)
+	for s in f.ships:
+		s.position = s.formation_slot
+		s.prev_position = s.position
+		s.position_samples.clear()
+		s.record_sample(0.0)
 	return f
+
+# Tactical movement tuning constants
+const TACTICAL_SUPERIORITY_CLOSE_RATIO = 1.5
+const TACTICAL_WEAK_STANDOFF_RATIO = 0.65
+const TACTICAL_CRUISE_SPEED_FACTOR = 0.75
+const TACTICAL_CIRCLE_WEIGHT = 0.75
+
+func _compute_enemy_centroid(enemies: Array) -> Dictionary:
+	var sum_pos := Vector2.ZERO
+	var count := 0
+	var total_val := 0.0
+	for f in enemies:
+		total_val += f.fleet_value()
+		for s in f.alive_ships():
+			sum_pos += s.position
+			count += 1
+	if count == 0:
+		return { "valid": false, "pos": Vector2.ZERO, "value": total_val }
+	return { "valid": true, "pos": sum_pos / float(count), "value": total_val }
+
+func _desired_combat_range(fleet: Sim_Fleet, strength_ratio: float) -> float:
+	var alive := fleet.alive_ships()
+	if alive.is_empty():
+		return 100.0
+	var sum_range := 0.0
+	for s in alive:
+		var effective_r = s.engagement_range
+		if s.torpedoes.size() > 0:
+			effective_r = maxf(effective_r, s.torpedo_range * 0.85)
+		sum_range += effective_r
+	var base_range := maxf(30.0, sum_range / float(alive.size()))
+
+	if strength_ratio >= TACTICAL_SUPERIORITY_CLOSE_RATIO:
+		# Much stronger: press in closer to maximize gun/torpedo hits
+		return base_range * 0.45
+	elif strength_ratio <= TACTICAL_WEAK_STANDOFF_RATIO:
+		# Outmatched: keep maximum safe standoff near outer range
+		return base_range * 0.95
+	else:
+		# Even match: hold moderate standoff while maneuvering
+		return base_range * 0.80
+
+func advance_fleet_formation(fleet: Sim_Fleet, enemies: Array) -> void:
+	var enemy_info := _compute_enemy_centroid(enemies)
+	if not enemy_info["valid"]:
+		return
+
+	var enemy_center: Vector2 = enemy_info["pos"]
+	var to_enemy := enemy_center - fleet.formation_center
+	var dist := to_enemy.length()
+	if dist <= 0.001:
+		return
+
+	var radial_dir := to_enemy / dist
+	var own_val := fleet.fleet_value()
+	var enemy_val: float = maxf(0.001, float(enemy_info["value"]))
+	var strength_ratio := own_val / enemy_val
+	var is_much_stronger := strength_ratio >= TACTICAL_SUPERIORITY_CLOSE_RATIO
+
+	var target_range := _desired_combat_range(fleet, strength_ratio)
+
+	# Choose a consistent circling direction per fleet so formations wheel cleanly
+	var flank_sign := 1.0 if (fleet.team_id % 2 == 0) else -1.0
+	var tangent_dir := Vector2(-radial_dir.y, radial_dir.x) * flank_sign
+
+	# Radial pull/push to reach and maintain tactical standoff range
+	var radial_weight := 0.0
+	var range_error := dist - target_range
+	if range_error > 8.0:
+		radial_weight = clampf(range_error / maxf(40.0, target_range), 0.35, 1.0)
+	elif range_error < -8.0 and not is_much_stronger:
+		# Back off gently if pushed inside preferred standoff when not dominant
+		radial_weight = -clampf(absf(range_error) / maxf(40.0, target_range), 0.2, 0.65)
+
+	# Circle more strongly once within 1.4x target range; prioritize closing when far or dominant
+	var circle_weight := 0.0
+	if dist <= target_range * 1.45:
+		circle_weight = TACTICAL_CIRCLE_WEIGHT * (0.5 if is_much_stronger else 1.0)
+	else:
+		circle_weight = TACTICAL_CIRCLE_WEIGHT * 0.25
+
+	var move_dir := radial_dir * radial_weight + tangent_dir * circle_weight
+	if move_dir.length_squared() <= 0.0001:
+		move_dir = tangent_dir
+	else:
+		move_dir = move_dir.normalized()
+
+	# Face toward the enemy while moving along the tactical course
+	if is_much_stronger and dist > target_range * 1.25:
+		fleet.formation_heading = radial_dir
+	else:
+		fleet.formation_heading = tangent_dir
+
+	# Moderate cruise speed when circling/maintaining range; full speed when closing in
+	var avg_spd := fleet.avg_speed()
+	var speed_factor := 1.0 if (is_much_stronger and range_error > 8.0) else TACTICAL_CRUISE_SPEED_FACTOR
+	var step := minf(avg_spd * speed_factor, dist)
+	fleet.formation_center += move_dir * step
+
+func _build_shell_snapshots(shell_events: Array, sim_time: float) -> Array:
+	var out: Array = []
+
+	for shell in shell_events:
+		var duration: float = maxf(
+			0.001,
+			shell.impact_time - shell.launch_time
+		)
+
+		var progress: float = clampf(
+			(sim_time - shell.launch_time) / duration,
+			0.0,
+			1.0
+		)
+
+		out.append({
+			"attacker_id": shell.attacker_id,
+			"target_id": shell.target_ship.id if shell.target_ship != null else "",
+			"launch_pos": shell.launch_position,
+			"aim_pos": shell.aim_position,
+			"current_pos": shell.launch_position.lerp(
+				shell.aim_position,
+				progress
+			),
+			"progress": progress,
+			"launch_time": shell.launch_time,
+			"impact_time": shell.impact_time
+		})
+
+	return out	
