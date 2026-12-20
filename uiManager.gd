@@ -10,8 +10,6 @@ func _ready() -> void:
 	Player.New_Ship_Selected.connect(activateUI)
 	#Player.New_Ship_Selected.connect(liveSelectedUI._on_new_ship)
 	PlayableArea.reset(get_relevant_ui_elements())
-	print("viewport", get_viewport().get_visible_rect())
-	print("playable", PlayableArea.playable_rect)
 	pass # Replace with function body.
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

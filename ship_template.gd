@@ -242,37 +242,27 @@ func _on_body_exited_visual_range(body: Node):
 func setup():
 	get_viewport().get_camera_2d().zoomed.connect(on_zoom)
 
-func process_input() -> void:
-	if !controllable:
+
+func set_selected(is_selected: bool) -> void:
+	if selected == is_selected:
 		return
-	if dragging>5:
-		if not Input.is_action_pressed("Left Mouse Down"):
-			targetDirection = (get_global_mouse_position() - position).normalized()
-			targetSpeed = (get_global_mouse_position() - position).length()
-			speedSettingMethod = speedMode
-			dragging = 0
-			move_target_arrow.visible = false
-		elif (get_global_mouse_position() - position).length_squared() > 100:
-			move_target_arrow.visible = true
-			move_target_arrow.set_target(get_global_mouse_position())
-	elif dragging>0:
-		if Input.is_action_pressed("Left Mouse Down"):
-			dragging +=1
-		else:
-			dragging = 0
-	if has_mouse:
-		if Input.is_action_just_pressed("Left Mouse Down"):
-			dragging += 1
-		if Input.is_action_just_released("Left Mouse Down"):
-			selected = true
-		if Input.is_action_just_pressed("Right Mouse Down"):
-			rightClicked.emit(self)
+	selected = is_selected
+
+
+func issue_move_point(point: Vector2, speed: float) -> void:
+	clear_orders()
+	command_target = point
+	targetSpeed = speed
+	speedSettingMethod = speedMode
+	mode = Mode.MOVE_POINT
+
+func issue_attack(target_ship: Node) -> void:
+	attackTarget = target_ship
 	
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	if alightTime>0:
 		alightTime-=delta
-	process_input()
 	process_weapons(delta)
 	if mode == Mode.FOLLOW:
 		if follow_target:
@@ -353,27 +343,99 @@ func _process(delta: float) -> void:
 			targetSpeed = formation_center.targetSpeed/3
 	queue_redraw()
 
-				
+
 func _draw():
+# Existing debug/temp lines
 	for i in range(tempLineStarts.size()):
-		if i ==0:
+		if i == 0:
 			draw_line(to_local(tempLineStarts[i]), to_local(tempLineEnds[i]), Color.WHITE)
 		else:
 			draw_line(to_local(tempLineStarts[i]), to_local(tempLineEnds[i]), Color.BLUE_VIOLET)
-	if selected:
-		for computer in firing_solution_computers:
-			if !computer.target:
-				return
-			var target = computer.target
-			var accuracy = computer.uncertainty_factor
-			# Convert world position to local position of this Node2D
-			var local_pos = to_local(target.positionEstimate)
 
-			# Circle radius based on accuracy factor
-			var radius = accuracy * 500.0
+	if !selected:
+		return
 
-			# Draw circle
-			draw_circle(local_pos, radius, Color(1, 0, 0, 0.5)) # semi-transparent red
+	# Firing solution uncertainty circles
+	for computer in firing_solution_computers:
+		if !computer.target:
+			continue
+		var target = computer.target
+		var accuracy = computer.uncertainty_factor
+		var local_pos = to_local(target.positionEstimate)
+		var radius = accuracy * 500.0
+		draw_circle(local_pos, radius, Color(1, 0, 0, 0.5))
+
+	# Intended movement overlay
+	match mode:
+		Mode.MOVE_POINT:
+			var local_target := to_local(command_target)
+			_draw_arrow_segment(Vector2.ZERO, local_target, Color(0.25, 1.0, 0.65, 0.85), 2.5)
+			draw_arc(local_target, 14.0, 0.0, TAU, 24, Color(0.25, 1.0, 0.65, 0.9), 2.0)
+
+		Mode.MOVE_PATH:
+			var prev := Vector2.ZERO
+			var start_idx := clampi(path_index, 0, command_path.size())
+			for i in range(start_idx, command_path.size()):
+				var pt := to_local(command_path[i])
+				draw_line(prev, pt, Color(0.25, 1.0, 0.65, 0.8), 2.5)
+				draw_circle(pt, 5.0, Color(0.25, 1.0, 0.65, 0.9))
+				prev = pt
+			if command_path.size() > start_idx:
+				draw_arc(prev, 14.0, 0.0, TAU, 24, Color(0.25, 1.0, 0.65, 0.95), 2.0)
+
+		Mode.MOVE_DIRECTION:
+			var dir := targetDirection.normalized() if targetDirection.length_squared() > 0.0001 else Vector2.RIGHT
+			var length := clampf(targetSpeed * 4.0, 80.0, 450.0)
+			var local_tip := to_local(global_position + dir * length)
+			_draw_arrow_segment(Vector2.ZERO, local_tip, Color(0.2, 0.9, 1.0, 0.85), 2.5)
+
+		Mode.FOLLOW:
+			if is_instance_valid(follow_target):
+				var local_target := to_local(follow_target.global_position)
+				_draw_dashed_line(Vector2.ZERO, local_target, Color(1.0, 0.8, 0.2, 0.75), 2.0, 18.0, 10.0)
+				draw_arc(local_target, follow_distance, 0.0, TAU, 48, Color(1.0, 0.8, 0.2, 0.25), 1.5)
+
+		Mode.ESCORT:
+			if is_instance_valid(escort_target):
+				var local_target := to_local(escort_target.global_position)
+				_draw_dashed_line(Vector2.ZERO, local_target, Color(0.4, 0.75, 1.0, 0.75), 2.0, 18.0, 10.0)
+				draw_arc(local_target, escort_radius, 0.0, TAU, 48, Color(0.4, 0.75, 1.0, 0.35), 1.5)
+
+		Mode.MAINTAIN_FORMATION:
+			if is_instance_valid(formation_center):
+				var rot_delta := formation_center.rotation - formation_centre_start_rotation
+				var slot_world := formation_center.global_position - formation_vector.rotated(rot_delta)
+				var local_slot := to_local(slot_world)
+				var local_center := to_local(formation_center.global_position)
+				_draw_dashed_line(Vector2.ZERO, local_slot, Color(0.7, 0.9, 1.0, 0.85), 2.0, 14.0, 8.0)
+				draw_line(local_slot, local_center, Color(0.7, 0.9, 1.0, 0.3), 1.5)
+				draw_circle(local_slot, 6.0, Color(0.7, 0.9, 1.0, 0.9))
+
+		Mode.IDLE, _:
+			pass
+
+
+func _draw_arrow_segment(from_pt: Vector2, to_pt: Vector2, color: Color, width: float) -> void:
+	draw_line(from_pt, to_pt, color, width)
+	var delta := to_pt - from_pt
+	if delta.length_squared() < 16.0:
+		return
+	var dir := delta.normalized()
+	var head_len := minf(22.0, delta.length() * 0.35)
+	draw_line(to_pt, to_pt - dir.rotated(0.45) * head_len, color, width)
+	draw_line(to_pt, to_pt - dir.rotated(-0.45) * head_len, color, width)
+
+
+func _draw_dashed_line(from_pt: Vector2, to_pt: Vector2, color: Color, width: float, dash: float, gap: float) -> void:
+	var total := from_pt.distance_to(to_pt)
+	if total < 0.001:
+		return
+	var dir := (to_pt - from_pt) / total
+	var dist := 0.0
+	while dist < total:
+		var seg_end := minf(dist + dash, total)
+		draw_line(from_pt + dir * dist, from_pt + dir * seg_end, color, width)
+		dist += dash + gap
 
 
 func process_weapons(_delta: float) -> void:

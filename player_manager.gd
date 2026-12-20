@@ -1,156 +1,275 @@
 extends battle_admiral
 
-signal New_Ship_Selected(RigidBody2D)
-var selectedShips = []
-var selectedPlanes= []
-var clickableEnemies = [] #list of enemy ships on screen but also enemy contacts (i.e.
+signal New_Ship_Selected(selected_ships: Array)
+
+enum InputState { IDLE, BOX_SELECT, DIRECTION_DRAG, PATH_DRAG, RADIAL_MENU }
+
+var dir_drag_ships: Array = []
+var dir_drag_origin: Vector2 = Vector2.ZERO
+var dir_drag_current: Vector2 = Vector2.ZERO
+
+# Visual feedback: each entry is {pos, color, radius, max_radius, age, duration, label}
+var command_pings: Array[Dictionary] = []
+
+var input_state: InputState = InputState.IDLE
+var selectedShips: Array = []
+var selectedPlanes: Array = []
+var clickableEnemies: Array = [] # enemy ships and contacts
 
 # Config for giving a path
-var sample_spacing: float = 32.0        # px between raw samples while dragging
-var chaikin_iters: int = 3             # smoothing iterations (0 = no smoothing)
-var path_spacing: float = 24.0         # px desired spacing between output waypoints
-var min_drag_distance: float = 8.0     # ignore tiny drags
-var min_turn_radius: float = 100.0     # adjust to taste
+@export var sample_spacing: float = 32.0        # px between raw samples while dragging
+@export var chaikin_iters: int = 3              # smoothing iterations (0 = no smoothing)
+@export var path_spacing: float = 24.0          # px desired spacing between output waypoints
+@export var min_drag_distance: float = 8.0      # ignore tiny drags
+@export var pick_radius: float = 48.0           # fallback click radius for ships
 
-#controls 
-@export var group_select_Node:PackedScene
+# Controls & UI
+@export var group_select_Node: PackedScene
 @export var followEscortButton: PackedScene
-var right_dragging := false
-var rc_drag_start := Vector2.ZERO
-var rc_path: Array = []
 @onready var preview_line: Line2D = $LinePreview
+@onready var ui_layer: CanvasLayer = $CanvasLayer # add a CanvasLayer child for screen-space menus
+
+var active_menu: Control = null
+var menu_target_ship: Ship = null
+
 var selectingShips: bool = true:
 	set(value):
 		selectingShips = value
 		if !value:
-			selectedShips = []
-var selectingPlanes:bool = true:
+			_clear_selected_ships()
+
+var selectingPlanes: bool = true:
 	set(value):
 		selectingPlanes = value
 		if !value:
-			selectedPlanes = []
-			
-var left_drag_start : Vector2
-var left_drag_end : Vector2
-var left_dragging : bool = false
+			_clear_selected_planes()
 
-var camera
-# Called when the node enters the scene tree for the first time.
+# Drag state
+var left_drag_start: Vector2 = Vector2.ZERO
+var left_drag_end: Vector2 = Vector2.ZERO
+var rc_drag_start: Vector2 = Vector2.ZERO
+var rc_path: Array = []
+
+var camera: Camera2D = null
+
+
 func _ready() -> void:
-	#super()
 	preview_line.visible = false
 	preview_line.clear_points()
 
-func setup(ships):
+
+func setup(ships: Array) -> void:
 	super(ships)
 	for ship in BattleManager.ships:
 		if ship.team == team:
 			friendlyShips.append(ship)
 		else:
 			enemyShips.append(ship)
-		ship.rightClicked.connect(shipRightClicked)
-	for ship in friendlyShips:
-		ship.Ship_Selected.connect(_on_new_selection)
+		if !ship.Ship_Selected.is_connected(_on_new_selection) and ship.team == team:
+			ship.Ship_Selected.connect(_on_new_selection)
 	camera = get_viewport().get_camera_2d()
-	print(camera)
 
-func on_plane_destroyed(p):
-	print("player called")
+
+func on_plane_destroyed(p: plane) -> void:
 	if p in selectedPlanes:
 		selectedPlanes.erase(p)
 	super(p)
-	
-func _on_new_ship_spotted(ship, spottingShip:Ship, detectionType):
+
+
+func _on_new_ship_spotted(ship, spottingShip: Ship, detectionType) -> void:
 	if ship.team == team:
 		return
 	super(ship, spottingShip, detectionType)
-	if!detectedShips[ship].visible:
+	if !detectedShips[ship].visible:
 		detectedShips[ship].visible = true
 
-func _on_spotted_ship_left(ship, spottingShip:Ship, detectionType):
+
+func _on_spotted_ship_left(ship, spottingShip: Ship, detectionType) -> void:
 	if ship.team == team:
 		return
 	super(ship, spottingShip, detectionType)
-		
-func shipRightClicked(ship):
-	if ship.team == team:
-		var button = followEscortButton.instantiate()
-		ship.add_child(button)
-		button.position = get_viewport().get_canvas_transform()*(ship.global_position)
-		#open up a menu centred on the ship for as long the right mouse is held
-		#when the mouse is released, check which 
-	else:
-		for selectedShip in selectedShips:
-			selectedShip.attackTarget = ship
 
-func _unhandled_input(event):
+
+# --- Input Entry Point ---
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventKey and event.pressed and not event.echo:
+		if event.keycode == KEY_ESCAPE:
+			_cancel_active_action()
+		elif event.keycode == KEY_S or event.keycode == KEY_H:
+			_stop_selected_ships()
+		return
+
 	if event is InputEventMouseButton:
-		if event.button_index == MOUSE_BUTTON_RIGHT:
-			if event.pressed:
-				_start_right_drag(get_global_mouse_position())
-			else:
-				_end_right_drag(get_global_mouse_position())
-		if event.button_index == MOUSE_BUTTON_LEFT:
-			if event.pressed:
-				for ship in friendlyShips:
-					if ship.has_mouse:
-						print(ship, " clicked")
-						return
-				left_drag_start = camera.get_global_mouse_position()
-				left_drag_end = left_drag_start
-				left_dragging = true
-			else:
-				left_dragging = false
-				if left_drag_start.is_equal_approx(left_drag_end):
-					while selectedShips.size()>0:
-						selectedShips[0].selected = false
-					while selectedPlanes.size()>0:
-						selectedPlanes[0].selected = false
+		var world_pos := get_global_mouse_position()
+		match event.button_index:
+			MOUSE_BUTTON_LEFT:
+				if event.pressed:
+					_begin_left_action(world_pos, event.shift_pressed)
+				elif input_state == InputState.BOX_SELECT or input_state == InputState.DIRECTION_DRAG :
+					_finish_left_action(event.shift_pressed)
+			MOUSE_BUTTON_RIGHT:
+				if event.pressed:
+					_begin_right_action(world_pos)
 				else:
-					_select_ships_in_box()
-					_select_planes_in_box()
+					_finish_right_action(world_pos)
 
-	if event is InputEventMouseMotion and left_dragging:
-		left_drag_end = camera.get_global_mouse_position()
+	elif event is InputEventMouseMotion: 
+		if input_state == InputState.BOX_SELECT:
+			left_drag_end = get_global_mouse_position()
+			queue_redraw()
+		elif input_state == InputState.DIRECTION_DRAG:
+			dir_drag_current = get_global_mouse_position()
+			queue_redraw()
+
+
+
+func _process(delta: float) -> void:
+	_update_command_pings(delta)
+	super(delta)
+	if input_state == InputState.PATH_DRAG:
+		_update_right_drag(get_global_mouse_position())
+	if input_state == InputState.BOX_SELECT:
 		queue_redraw()
 
-func _draw():
-	if left_dragging:
-		var rect = Rect2(left_drag_start, left_drag_end - left_drag_start)
-		draw_rect(rect, Color(0, 0.5, 1, 0.3), true) # filled
-		draw_rect(rect, Color(0, 0.5, 1, 1), false) # outline
 
-func _select_ships_in_box():
-	var rect = Rect2(left_drag_start, left_drag_end - left_drag_start).abs() 
-	var ships_in_rect = []
-	for ship in friendlyShips: # add your ships to a group
-		var pos = ship.global_position
-		if rect.has_point(pos):
+func _draw() -> void:
+	if input_state == InputState.BOX_SELECT:
+		var rect := Rect2(left_drag_start, left_drag_end - left_drag_start)
+		draw_rect(rect, Color(0, 0.5, 1, 0.3), true)
+		draw_rect(rect, Color(0, 0.5, 1, 1), false)
+
+	elif input_state == InputState.DIRECTION_DRAG:
+		var dir := (dir_drag_current - dir_drag_origin)
+		if dir.length() > 1.0:
+			var n := dir.normalized()
+			var tip := dir_drag_current
+			var head_a := tip - n.rotated(0.45) * 24.0
+			var head_b := tip - n.rotated(-0.45) * 24.0
+			draw_line(dir_drag_origin, tip, Color(0.2, 0.9, 1.0, 0.9), 3.0)
+			draw_line(tip, head_a, Color(0.2, 0.9, 1.0, 0.9), 3.0)
+			draw_line(tip, head_b, Color(0.2, 0.9, 1.0, 0.9), 3.0)
+
+	for ping in command_pings:
+		var t: float = clampf(ping["age"] / ping["duration"], 0.0, 1.0)
+		var ease_t := 1.0 - pow(1.0 - t, 2.0)
+		var radius := lerpf(10.0, ping["max_radius"], ease_t)
+		var col: Color = ping["color"]
+		col.a = (1.0 - t) * 0.85
+		draw_arc(ping["pos"], radius, 0.0, TAU, 32, col, 2.5)
+		if ping["label"] != "":
+			draw_string(ThemeDB.fallback_font, ping["pos"] + Vector2(12, -8), ping["label"], HORIZONTAL_ALIGNMENT_LEFT, -1, 14, col)
+
+
+# --- Left Click / Box Selection ---
+
+func _begin_left_action(world_pos: Vector2, additive: bool) -> void:
+	_close_context_menu()
+	left_drag_start = world_pos
+	left_drag_end = world_pos
+
+	# Start a direction order if dragging from an already-selected ship
+	var hit_ship := _pick_ship_at(world_pos, friendlyShips) if selectingShips else null
+	if hit_ship != null and hit_ship.selected and !additive:
+		dir_drag_ships = selectedShips.duplicate() if !selectedShips.is_empty() else [hit_ship]
+		dir_drag_origin = hit_ship.global_position
+		dir_drag_current = world_pos
+		input_state = InputState.DIRECTION_DRAG
+		return
+
+	input_state = InputState.BOX_SELECT
+
+
+func _finish_left_action(additive: bool) -> void:
+	var prev_state := input_state
+	input_state = InputState.IDLE
+	queue_redraw()
+
+	if prev_state == InputState.DIRECTION_DRAG:
+		_commit_direction_order()
+		return
+
+	if left_drag_start.distance_to(left_drag_end) < min_drag_distance:
+		var clicked_ship := _pick_ship_at(left_drag_start, friendlyShips) if selectingShips else null
+		if clicked_ship != null:
+			if !additive:
+				_clear_selected_ships()
+				_clear_selected_planes()
+			clicked_ship.selected = !clicked_ship.selected if additive else true
+		elif !additive:
+			_clear_selected_ships()
+			_clear_selected_planes()
+	else:
+		if selectingShips:
+			_select_ships_in_box(additive)
+		if selectingPlanes:
+			_select_planes_in_box(additive)
+
+
+func _select_ships_in_box(additive: bool) -> void:
+	var rect := Rect2(left_drag_start, left_drag_end - left_drag_start).abs()
+	var ships_in_rect: Array = []
+
+	for ship in friendlyShips:
+		if rect.has_point(ship.global_position):
 			ship.selected = true
 			ships_in_rect.append(ship)
-		else:
-			if !Input.is_action_pressed("Shift"):
-				ship.selected = false
-	if(ships_in_rect.size()>1):
+		elif !additive:
+			ship.selected = false
+
+	if ships_in_rect.size() > 1 and group_select_Node != null:
 		var groupNode = group_select_Node.instantiate()
 		groupNode.allShips = friendlyShips
 		groupNode.myShips = ships_in_rect
 		add_child(groupNode)
-		print("new group")
-		
-			
-func _select_planes_in_box():
-	var rect = Rect2(left_drag_start, left_drag_end - left_drag_start).abs() 
+
+
+func _select_planes_in_box(additive: bool) -> void:
+	var rect := Rect2(left_drag_start, left_drag_end - left_drag_start).abs()
 	for friendPlane in friendlyPlanes:
-		var pos = friendPlane.global_position
-		if rect.has_point(pos):
+		if rect.has_point(friendPlane.global_position):
 			friendPlane.selected = true
-		else:
-			if !Input.is_action_pressed("Shift"):
-				friendPlane.selected = false
-					
+		elif !additive:
+			friendPlane.selected = false
+
+
+# --- Right Click / Path Drag / Context Menu ---
+
+func _begin_right_action(world_pos: Vector2) -> void:
+	_close_context_menu()
+
+	if selectedShips.is_empty():
+		return
+
+	# Priority 1: Friendly ship -> open screen-space Follow/Escort menu
+	var friendly_hit := _pick_ship_at(world_pos, friendlyShips)
+	if friendly_hit != null:
+		_open_context_menu(friendly_hit)
+		return
+
+	# Priority 2: Enemy ship or detected contact -> attack target
+	var enemy_hit := _pick_ship_at(world_pos, enemyShips)
+	if enemy_hit != null:
+		for s in selectedShips:
+			s.attackTarget = enemy_hit
+		return
+
+	# Priority 3: Open water -> start path drag
+	_start_right_drag(world_pos)
+
+
+func _finish_right_action(world_pos: Vector2) -> void:
+	if input_state == InputState.RADIAL_MENU:
+		_close_context_menu()
+		input_state = InputState.IDLE
+		return
+
+	if input_state == InputState.PATH_DRAG:
+		_end_right_drag(world_pos)
+
+
 func _start_right_drag(pos: Vector2) -> void:
-	right_dragging = true
+	input_state = InputState.PATH_DRAG
 	rc_drag_start = pos
 	rc_path.clear()
 	rc_path.append(pos)
@@ -158,215 +277,191 @@ func _start_right_drag(pos: Vector2) -> void:
 	preview_line.clear_points()
 	preview_line.add_point(pos)
 
+
 func _update_right_drag(pos: Vector2) -> void:
-	var last = rc_path[rc_path.size() - 1]
+	var last: Vector2 = rc_path[rc_path.size() - 1]
 	if pos.distance_to(last) >= sample_spacing:
 		rc_path.append(pos)
 		_update_preview()
 
+
 func _end_right_drag(pos: Vector2) -> void:
-	right_dragging = false
+	input_state = InputState.IDLE
 	preview_line.visible = false
-	# treat small drags as point command
+
 	if pos.distance_to(rc_drag_start) < min_drag_distance:
-		# click instead of drag: assign as point command
-		handle_right_click(pos)
+		assign_move_point(selectedShips, pos)
+		_spawn_command_ping(pos, Color(0.2, 0.9, 1.0), "", 90.0)
 		rc_path.clear()
+		preview_line.clear_points()
 		return
 
-	# finalize with end point appended (if not already)
-	if rc_path.size() ==0 or rc_path[rc_path.size() - 1] != pos:
+	if rc_path.is_empty() or rc_path[rc_path.size() - 1] != pos:
 		rc_path.append(pos)
 
-	# Smooth and resample path
-	var cleaned = _remove_collinear(rc_path, 1.0)
-	var smoothed = _chaikin_subdivide(cleaned, chaikin_iters)
-	var resampled = _resample_polyline(smoothed, path_spacing)
-	# final safety: ensure we have at least 2 points
-	if resampled.size() == 1:
-		# fallback to assigning a single point
-		assign_move_point(selectedShips, resampled[0])
+	var resampled := _build_smoothed_path(rc_path,_get_selection_turn_radius(selectedShips))
+	if resampled.size() <= 1:
+		assign_move_point(selectedShips, pos)
 	else:
 		assign_move_path(selectedShips, resampled)
 
 	rc_path.clear()
 	preview_line.clear_points()
 
-func handle_right_click(position):
-	assign_move_point(selectedShips, position)
 
 func _update_preview() -> void:
-	# show smoothed preview while dragging for responsiveness
-	var cleaned = _remove_collinear(rc_path, 1.0)
-	var constrained = _apply_turn_radius(cleaned)
-	var smoothed = _chaikin_subdivide(constrained, clamp(chaikin_iters, 0, 4))
-	var resampled = _resample_polyline(smoothed, path_spacing)
-	_set_preview_points(resampled)
-
-func _set_preview_points(points: Array) -> void:
+	var turn_radius := _get_selection_turn_radius(selectedShips)
+	var resampled := _build_smoothed_path(rc_path, turn_radius)
 	preview_line.clear_points()
-	for p in points:
+	for p in resampled:
 		preview_line.add_point(p)
-# Removes near-collinear points to reduce noise
-func _remove_collinear(points: Array, angle_threshold_deg: float = 1.0) -> Array:
-	if points.size() <= 2:
-		return points.duplicate()
-	var out := [points[0]]
-	for i in range(1, points.size() - 1):
-		var a = out[out.size() - 1]
-		var b = points[i]
-		var c = points[i + 1]
-		var ab = (b - a).normalized()
-		var bc = (c - b).normalized()
-		var angle = abs(rad_to_deg(acos(clamp(ab.dot(bc), -1.0, 1.0))))
-		if angle > angle_threshold_deg:
-			out.append(b)
-	out.append(points[points.size() - 1])
-	return out
 
-# Chaikin subdivision: simple corner-cutting smoothing
-func _chaikin_subdivide(points: Array, iterations: int) -> Array:
-	var pts = points.duplicate()
-	for it in range(iterations):
-		if pts.size() < 2:
-			break
-		var next_pts := []
-		next_pts.append(pts[0]) # keep endpoints (optional; you can remove to get closed smoother)
-		for i in range(pts.size() - 1):
-			var p0 = pts[i]
-			var p1 = pts[i + 1]
-			var q = p0.lerp(p1, 0.25)
-			var r = p0.lerp(p1, 0.75)
-			next_pts.append(q)
-			next_pts.append(r)
-		next_pts.append(pts[pts.size() - 1])
-		pts = next_pts
-	return pts
 
-# Resample polyline to regular spacing (returns list of Vector2)
-func _resample_polyline(points: Array, spacing: float) -> Array:
-	var out := []
-	if points.size()==0:
-		return out
-	if points.size() == 1:
-		out.append(points[0])
-		return out
+func _build_smoothed_path(raw_path: Array, turn_radius: float) -> Array[Vector2]:
+	var cleaned := _remove_collinear(raw_path, 1.0)
+	var constrained := _apply_turn_radius(cleaned, turn_radius)
+	var smoothed := _chaikin_subdivide(constrained, clampi(chaikin_iters, 0, 4))
+	return _resample_polyline(smoothed, path_spacing)
 
-	# compute cumulative lengths
-	var seg_lengths := []
-	var total_len := 0.0
-	for i in range(points.size() - 1):
-		var l = points[i].distance_to(points[i + 1])
-		seg_lengths.append(l)
-		total_len += l
-	if total_len <= 0.0:
-		out.append(points[0])
-		return out
 
-	var num_samples = int(max(1, floor(total_len / spacing)))
-	var cur_seg := 0
+# --- Context Menu (Screen-Space) ---
 
-	out.append(points[0])
-	for s in range(1, num_samples):
-		var target_d = float(s) * spacing
-		# advance to segment containing target_d
-		var acc = 0.0
-		cur_seg = 0
-		while cur_seg < seg_lengths.size() and acc + seg_lengths[cur_seg] < target_d:
-			acc += seg_lengths[cur_seg]
-			cur_seg += 1
-		if cur_seg >= seg_lengths.size():
-			out.append(points[points.size() - 1])
+func _open_context_menu(ship: Ship) -> void:
+	if followEscortButton == null:
+		return
+	menu_target_ship = ship
+	active_menu = followEscortButton.instantiate()
+	ui_layer.add_child(active_menu)
+	active_menu.position = get_viewport().get_canvas_transform() * ship.global_position
+	input_state = InputState.RADIAL_MENU
+
+
+func _close_context_menu() -> void:
+	if is_instance_valid(active_menu):
+		active_menu.queue_free()
+	active_menu = null
+	menu_target_ship = null
+
+
+# --- Helpers ---
+
+func _pick_ship_at(world_pos: Vector2, pool: Array) -> Ship:
+	var closest: Ship = null
+	var closest_dist := pick_radius
+	for s in pool:
+		if !is_instance_valid(s):
 			continue
-		var seg_t = (target_d - acc) / seg_lengths[cur_seg]
-		var p = points[cur_seg].lerp(points[cur_seg + 1], seg_t)
-		out.append(p)
-	out.append(points[points.size() - 1])
-	return out
+		if s.has_mouse:
+			return s
+		var d = s.global_position.distance_to(world_pos)
+		if d < closest_dist:
+			closest_dist = d
+			closest = s
+	return closest
 
-func _apply_turn_radius(path: Array) -> Array:
-	var constrained = []
-	constrained.append(path[0])
-	for i in range(1, path.size() - 1):
-		var prev = path[i - 1]
-		var curr = path[i]
-		var next = path[i + 1]
 
-		var v1 = (curr - prev).normalized()
-		var v2 = (next - curr).normalized()
-		var angle = v1.angle_to(v2)
-
-		# If angle is too sharp, insert an arc
-		if abs(angle) > deg_to_rad(10):  # threshold for smoothing
-			var arc_points = _arc_between(prev, curr, next, min_turn_radius)
-			for p in arc_points:
-				constrained.append(p)
-		else:
-			constrained.append(curr)
-
-	constrained.append(path[path.size() - 1])
-	return constrained
-
-func _arc_between(p1: Vector2, p2: Vector2, p3: Vector2, radius: float) -> Array:
-	var arc_points = []
-	# Direction vectors
-	var v1 = (p2 - p1).normalized()
-	var v2 = (p3 - p2).normalized()
-
-	# Bisector for arc center
-	var bisector = (v1 + v2).normalized()
-	if bisector == Vector2.ZERO:
-		return [p2]  # straight line fallback
-
-	# Find arc center offset
-	var offset = bisector.rotated(PI/2) * radius
-	var center = p2 + offset
-
-	# Compute arc angles
-	var start_angle = (p2 - center).angle()
-	var end_angle = (p3 - center).angle()
-
-	# Sweep arc
-	var steps = 10
-	for i in range(steps + 1):
-		var t = float(i) / steps
-		var theta = lerp_angle(start_angle, end_angle, t)
-		arc_points.append(center + Vector2(cos(theta), sin(theta)) * radius)
-
-	return arc_points
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	super(delta)
-	if right_dragging:
-		_update_right_drag(get_global_mouse_position())
+func _cancel_active_action() -> void:
+	_close_context_menu()
+	if input_state == InputState.PATH_DRAG:
+		rc_path.clear()
+		preview_line.visible = false
+		preview_line.clear_points()
+	input_state = InputState.IDLE
 	queue_redraw()
 
 
-func _on_new_selection(ship :RigidBody2D, selected: bool):
-	#ship has activated itself
-	#emit a signal to tell anyone who wants to know that a new ship is selected
-	print(ship, selected)
+func _stop_selected_ships() -> void:
+	for s in selectedShips:
+		s.clear_orders()
+		s.targetSpeed = 0.0
+		s.mode = s.Mode.IDLE
+
+
+func _clear_selected_ships() -> void:
+	var copy := selectedShips.duplicate()
+	selectedShips.clear()
+	for s in copy:
+		if is_instance_valid(s):
+			s.selected = false
+	New_Ship_Selected.emit(selectedShips)
+
+
+func _clear_selected_planes() -> void:
+	var copy := selectedPlanes.duplicate()
+	selectedPlanes.clear()
+	for p in copy:
+		if is_instance_valid(p):
+			p.selected = false
+
+
+# --- Selection Signals ---
+
+func _on_new_selection(ship: RigidBody2D, selected: bool) -> void:
 	if selected:
-		selectedShips.append(ship)
+		if !selectedShips.has(ship):
+			selectedShips.append(ship)
 	else:
 		selectedShips.erase(ship)
 	New_Ship_Selected.emit(selectedShips)
-		
-func on_plane_selected(plane_node, selected):
+
+
+func on_plane_selected(plane_node, selected: bool) -> void:
 	if selected:
-		selectedPlanes.append(plane_node)
+		if !selectedPlanes.has(plane_node):
+			selectedPlanes.append(plane_node)
 	else:
 		selectedPlanes.erase(plane_node)
-		
+
+
 func _on_planes_toggled(toggled_on: bool) -> void:
 	selectingPlanes = toggled_on
-	if !toggled_on:
-		while selectedPlanes.size()>0:
-			selectedPlanes[0].selected = false
+
 
 func _on_ships_toggled(toggled_on: bool) -> void:
-	selectingShips = toggled_on
-	if !toggled_on:
-		while selectedShips.size()>0:
-			selectedShips[0].selected = false
+	selectingShips = toggled_on	
+	
+func _commit_direction_order() -> void:
+	var delta_vec := dir_drag_current - dir_drag_origin
+	if delta_vec.length() < min_drag_distance:
+		dir_drag_ships.clear()
+		return
+
+	var dir := delta_vec.normalized()
+	var desired_speed := delta_vec.length()
+
+	for s in dir_drag_ships:
+		if !is_instance_valid(s):
+			continue
+		s.clear_orders()
+		s.targetDirection = dir
+		s.targetSpeed = minf(desired_speed, float(s.maxSpeed))
+		s.speedSettingMethod = s.speedMode
+		s.mode = s.Mode.MOVE_DIRECTION
+
+	_spawn_command_ping(dir_drag_current, Color(0.2, 0.9, 1.0), "COURSE", 90.0)
+	dir_drag_ships.clear()
+	
+func _spawn_command_ping(pos: Vector2, color: Color, label: String = "", max_radius: float = 70.0) -> void:
+	command_pings.append({
+		"pos": pos,
+		"color": color,
+		"max_radius": max_radius,
+		"age": 0.0,
+		"duration": 0.65,
+		"label": label,
+	})
+	queue_redraw()
+
+
+func _update_command_pings(delta: float) -> void:
+	if command_pings.is_empty():
+		return
+	var any_alive := false
+	for i in range(command_pings.size() - 1, -1, -1):
+		command_pings[i]["age"] += delta
+		if command_pings[i]["age"] >= command_pings[i]["duration"]:
+			command_pings.remove_at(i)
+		else:
+			any_alive = true
+	if any_alive:
+		queue_redraw()

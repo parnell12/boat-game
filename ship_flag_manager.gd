@@ -15,6 +15,7 @@ const PLACEMENT_INTERVAL := 0.05    # 20 Hz cadence for heavy work
 const HASH_CELL_SIZE := 192.0
 const EDGE_ATTEMPTS := 24
 const EDGE_PADDING := 4.0
+const bias_hysteresis_px := 6.0
 
 # Pools
 var flag_pool: Array[Control] = []
@@ -25,7 +26,7 @@ var ship_data := {}          # NodePath -> {node, origin:Vector2, selected:bool,
 var visible_flag_rects := [] # Array of {ctrl:Control, rect:Rect2}
 var ship_hash := {}          # Vector2i -> Array[NodePath] (ships' AABB bins)
 var flag_hash := {}          # Vector2i -> Array[Control] (visible flags' rect bins)
-
+var last_flag_bias := {}
 # Cadence
 var _accum := 0.0
 
@@ -39,7 +40,6 @@ func setup(ships: Array) -> void:
 	]
 	for ship in ships:
 		flags[ship.get_path()] = null
-
 
 func _process(delta: float) -> void:
 	_accum += delta
@@ -107,6 +107,10 @@ func _process(delta: float) -> void:
 			selectedShips.append(ship_path)
 		elif vp_rect.has_point(origin): shownShips.append(ship_path)
 		else: offScreenShips.append(ship_path)
+
+	if selectedShips.size() == 1:
+		shownShips.append(selectedShips[0])
+		selectedShips = []
 
 	# 2) Spatial hash for ships and current visible flags
 	_build_ship_hash(shownShips)
@@ -217,7 +221,8 @@ func _process(delta: float) -> void:
 			flag.setup(ship_node, ship_data[ship_path].team == 1)
 			flags[ship_path] = flag
 			flag.visible = false
-
+			flag.selected = ship_data[ship_path].selected
+			
 			var ship_center = ship_data[ship_path].origin
 			var child0 :=  flag.get_child(0) if (flag.get_child_count() > 0) else null
 			if child0 and child0 is Control:
@@ -352,9 +357,16 @@ func _process(delta: float) -> void:
 					flags[k] = null
 				# release
 			_release_flag(ctrl)
+		var offscreen_ctrls := {}
+		for p in offScreenShips:
+			var c = flags.get(p, null)
+			if c != null:
+				offscreen_ctrls[c] = true
+
 		pending_flag_rects = []
 		for entry in visible_flag_rects:
-			pending_flag_rects.append(entry["rect"])
+			if not offscreen_ctrls.has(entry["ctrl"]):
+				pending_flag_rects.append(entry["rect"])
 		clusters.sort()
 		for cluster in clusters:
 			if cluster.size() == 0:
@@ -545,7 +557,7 @@ func _disconnect_flag(flag: Control) -> void:
 			var node = get_node_or_null(path)
 			var ec = enter_map[path]
 			if node and ec != null and node.is_connected("mouse_entered", ec):
-				flag.disconnect("mouse_entered", ec)
+				node.disconnect("mouse_entered", ec)
 		flag.set_meta("member_enter_callables", null)
 
 	if flag.has_meta("member_exit_callables"):
@@ -554,7 +566,7 @@ func _disconnect_flag(flag: Control) -> void:
 			var node = get_node_or_null(path)
 			var xc = exit_map[path]
 			if node and xc != null and node.is_connected("mouse_exited", xc):
-				flag.disconnect("mouse_exited", xc)
+				node.disconnect("mouse_exited", xc)
 		flag.set_meta("member_exit_callables", null)
 
 	# Clear any ship-specific metadata
@@ -562,14 +574,51 @@ func _disconnect_flag(flag: Control) -> void:
 		flag.set_meta("ship_path", null)
 
 
-func _on_flag_gui_input(event, flag):
-	if event is InputEventMouseButton and event.double_click and event.button_index == MOUSE_BUTTON_LEFT:
-		if flag and flag.has_meta("centroid"):
-			var centroid: Vector2 = flag.get_meta("centroid")
-			var cam := get_viewport().get_camera_2d()
-			if cam:
-				var centroid_world := cam.get_canvas_transform().affine_inverse() * centroid
-				cam.position = centroid_world
+func _on_flag_gui_input(event: InputEvent, flag: Control) -> void:
+	if not (event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed):
+		return
+
+	# Double-click: jump camera to group centroid
+	if event.double_click and flag and flag.has_meta("centroid"):
+		var centroid: Vector2 = flag.get_meta("centroid")
+		var cam := get_viewport().get_camera_2d()
+		if cam:
+			var centroid_world := cam.get_canvas_transform().affine_inverse() * centroid
+			cam.position = centroid_world
+		get_viewport().set_input_as_handled()
+		return
+
+	# Single-click: select ship (or group of ships) represented by this flag
+	var additive: bool = event.shift_pressed
+	var ships_to_select: Array[Ship] = []
+
+	if flag.has_meta("members"):
+		var member_paths: Array = flag.get_meta("members")
+		for p in member_paths:
+			var node := get_node_or_null(p)
+			if node is Ship and node.team == player_team:
+				ships_to_select.append(node)
+	elif flag.has_meta("ship_path"):
+		var node := get_node_or_null(flag.get_meta("ship_path"))
+		if node is Ship and node.team == player_team:
+			ships_to_select.append(node)
+
+	if ships_to_select.is_empty():
+		return
+
+	# Clear existing selection unless Shift is held
+	if not additive:
+		for path in flags.keys():
+			var s := get_node_or_null(path)
+			if s is Ship and s.team == player_team and s.selected and not (s in ships_to_select):
+				s.selected = false
+
+	# Toggle on Shift-click, otherwise select
+	for s in ships_to_select:
+		s.selected = (not s.selected) if additive else true
+
+	# Stop the click from leaking into the admiral's empty-water box select
+	get_viewport().set_input_as_handled()
 
 
 func _handle_selected_group(selectedShips: Array) -> void:
@@ -586,11 +635,17 @@ func _handle_selected_group(selectedShips: Array) -> void:
 		if not selectedFlag.selected:
 			selectedFlag.selected = true
 		var gf_size := _flag_size(selectedFlag)
-		selectedFlag.position = centroid - gf_size
+		var off: Vector2 = selectedFlag.get_meta("sel_offset", -gf_size)
+		selectedFlag.position = centroid + off
+		_add_group_connector(selectedFlag, gf_size, centroid)   # lines.clear() wipes it every cycle
 	else:
 		var to_release := {}
 		for ship in selectedShips:
 			if flags[ship]: to_release[flags[ship]] = true
+		var inherit_offset = null
+		for ctrl in to_release.keys():
+			if inherit_offset == null and ctrl.visible:
+				inherit_offset = ctrl.position - centroid
 		for ctrl in to_release.keys():
 			for k in flags.keys():
 				if flags[k] == ctrl: flags[k] = null
@@ -601,7 +656,9 @@ func _handle_selected_group(selectedShips: Array) -> void:
 		group_flag.setup_group(selectedShips.map(func(path): return ship_data[path].node), ship_data[selectedShips[0]].team == 1, true)
 		group_flag.set_meta("centroid", centroid)
 		var gf_size := _flag_size(group_flag)
-		group_flag.position = centroid - gf_size
+		var off: Vector2 = inherit_offset if inherit_offset != null else -gf_size
+		group_flag.set_meta("sel_offset", off)
+		group_flag.position = centroid + off
 		group_flag.visible = true
 		var member_nodes = []
 		for p in selectedShips:
@@ -918,3 +975,11 @@ func _flag_overlaps_existing_hash_with_pending(rect: Rect2, pending_rects: Array
 		if rect.intersects(r):
 			return true
 	return false
+	
+func _candidate_top_lefts(flag: Control, origin: Vector2, flag_size: Vector2) -> Array:
+	var out := []
+	if flag.visible and flag.position.distance_to(origin) < flag_size.length() + 40.0:
+		out.append(flag.position)               # hysteresis: stay put if still valid
+	for bias in flagPositions:
+		out.append(_desired_top_left(origin + bias, flag_size, bias))
+	return out

@@ -1,4 +1,4 @@
-extends VBoxContainer
+extends Container
 @export var shipName: RichTextLabel
 @export var shipClass: RichTextLabel
 @export var shipImg: TextureRect

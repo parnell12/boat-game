@@ -5,3 +5,8 @@ extends TextureRect
 func close() -> void:
 	queue_free()
 	
+func escort():
+	pass
+	
+func follow():
+	pass

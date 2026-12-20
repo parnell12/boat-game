@@ -7,6 +7,8 @@ var hasMouse: bool = true
 var zoom_step := 0.025
 @export var min_zoom := 0.02
 @export var max_zoom := 1
+@export var sea : ColorRect
+var seaMaterial
 
 signal zoomed(newValue)
 
@@ -20,8 +22,8 @@ var pan_velocity := Vector2.ZERO
 var target_velocity := Vector2.ZERO
 
 func _ready():
-	print("Camera processing")
 	set_process(true)
+	seaMaterial = sea.material
 
 func _input(event):
 	if hasMouse and freeCamera and event is InputEventMouseButton:
@@ -45,6 +47,35 @@ func zoom_camera(delta):
 	var correction := mouse_world_pos - new_mouse_world_pos
 	position += correction
 	zoomed.emit(zoom)
+	var z := zoom.x
+
+	var minor_spacing := 100.0
+	var major_spacing := 500.0
+	var major_fade := 0.0
+
+	if z >= 0.5:
+		# 100px minor / 500px major (fade 500px in as zoom approaches zoom_100_to_500)
+		minor_spacing = 100.0
+		major_spacing = 500.0
+		var t := inverse_lerp(0.5 + 0.1, 0.5, z)
+		major_fade = clampf(t, 0.0, 1.0)
+	elif z >= 0.08:
+		# 500px minor / 1000px major (crossfade from 100/500 into 500/1000)
+		minor_spacing = 500.0
+		major_spacing = 1000.0
+		var t := inverse_lerp(0.08 + 0.1, 0.08, z)
+		major_fade = clampf(t, 0.0, 1.0)
+	else:
+		# Far out: keep 1000px sectors dominant (optionally switch to 1000/5000 if you have one)
+		minor_spacing = 1000.0
+		major_spacing = 5000.0
+		major_fade = 0.5
+
+	seaMaterial.set_shader_parameter("camera_zoom", z)
+	seaMaterial.set_shader_parameter("minor_grid_spacing", minor_spacing)
+	seaMaterial.set_shader_parameter("major_grid_spacing", major_spacing)
+	seaMaterial.set_shader_parameter("major_fade", major_fade)
+
 
 func _process(delta):
 	if hasMouse and freeCamera:
@@ -69,3 +100,4 @@ func _process(delta):
 		pan_velocity = pan_velocity.lerp(target_velocity, easing_speed * (0.02)/(zoom.x*5))
 		# Move camera
 		position += pan_velocity * (delta/Engine.time_scale)
+		seaMaterial.set_shader_parameter("camera_pos", global_position)
